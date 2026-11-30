@@ -4,6 +4,7 @@ import { action, set } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { isArray } from '@ember/array';
 import { later } from '@ember/runloop';
+import { registerDestructor } from '@ember/destroyable';
 import { filter, alias } from '@ember/object/computed';
 
 // Removes every occurrence of the given items from `list`, in place.
@@ -141,6 +142,7 @@ export default class TableComponent extends Component {
         this.tableNode = tableNode;
         this.tableContext.node = tableNode;
         this.tableContext.table = this;
+        this.observeTableSize(tableNode);
 
         // Delay sticky offset calculation to ensure DOM is fully rendered
         later(
@@ -161,6 +163,42 @@ export default class TableComponent extends Component {
             },
             100
         );
+    }
+
+    /**
+     * Re-measure whenever the table's box changes size: a table rendered while hidden (a view kept
+     * mounted under display:none) measures every width and height as 0 until it is shown; rows can
+     * also be appended after the first render, and the window can be resized. The size comes from
+     * the observer entry, so this adds no forced layout.
+     */
+    observeTableSize(tableNode) {
+        if (typeof ResizeObserver !== 'function' || this.tableSizeObserver) return;
+        let lastWidth = -1;
+        this.tableSizeObserver = new ResizeObserver((entries) => {
+            const entry = entries[entries.length - 1];
+            /* istanbul ignore if -- the observer is disconnected when the table is destroyed */
+            if (!entry || this.isDestroying || this.isDestroyed) return;
+            const width = entry.borderBoxSize?.[0]?.inlineSize ?? entry.contentRect.width;
+            const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+            // Hidden: nothing to measure yet.
+            if (width === 0 && height === 0) return;
+            this.updateResizerHeights(height);
+            if (width !== lastWidth) {
+                lastWidth = width;
+                this.calculateStickyOffsets();
+                const wrapper = tableNode.closest('.next-table-wrapper');
+                if (wrapper) this.updateStickyShadows(wrapper);
+            }
+        });
+        this.tableSizeObserver.observe(tableNode);
+        registerDestructor(this, () => this.tableSizeObserver?.disconnect());
+    }
+
+    /** Column resize handles span the whole table height. */
+    updateResizerHeights(height) {
+        this.tableNode?.querySelectorAll('thead .resizer').forEach((node) => {
+            node.style.height = `${height}px`;
+        });
     }
 
     @action setupScrollListener() {

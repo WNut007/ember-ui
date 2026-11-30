@@ -55,6 +55,18 @@ export default modifier(function verticalOffsetBy(element, [direction = 'bottom'
         elements = [elements];
     }
 
+    // Inserted while hidden (a view kept mounted under display:none): every height reads 0, so wait
+    // until the element is rendered and measure then.
+    if (element.getClientRects().length === 0 && typeof ResizeObserver === 'function') {
+        const observer = new ResizeObserver(() => {
+            if (element.getClientRects().length === 0) return;
+            observer.disconnect();
+            element.style[direction] = `${calculateOffset(offset, elements)}px`;
+        });
+        observer.observe(element);
+        return () => observer.disconnect();
+    }
+
     const calculatedOffset = calculateOffset(offset, elements);
 
     later(
