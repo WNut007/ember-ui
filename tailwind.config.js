@@ -25,6 +25,11 @@ module.exports = {
     ],
     theme: {
         extend: {
+            // The host app sets the console font in --sc-font-sans (Ship Code: Anuphan); hosts that do not
+            // define it keep the previous stack.
+            fontFamily: {
+                sans: ['var(--sc-font-sans, "Inter UI", Arial, Helvetica, sans-serif)'],
+            },
             gridTemplateColumns: {
                 span: ['span 1', 'span 2', 'span 3', 'span 4', 'span 5', 'span 6', 'span 7', 'span 8', 'span 9', 'span 10', 'span 11', 'span 12'],
             },

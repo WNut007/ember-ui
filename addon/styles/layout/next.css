@@ -2181,7 +2181,7 @@ body[data-theme='dark'] .next-table-wrapper .tfoot-row > td {
 
 .next-table-wrapper table tfoot tr td,
 .next-table-wrapper table tbody tr td {
-    @apply px-2 py-1 text-sm font-medium leading-4 tracking-wider text-gray-800 truncate whitespace-nowrap select-none border-b border-gray-200;
+    @apply px-2 py-1 text-sm font-medium leading-5 tracking-wider text-gray-800 truncate whitespace-nowrap select-none border-b border-gray-200 tabular-nums;
 }
 
 .next-table-wrapper table tfoot tr td span a,

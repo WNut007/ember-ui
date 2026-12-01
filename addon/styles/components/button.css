@@ -2,7 +2,7 @@
 a.btn,
 .fc-button,
 .ui-full-calendar .fc-button {
-    @apply inline-flex items-center px-3 py-2 text-sm font-medium leading-4 transition duration-150 ease-in-out border border-transparent rounded-md;
+    @apply inline-flex items-center px-3 py-1.5 text-sm font-medium leading-5 transition duration-150 ease-in-out border border-transparent rounded-md;
     cursor: default;
 }
 
@@ -25,14 +25,14 @@ a.btn.btn-is-loading:disabled,
 a.btn.btn-xs,
 .fc-button.btn-xs,
 .ui-full-calendar .fc-button.btn-xs {
-    @apply px-3 py-1 text-sm leading-4 font-medium rounded-md;
+    @apply px-3 py-0.5 text-sm leading-5 font-medium rounded-md;
 }
 
 .btn.btn-sm,
 a.btn.btn-sm,
 .fc-button.btn-sm,
 .ui-full-calendar .fc-button.btn-sm {
-    @apply px-3 py-2 text-sm font-medium leading-4 rounded-md;
+    @apply px-3 py-1.5 text-sm font-medium leading-5 rounded-md;
 }
 
 .btn.btn-md,

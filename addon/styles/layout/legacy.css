@@ -1,6 +1,6 @@
 html,
 body {
-    font-family: 'Inter UI', Arial, Helvetica, sans-serif;
+    font-family: var(--sc-font-sans, 'Inter UI', Arial, Helvetica, sans-serif);
     font-size: 16px;
     line-height: 1.5;
     text-rendering: optimizeLegibility;
@@ -96,7 +96,7 @@ time,
 mark,
 audio,
 video {
-    font-family: 'Inter UI', Arial, Helvetica, sans-serif;
+    font-family: var(--sc-font-sans, 'Inter UI', Arial, Helvetica, sans-serif);
     letter-spacing: 0.02rem;
 }
 

@@ -1,8 +1,8 @@
 <div class="status-badge {{safe-dasherize (or @type @status 'info')}}-status-badge {{this.sizeClass}} {{@wrapperClass}}" ...attributes>
     <span
         class="status-badge-inner-wrap inline-flex items-center
-            {{unless @roundedFull 'px-2 py-0.5 rounded' 'badge-rounded-full'}}
-            text-xs font-medium leading-4 whitespace-no-wrap
+            {{unless @roundedFull 'px-2 py-px rounded' 'badge-rounded-full'}}
+            text-xs font-medium leading-[18px] whitespace-no-wrap
             {{@spanClass}}"
     >
         {{#unless (or @hideStatusDot @hideIcon)}}

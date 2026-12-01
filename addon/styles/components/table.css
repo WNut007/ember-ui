@@ -41,7 +41,7 @@
 }
 
 .table-wrapper table tbody tr td {
-    @apply px-4 py-2 text-sm truncate whitespace-nowrap border-b border-gray-200 select-none;
+    @apply px-4 py-2 text-sm truncate whitespace-nowrap border-b border-gray-200 select-none tabular-nums;
 }
 
 .table-wrapper table tbody tr td.overflow-visible {
