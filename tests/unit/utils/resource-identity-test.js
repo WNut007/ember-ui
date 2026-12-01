@@ -168,9 +168,9 @@ module('Unit | Utility | resource-identity', function (hooks) {
     });
 
     module('statusToneClass', function () {
-        test('a boolean is green or amber', function (assert) {
-            assert.strictEqual(statusToneClass(true), 'text-green-500');
-            assert.strictEqual(statusToneClass(false), 'text-yellow-200');
+        test('a boolean is the theme online / offline colour', function (assert) {
+            assert.strictEqual(statusToneClass(true), 'text-status-online');
+            assert.strictEqual(statusToneClass(false), 'text-status-offline');
         });
 
         test('nothing at all is grey', function (assert) {

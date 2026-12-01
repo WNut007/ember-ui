@@ -76,10 +76,10 @@ module('Integration | Component | table/cell/driver-name', function (hooks) {
 
         this.set('row', { name: 'On', online: true });
         await render(hbs`<Table::Cell::DriverName @row={{this.row}} @column={{this.column}} />`);
-        assert.dom('.fa-circle').hasClass('text-green-500');
+        assert.dom('.fa-circle').hasClass('text-status-online');
 
         this.set('row', { name: 'Off', online: false });
-        assert.dom('.fa-circle').hasClass('text-yellow-200');
+        assert.dom('.fa-circle').hasClass('text-status-offline');
     });
 
     test('clicking calls onClick with the driver and the row', async function (assert) {

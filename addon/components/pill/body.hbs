@@ -12,7 +12,7 @@
             alt={{or @imageAlt @resourceName}}
         />
         {{#if @showOnlineIndicator}}
-            <FaIcon @icon="circle" @size="2xs" class="absolute left-0 top-0 h-2 w-2 {{if @isOnline 'text-green-500' 'text-yellow-200'}} {{@onlineIndicatorClass}}" data-test-pill-online-indicator />
+            <FaIcon @icon="circle" @size="2xs" class="absolute left-0 top-0 h-2 w-2 {{if @isOnline 'text-status-online' 'text-status-offline'}} {{@onlineIndicatorClass}}" data-test-pill-online-indicator />
         {{/if}}
         {{yield @resource to="image"}}
     {{/if}}

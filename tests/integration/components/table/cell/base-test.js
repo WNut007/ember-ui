@@ -93,7 +93,7 @@ module('Integration | Component | table/cell/base', function (hooks) {
 
         await render(hbs`<Table::Cell::Base @column={{this.column}} @row={{this.row}} @value="x" />`);
 
-        assert.dom('.fa-circle').hasClass('text-green-500');
+        assert.dom('.fa-circle').hasClass('text-status-online');
     });
 
     test('it shows an amber indicator for an offline row', async function (assert) {
@@ -102,7 +102,7 @@ module('Integration | Component | table/cell/base', function (hooks) {
 
         await render(hbs`<Table::Cell::Base @column={{this.column}} @row={{this.row}} @value="x" />`);
 
-        assert.dom('.fa-circle').hasClass('text-yellow-200');
+        assert.dom('.fa-circle').hasClass('text-status-offline');
     });
 
     test('it reads the online flag from a custom column', async function (assert) {
@@ -111,6 +111,6 @@ module('Integration | Component | table/cell/base', function (hooks) {
 
         await render(hbs`<Table::Cell::Base @column={{this.column}} @row={{this.row}} @onlineColumn="isActive" @value="x" />`);
 
-        assert.dom('.fa-circle').hasClass('text-green-500', 'the custom property is used instead of `online`');
+        assert.dom('.fa-circle').hasClass('text-status-online', 'the custom property is used instead of `online`');
     });
 });

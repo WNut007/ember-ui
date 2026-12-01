@@ -1,0 +1,20 @@
+<div class="sc-theme-picker {{@wrapperClass}}" role="group" aria-label={{t "ember-ui.components.layout.header.theme-picker.title"}} data-test-theme-picker>
+    <div class="sc-theme-picker-title">
+        <FaIcon @icon="palette" class="sc-theme-picker-title-icon" />
+        <span>{{t "ember-ui.components.layout.header.theme-picker.title"}}</span>
+    </div>
+    {{#each this.themes as |theme|}}
+        <a
+            href="#"
+            class="next-dd-item sc-theme-picker-item {{if (eq this.current theme.id) 'active'}}"
+            role="menuitemradio"
+            aria-checked={{if (eq this.current theme.id) "true" "false"}}
+            data-test-theme-option={{theme.id}}
+            {{on "click" (fn this.select theme.id)}}
+        >
+            <span class="sc-theme-swatch sc-theme-swatch-{{theme.id}}" aria-hidden="true"><span></span><span></span></span>
+            <span class="sc-theme-picker-label">{{theme.label}}</span>
+            <span class="sc-theme-picker-check {{if (eq this.current theme.id) 'is-checked'}}" aria-hidden="true"></span>
+        </a>
+    {{/each}}
+</div>

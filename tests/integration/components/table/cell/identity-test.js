@@ -191,7 +191,7 @@ module('Integration | Component | table/cell/identity', function (hooks) {
 
             await render(TEMPLATE);
 
-            assert.dom(DOT).hasClass('text-green-500');
+            assert.dom(DOT).hasClass('text-status-online');
         });
 
         test('it is withheld when nothing reports one', async function (assert) {
@@ -223,10 +223,10 @@ module('Integration | Component | table/cell/identity', function (hooks) {
             this.set('column', { onlinePath: 'up' });
 
             await render(TEMPLATE);
-            assert.dom(DOT).hasClass('text-green-500');
+            assert.dom(DOT).hasClass('text-status-online');
 
             this.set('row', { resourceType: 'widget', name: 'Widget One', up: false });
-            assert.dom(DOT).hasClass('text-yellow-200');
+            assert.dom(DOT).hasClass('text-status-offline');
         });
 
         test('an onlinePath with nothing at it falls through to the status', async function (assert) {

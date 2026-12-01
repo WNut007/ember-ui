@@ -4,7 +4,7 @@
         <a href="javascript:;" class="relative block" {{on "click" (fn this.onClick this.driver)}} disabled={{and @column.permission (cannot @column.permission)}}>
             <span>{{get-default-value this.driver.name}}</span>
         </a>
-        <FaIcon @icon="circle" @size="2xs" class="absolute left-0 top-0 -mt-1 -ml-1 {{if this.driver.online 'text-green-500' 'text-yellow-200'}}" />
+        <FaIcon @icon="circle" @size="2xs" class="absolute left-0 top-0 -mt-1 -ml-1 {{if this.driver.online 'text-status-online' 'text-status-offline'}}" />
     </div>
 {{else}}
     <div class="flex items-center">

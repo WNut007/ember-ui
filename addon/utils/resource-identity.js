@@ -167,7 +167,7 @@ export function resourceStatus(descriptor, record) {
 /** The dot colour class for an online flag or status value. */
 export function statusToneClass(value, tones = {}) {
     if (typeof value === 'boolean') {
-        return value ? 'text-green-500' : 'text-yellow-200';
+        return value ? 'text-status-online' : 'text-status-offline';
     }
 
     if (value === undefined || value === null || value === '') {

@@ -262,17 +262,19 @@ module('Integration | Component | layout/header', function (hooks) {
             assert.true(texts.includes('View Profile'));
             assert.true(texts.includes('Show keyboard shortcuts'));
             assert.true(texts.includes('Changelog'));
-            assert.true(texts.includes('Join Discord Community'));
+            assert.false(texts.includes('Join Discord Community'), 'no Discord item');
             assert.true(texts.includes('Help & Support'));
             assert.true(texts.includes('Documentation'));
             assert.dom('.next-dd-session-user-wrapper').containsText('Test User');
         });
 
-        test('a dark-mode toggle is offered', async function (assert) {
+        test('a theme picker replaces the dark-mode toggle', async function (assert) {
             await render(hbs`<Layout::Header />`);
             await click(USER_TRIGGER);
 
-            assert.dom('.next-header-menu-item-dd-content [role="checkbox"]').exists('the dark mode switch is rendered');
+            assert.dom('[data-test-theme-picker]').exists('the theme picker is rendered');
+            assert.dom('[data-test-theme-option]').exists({ count: 3 });
+            assert.dom('.next-header-menu-item-dd-content [role="checkbox"]').doesNotExist('no dark mode switch');
         });
 
         test('the developers link appears only with the dev engine booted', async function (assert) {

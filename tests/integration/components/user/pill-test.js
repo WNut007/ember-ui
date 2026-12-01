@@ -143,7 +143,7 @@ module('Integration | Component | user/pill', function (hooks) {
             await render(hbs`<User::Pill @user={{this.user}} @onlinePath="is_active" />`);
 
             assert.dom('[data-test-pill-online-indicator]').exists('naming a path is enough to ask for the dot');
-            assert.dom('[data-test-pill-online-indicator]').hasClass('text-green-500', 'and the flag is read from that path, not the default one');
+            assert.dom('[data-test-pill-online-indicator]').hasClass('text-status-online', 'and the flag is read from that path, not the default one');
         });
 
         test('@onlinePath reports offline when the path is falsey', async function (assert) {
@@ -151,14 +151,14 @@ module('Integration | Component | user/pill', function (hooks) {
 
             await render(hbs`<User::Pill @user={{this.user}} @onlinePath="is_active" />`);
 
-            assert.dom('[data-test-pill-online-indicator]').hasClass('text-yellow-200', 'the named path wins over the default online flag');
+            assert.dom('[data-test-pill-online-indicator]').hasClass('text-status-offline', 'the named path wins over the default online flag');
         });
 
         test('@onlinePath with no user at all reports nothing rather than reading a path off nothing', async function (assert) {
             await render(hbs`<User::Pill @onlinePath="is_active" />`);
 
             assert.dom('[data-test-pill-online-indicator]').exists('the dot is still asked for');
-            assert.dom('[data-test-pill-online-indicator]').hasClass('text-yellow-200', 'and with no user it reads as offline');
+            assert.dom('[data-test-pill-online-indicator]').hasClass('text-status-offline', 'and with no user it reads as offline');
         });
     });
 });

@@ -238,13 +238,6 @@ export default class LayoutHeaderComponent extends Component {
         // Add more static menu items
         const supportMenuItems = [
             {
-                id: 'discord',
-                href: 'https://discord.gg/MJQgxHwN',
-                target: '_discord',
-                text: this.intl.t('ember-ui.js.components.layout.header.join-discord-community'),
-                icon: 'arrow-up-right-from-square',
-            },
-            {
                 id: 'support-user-nav-item',
                 wrapperClass: 'support-user-nav-item',
                 href: 'https://github.com/fleetbase/fleetbase/issues',
@@ -285,7 +278,11 @@ export default class LayoutHeaderComponent extends Component {
         // Create immutable static menu items
         menuItems.push(
             {
-                component: 'layout/header/dark-mode-toggle',
+                seperator: true,
+            },
+            {
+                // Light Paper / Slate / Midnight (replaces the dark-mode toggle)
+                component: 'layout/header/theme-picker',
             },
             {
                 seperator: true,

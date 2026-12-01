@@ -1,3 +1,6 @@
+// A Tailwind palette (50-900) read from the theme's channel variables (--sc-<name>-<shade>: "r g b").
+const themeRamp = (name) => Object.fromEntries([50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((shade) => [shade, `rgb(var(--sc-${name}-${shade}) / <alpha-value>)`]));
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
     darkMode: ['class', '[data-theme="dark"]'],
@@ -37,16 +40,28 @@ module.exports = {
                 DEFAULT: 'transparent',
             },
             colors: {
-                sky: {
-                    100: '#e6f0fb',
-                    200: '#bad5f5',
-                    300: '#8dbbef',
-                    400: '#61a0e8',
-                    500: '#3485e2',
-                    600: '#1c6cc7',
-                    700: '#16539a',
-                    800: '#103b6d',
-                    900: '#092341',
+                // Theme-driven palettes (addon/styles/layout/themes.css, html[data-theme]): gray follows the theme's
+                // surfaces / borders / text, and the primary palettes (sky = primary buttons, blue = active states
+                // and links) follow its accent. Opacity modifiers keep working through <alpha-value>.
+                gray: themeRamp('gray'),
+                sky: themeRamp('accent'),
+                blue: themeRamp('accent'),
+                // Semantic theme colours for new markup (bg-surface, text-dim, border-line, bg-accent-bg ...).
+                bg: 'var(--bg)',
+                surface: { DEFAULT: 'var(--surface)', 2: 'var(--surface-2)', 3: 'var(--surface-3)' },
+                line: { DEFAULT: 'var(--border)', bright: 'var(--border-bright)' },
+                ink: { DEFAULT: 'var(--text)', dim: 'var(--text-dim)', muted: 'var(--text-muted)' },
+                accent: { DEFAULT: 'var(--accent)', bg: 'var(--accent-bg)', hover: 'var(--accent-hover)', fg: 'var(--accent-fg)' },
+                status: {
+                    pending: 'var(--pending)',
+                    'pending-bg': 'var(--pending-bg)',
+                    progress: 'var(--progress)',
+                    'progress-bg': 'var(--progress-bg)',
+                    complete: 'var(--complete)',
+                    'complete-bg': 'var(--complete-bg)',
+                    closed: 'var(--closed)',
+                    'closed-bg': 'var(--closed-bg)',
+                    over: 'var(--over)',
                 },
                 nightsky: {
                     100: '#0d2f57',

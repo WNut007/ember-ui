@@ -159,7 +159,7 @@ module('Integration | Component | resource/pill', function (hooks) {
 
             await render(hbs`<Resource::Pill @resource={{this.record}} />`);
 
-            assert.dom('[data-test-pill-online-indicator]').hasClass('text-green-500');
+            assert.dom('[data-test-pill-online-indicator]').hasClass('text-status-online');
         });
 
         test('an offline record is amber', async function (assert) {
@@ -168,7 +168,7 @@ module('Integration | Component | resource/pill', function (hooks) {
 
             await render(hbs`<Resource::Pill @resource={{this.record}} />`);
 
-            assert.dom('[data-test-pill-online-indicator]').hasClass('text-yellow-200');
+            assert.dom('[data-test-pill-online-indicator]').hasClass('text-status-offline');
         });
 
         test('it is withheld when nothing knows', async function (assert) {
@@ -183,7 +183,7 @@ module('Integration | Component | resource/pill', function (hooks) {
             registerWidget(this.owner, { online: () => false });
 
             await render(hbs`<Resource::Pill @resource={{this.record}} @online={{true}} />`);
-            assert.dom('[data-test-pill-online-indicator]').hasClass('text-green-500', '@online wins');
+            assert.dom('[data-test-pill-online-indicator]').hasClass('text-status-online', '@online wins');
 
             await render(hbs`<Resource::Pill @resource={{this.record}} @showOnlineIndicator={{false}} />`);
             assert.dom('[data-test-pill-online-indicator]').doesNotExist('@showOnlineIndicator can withhold it');

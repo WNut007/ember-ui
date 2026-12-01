@@ -142,7 +142,7 @@ export default class TableCellResourceIdentityComponent extends Component {
         }
 
         if (typeof value === 'boolean') {
-            return value ? 'text-green-500' : 'text-yellow-200';
+            return value ? 'text-status-online' : 'text-status-offline';
         }
 
         return statusToneMap[value] ?? statusToneMap[String(value ?? '').toLowerCase()] ?? 'text-gray-400';

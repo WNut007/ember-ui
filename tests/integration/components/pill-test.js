@@ -111,7 +111,7 @@ module('Integration | Component | pill', function (hooks) {
         test('an online resource is marked green', async function (assert) {
             await render(hbs`<Pill @resource={{this.resource}} @showOnlineIndicator={{true}} />`);
 
-            assert.dom('svg').hasClass('text-green-500');
+            assert.dom('svg').hasClass('text-status-online');
         });
 
         test('an offline resource is marked amber', async function (assert) {
@@ -119,7 +119,7 @@ module('Integration | Component | pill', function (hooks) {
 
             await render(hbs`<Pill @resource={{this.resource}} @showOnlineIndicator={{true}} />`);
 
-            assert.dom('svg').hasClass('text-yellow-200');
+            assert.dom('svg').hasClass('text-status-offline');
         });
 
         test('the online flag can live at a different path', async function (assert) {
@@ -127,7 +127,7 @@ module('Integration | Component | pill', function (hooks) {
 
             await render(hbs`<Pill @resource={{this.resource}} @showOnlineIndicator={{true}} @onlinePath="is_available" />`);
 
-            assert.dom('svg').hasClass('text-green-500');
+            assert.dom('svg').hasClass('text-status-online');
         });
     });
 
@@ -300,16 +300,16 @@ module('Integration | Component | pill', function (hooks) {
             this.set('resource', { name: 'Ada', online: false, is_online: true });
 
             await render(hbs`<Pill @resource={{this.resource}} @showOnlineIndicator={{true}} />`);
-            assert.dom('[data-test-pill-online-indicator]').hasClass('text-yellow-200', 'offline by the default path');
+            assert.dom('[data-test-pill-online-indicator]').hasClass('text-status-offline', 'offline by the default path');
 
             await render(hbs`<Pill @resource={{this.resource}} @showOnlineIndicator={{true}} @onlinePath="is_online" />`);
-            assert.dom('[data-test-pill-online-indicator]').hasClass('text-green-500', 'online by a custom path');
+            assert.dom('[data-test-pill-online-indicator]').hasClass('text-status-online', 'online by a custom path');
 
             await render(hbs`<Pill @resource={{this.resource}} @showOnlineIndicator={{true}} @online={{true}} />`);
-            assert.dom('[data-test-pill-online-indicator]').hasClass('text-green-500', '@online wins');
+            assert.dom('[data-test-pill-online-indicator]').hasClass('text-status-online', '@online wins');
 
             await render(hbs`<Pill @showOnlineIndicator={{true}} />`);
-            assert.dom('[data-test-pill-online-indicator]').hasClass('text-yellow-200', 'no resource means offline');
+            assert.dom('[data-test-pill-online-indicator]').hasClass('text-status-offline', 'no resource means offline');
         });
     });
 });

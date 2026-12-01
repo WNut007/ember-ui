@@ -150,7 +150,7 @@ module('Integration | Component | table/cell/media-name', function (hooks) {
         this.set('column', { showOnlineIndicator: true });
         await render(hbs`<Table::Cell::MediaName @row={{this.row}} @column={{this.column}} />`);
         assert.dom('.fa-circle').exists('shown when requested');
-        assert.dom('.fa-circle').hasClass('text-green-500', 'an online row is green');
+        assert.dom('.fa-circle').hasClass('text-status-online', 'an online row is green');
     });
 
     test('the online indicator turns amber when the row is offline', async function (assert) {
@@ -159,7 +159,7 @@ module('Integration | Component | table/cell/media-name', function (hooks) {
 
         await render(hbs`<Table::Cell::MediaName @row={{this.row}} @column={{this.column}} />`);
 
-        assert.dom('.fa-circle').hasClass('text-yellow-200');
+        assert.dom('.fa-circle').hasClass('text-status-offline');
     });
 
     test('the image spacing changes when the column reserves room for an online dot', async function (assert) {

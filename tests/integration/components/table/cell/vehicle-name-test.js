@@ -92,7 +92,7 @@ module('Integration | Component | table/cell/vehicle-name', function (hooks) {
 
         this.set('column', { showOnlineIndicator: true });
         assert.dom('.fa-circle').exists();
-        assert.dom('.fa-circle').hasClass('text-green-500');
+        assert.dom('.fa-circle').hasClass('text-status-online');
     });
 
     test('the online indicator is amber for an offline vehicle', async function (assert) {
@@ -101,7 +101,7 @@ module('Integration | Component | table/cell/vehicle-name', function (hooks) {
 
         await render(hbs`<Table::Cell::VehicleName @row={{this.row}} @column={{this.column}} />`);
 
-        assert.dom('.fa-circle').hasClass('text-yellow-200');
+        assert.dom('.fa-circle').hasClass('text-status-offline');
     });
 
     test('image spacing reflects whether the column reserves room for the dot', async function (assert) {

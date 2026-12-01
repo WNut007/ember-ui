@@ -42,7 +42,7 @@ module('Integration | Component | table/cell/resource-identity', function (hooks
         assert.dom('[data-test-resource-identity-status-dot]').hasClass('top-0');
         assert.dom('[data-test-resource-identity-status-dot]').hasClass('-ml-1');
         assert.dom('[data-test-resource-identity-status-dot]').hasClass('-mt-1');
-        assert.dom('[data-test-resource-identity-status-dot]').hasClass('text-green-500');
+        assert.dom('[data-test-resource-identity-status-dot]').hasClass('text-status-online');
         assert.dom('[data-test-resource-identity-status-dot]').doesNotHaveClass('bg-green-500');
         assert.dom('.truncate.text-sm.font-semibold').doesNotExist();
         assert.dom('.truncate.text-sm.leading-4').exists();
@@ -51,7 +51,7 @@ module('Integration | Component | table/cell/resource-identity', function (hooks
         assert.dom('button').includesText('vehicle_123');
         assert.dom('button').includesText('ABC-123');
         assert.dom('button').includesText('Available');
-        assert.dom('[data-test-resource-identity-status-dot]').hasClass('text-green-500');
+        assert.dom('[data-test-resource-identity-status-dot]').hasClass('text-status-online');
     });
 
     test('it invokes the configured action when clicked', async function (assert) {
@@ -251,8 +251,8 @@ module('Integration | Component | table/cell/resource-identity', function (hooks
 
             await render(hbs`<Table::Cell::ResourceIdentity @row={{this.row}} @column={{this.column}} />`);
 
-            assert.dom('[data-test-resource-identity-status-dot]').hasClass('text-yellow-200', 'a boolean online value picks the boolean tones');
-            assert.dom('[data-test-resource-identity-status-dot]').doesNotHaveClass('text-green-500');
+            assert.dom('[data-test-resource-identity-status-dot]').hasClass('text-status-offline', 'a boolean online value picks the boolean tones');
+            assert.dom('[data-test-resource-identity-status-dot]').doesNotHaveClass('text-status-online');
         });
 
         test('an explicit imageRoundedClass wins over the imageRounded flag', async function (assert) {

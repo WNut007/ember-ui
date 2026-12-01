@@ -1,5 +1,6 @@
 /** Layout */
 @import 'layout/reset.css';
+@import 'layout/themes.css';
 @import "ember-basic-dropdown/vendor/ember-basic-dropdown.css";
 @import 'ember-power-select/vendor/ember-power-select.css';
 @import 'air-datepicker/air-datepicker.css';
@@ -63,6 +64,8 @@
 @import 'components/fleetbase-attribution.css';
 @import 'components/signature-pad.css';
 @import 'components/skeleton.css';
+/** Ship Code theme rules - keep after every other import */
+@import 'layout/theme-overrides.css';
 
 .fleetbase-docs-panel-body {
     position: relative;
@@ -105,3 +108,4 @@
     color: #d1d5db;
     background: #111827;
 }
+

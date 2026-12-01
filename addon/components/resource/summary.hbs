@@ -11,7 +11,7 @@
                 </div>
             {{/if}}
             {{#if this.hasOnline}}
-                <FaIcon @icon="circle" @size="2xs" class="resource-summary-online-dot {{if this.online 'text-green-500' 'text-yellow-200'}}" data-test-resource-summary-online data-online={{if this.online "true" "false"}} />
+                <FaIcon @icon="circle" @size="2xs" class="resource-summary-online-dot {{if this.online 'text-status-online' 'text-status-offline'}}" data-test-resource-summary-online data-online={{if this.online "true" "false"}} />
             {{/if}}
         </div>
         <div class="resource-summary-heading">
