@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { render, click, findAll, find } from '@ember/test-helpers';
+import { render, click, findAll, find, triggerKeyEvent } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import Service from '@ember/service';
 
@@ -235,6 +235,33 @@ module('Integration | Component | table/cell/dropdown', function (hooks) {
             // Normalised outside the assertion: an unset z-index reads back as ''.
             const restored = before || '0';
             assert.strictEqual(cell().style.zIndex, restored, 'and lowered again on close');
+        });
+    });
+
+    module('built on first use', function () {
+        test('a closed row renders the trigger look-alike, not the dropdown', async function (assert) {
+            await render(IN_CELL);
+
+            assert.dom('[data-test-cell-dropdown-placeholder]').exists();
+            assert.dom('[data-ebd-id]').doesNotExist('no ember-basic-dropdown is built yet');
+            assert.dom(trigger()).containsText('Actions');
+        });
+
+        test('the first click builds the real dropdown and opens it', async function (assert) {
+            await render(IN_CELL);
+            await click(trigger());
+
+            assert.dom('[data-test-cell-dropdown-placeholder]').doesNotExist();
+            assert.dom('[data-ebd-id]').exists();
+            assert.dom('.next-dd-item').exists({ count: 1 }, 'the menu is open');
+        });
+
+        test('Enter on the trigger opens it and moves focus to the real trigger', async function (assert) {
+            await render(IN_CELL);
+            await triggerKeyEvent(trigger(), 'keydown', 'Enter');
+
+            assert.dom('.next-dd-item').exists({ count: 1 });
+            assert.dom('.ember-basic-dropdown-trigger').isFocused();
         });
     });
 });

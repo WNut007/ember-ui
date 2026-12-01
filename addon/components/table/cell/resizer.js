@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import { queueResizerHeight } from '../../../utils/table-resizer-heights';
 
 export default class TableCellResizerComponent extends Component {
     @tracked tableCellNode;
@@ -26,7 +27,8 @@ export default class TableCellResizerComponent extends Component {
         const table = this.getOwnerTable(resizerNode);
 
         if (table) {
-            resizerNode.style.height = `${table.offsetHeight}px`;
+            // Measured once per table after render, not here (that was one forced layout per column).
+            queueResizerHeight(table, resizerNode);
         }
     }
 

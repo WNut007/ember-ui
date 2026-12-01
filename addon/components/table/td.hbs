@@ -1,5 +1,6 @@
 {{! A plain <td>: rendering it through Table::Cell cost a second component for every cell. }}
-<td class={{@column.cellClassNames}} ...attributes {{did-insert this.setupComponent}}>
+{{! Width and sticky styles are attributes, not a did-insert per cell (two DOM writes and a modifier each). }}
+<td class="{{@column.cellClassNames}}{{this.stickyClass}}" style={{this.cellStyle}} data-column-id={{this.stickyColumnId}} ...attributes>
     {{#if (has-block)}}
         {{yield}}
     {{else}}

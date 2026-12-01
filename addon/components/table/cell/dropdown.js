@@ -1,9 +1,13 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action, computed } from '@ember/object';
+import { schedule } from '@ember/runloop';
 
 export default class TableCellDropdownComponent extends Component {
     @tracked tableCellNode;
+    /** The real dropdown is only built once the row's actions are used (see the template). */
+    @tracked activated = false;
+    #openOnRegister = null;
     defaultButtonText = 'Actions';
 
     @computed('args.column.ddButtonText', 'defaultButtonText') get buttonText() {
@@ -32,6 +36,35 @@ export default class TableCellDropdownComponent extends Component {
         }
 
         this.tableCellNode = tableCellNode;
+    }
+
+    @action activate(event) {
+        if (this.activated) return;
+        event?.preventDefault?.();
+        // From the keyboard (keydown on the trigger, or Enter/Space on the inner button = click with
+        // detail 0): move focus to the real trigger once it is open.
+        this.#openOnRegister = { focus: event?.type === 'keydown' || event?.detail === 0 };
+        this.activated = true;
+    }
+
+    @action activateFromKeyboard(event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+            this.activate(event);
+        }
+    }
+
+    /** The real dropdown has rendered: open it for the click or key press that built it. */
+    @action registerAPI(dropdown) {
+        const pending = this.#openOnRegister;
+        if (!dropdown || !pending) return;
+        this.#openOnRegister = null;
+        schedule('afterRender', () => {
+            if (this.isDestroying || this.isDestroyed) return;
+            dropdown.actions.open();
+            if (pending.focus) {
+                document.querySelector(`[data-ebd-id="${dropdown.uniqueId}-trigger"]`)?.focus();
+            }
+        });
     }
 
     @action onOpen() {

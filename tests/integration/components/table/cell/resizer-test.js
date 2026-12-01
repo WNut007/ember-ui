@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { render, triggerEvent, find } from '@ember/test-helpers';
+import { render, triggerEvent, find, findAll } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 
 // The resizer positions itself against its parent cell and the owning <table>, so it has
@@ -64,6 +64,39 @@ module('Integration | Component | table/cell/resizer', function (hooks) {
 
             assert.dom('.resizer').exists();
             assert.strictEqual(resizer().style.height, '', 'no owner table means no height is imposed');
+        });
+
+        test('several handles in one table read its height once', async function (assert) {
+            const descriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetHeight');
+            let tableReads = 0;
+            Object.defineProperty(HTMLElement.prototype, 'offsetHeight', {
+                configurable: true,
+                get() {
+                    if (this.tagName === 'TABLE') tableReads++;
+                    return descriptor.get.call(this);
+                },
+            });
+            try {
+                await render(hbs`
+                    <table height="90">
+                        <thead><tr>
+                            <th>A <Table::Cell::Resizer /></th>
+                            <th>B <Table::Cell::Resizer /></th>
+                            <th>C <Table::Cell::Resizer /></th>
+                        </tr></thead>
+                    </table>
+                `);
+            } finally {
+                Object.defineProperty(HTMLElement.prototype, 'offsetHeight', descriptor);
+            }
+
+            const height = `${find('table').offsetHeight}px`;
+            assert.deepEqual(
+                findAll('.resizer').map((h) => h.style.height),
+                [height, height, height],
+                'every handle spans the table'
+            );
+            assert.strictEqual(tableReads, 1, 'one layout read for the whole table, not one per column');
         });
     });
 

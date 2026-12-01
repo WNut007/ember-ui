@@ -1,28 +1,59 @@
 <div class="cell-dropdown-button overflow-visible {{@column.wrapperClass}}" {{did-insert this.setupComponent}} ...attributes>
-    <DropdownButton
-        @icon={{@column.ddButtonIcon}}
-        @iconPrefix={{@column.ddButtonIconPrefix}}
-        @text={{this.buttonText}}
-        @size="xs"
-        @horizontalPosition="left"
-        @calculatePosition={{this.calculatePosition}}
-        @renderInPlace={{this.renderInPlace}}
-        @onOpen={{this.onOpen}}
-        @onClose={{this.onClose}}
-        as |dd|
-    >
-        <div class="next-dd-menu next-dd-menu-table-dd mt-0i {{@column.ddMenuWrapperClass}}" role="menu" aria-orientation="vertical" aria-labelledby="user-menu">
-            {{#if @column.ddMenuLabel}}
-                <div class="next-dd-menu-label-container px-1">
-                    <div class="next-dd-menu-label {{@column.ddMenuLabelClass}}">
-                        {{@column.ddMenuLabel}}
+    {{#if this.activated}}
+        <DropdownButton
+            @icon={{@column.ddButtonIcon}}
+            @iconPrefix={{@column.ddButtonIconPrefix}}
+            @text={{this.buttonText}}
+            @size="xs"
+            @horizontalPosition="left"
+            @calculatePosition={{this.calculatePosition}}
+            @renderInPlace={{this.renderInPlace}}
+            @onOpen={{this.onOpen}}
+            @onClose={{this.onClose}}
+            @registerAPI={{this.registerAPI}}
+            as |dd|
+        >
+            <div class="next-dd-menu next-dd-menu-table-dd mt-0i {{@column.ddMenuWrapperClass}}" role="menu" aria-orientation="vertical" aria-labelledby="user-menu">
+                {{#if @column.ddMenuLabel}}
+                    <div class="next-dd-menu-label-container px-1">
+                        <div class="next-dd-menu-label {{@column.ddMenuLabelClass}}">
+                            {{@column.ddMenuLabel}}
+                        </div>
                     </div>
-                </div>
-                <div class="next-dd-menu-seperator"></div>
-            {{/if}}
-            {{#each @column.actions as |columnAction|}}
-                <Table::Cell::Dropdown::ActionItem @columnAction={{columnAction}} @row={{@row}} @column={{@column}} @dd={{dd}} />
-            {{/each}}
+                    <div class="next-dd-menu-seperator"></div>
+                {{/if}}
+                {{#each @column.actions as |columnAction|}}
+                    <Table::Cell::Dropdown::ActionItem @columnAction={{columnAction}} @row={{@row}} @column={{@column}} @dd={{dd}} />
+                {{/each}}
+            </div>
+        </DropdownButton>
+    {{else}}
+        {{! Every row used to build the whole closed dropdown (BasicDropdown, trigger, Button, icon).
+            Until it is used, the cell renders the same closed markup without those components; the
+            first click (or Enter/Space) swaps in the real dropdown and opens it.
+            The nesting (a role=button trigger around a <button>) is what ember-basic-dropdown renders
+            for the real one; it is kept so styles, selectors and tests see the same element. }}
+        {{! template-lint-disable no-nested-interactive require-presentational-children }}
+        <div class={{if this.renderInPlace "ember-basic-dropdown"}}>
+            <div
+                class="ember-basic-dropdown-trigger {{if this.renderInPlace 'ember-basic-dropdown-trigger--in-place'}}"
+                tabindex="0"
+                role="button"
+                aria-expanded="false"
+                data-test-cell-dropdown-placeholder
+                {{on "click" this.activate}}
+                {{on "keydown" this.activateFromKeyboard}}
+            >
+                <span class="btn-wrapper inline-flex rounded-md shadow-sm">
+                    <button class="btn btn-default btn-xs" type="button">
+                        {{#if @column.ddButtonIcon}}
+                            <FaIcon @icon={{@column.ddButtonIcon}} @prefix={{@column.ddButtonIconPrefix}} class={{if this.buttonText "mr-2"}} />
+                        {{/if}}
+                        <div class="truncate">{{this.buttonText}}</div>
+                    </button>
+                </span>
+            </div>
         </div>
-    </DropdownButton>
+        {{! template-lint-enable no-nested-interactive require-presentational-children }}
+    {{/if}}
 </div>

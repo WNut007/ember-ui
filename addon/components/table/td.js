@@ -1,5 +1,5 @@
 import TableCellComponent from './cell';
-import { action } from '@ember/object';
+import { htmlSafe } from '@ember/template';
 
 export default class TableTdComponent extends TableCellComponent {
     get isSticky() {
@@ -35,34 +35,33 @@ export default class TableTdComponent extends TableCellComponent {
         return column?._stickyZIndex || 15;
     }
 
-    @action setupComponent(tableCellNode) {
-        this.tableCellNode = tableCellNode;
-        this.setupTableCellNode(tableCellNode);
+    get width() {
+        const { column, width } = this.args;
+        const value = width || column?.width;
+        if (!value) return null;
+        return typeof value === 'number' ? `${value}px` : value;
     }
 
-    @action setupTableCellNode(tableCellNode) {
-        const { column, width } = this.args;
+    get stickyClass() {
+        return this.isSticky ? ` is-sticky sticky-${this.stickyPosition}` : '';
+    }
 
-        if (column?.width) {
-            tableCellNode.style.width = typeof column.width === 'number' ? `${column.width}px` : column.width;
-        }
+    get stickyColumnId() {
+        return this.isSticky ? this.args.column?.valuePath : undefined;
+    }
 
-        if (width) {
-            tableCellNode.style.width = typeof width === 'number' ? `${width}px` : width;
-        }
-
-        // Apply sticky positioning
+    /**
+     * Rendered as the style attribute. The table re-applies sticky offsets on the element itself
+     * once columns are measured (updateStickyCellStyles); those offsets live on the column objects
+     * too, so a re-render of this attribute writes the same values.
+     */
+    get cellStyle() {
+        const rules = [];
+        if (this.width) rules.push(`width: ${this.width}`);
         if (this.isSticky) {
-            tableCellNode.style.position = 'sticky';
-            // Body cells don't need top positioning (only horizontal sticky)
-            tableCellNode.style[this.stickyPosition] = `${this.stickyOffset}px`;
-            tableCellNode.style.zIndex = this.stickyZIndex;
-            tableCellNode.classList.add('is-sticky', `sticky-${this.stickyPosition}`);
-
-            // Add data attribute for column identification
-            if (column?.valuePath) {
-                tableCellNode.setAttribute('data-column-id', column.valuePath);
-            }
+            // Body cells only stick horizontally (no top).
+            rules.push('position: sticky', `${this.stickyPosition}: ${this.stickyOffset}px`, `z-index: ${this.stickyZIndex}`);
         }
+        return rules.length ? htmlSafe(rules.join('; ')) : undefined;
     }
 }
