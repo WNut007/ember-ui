@@ -66,6 +66,7 @@
 @import 'components/skeleton.css';
 /** Ship Code theme rules - keep after every other import */
 @import 'layout/theme-overrides.css';
+@import 'components/sc-ui.css';
 
 .fleetbase-docs-panel-body {
     position: relative;

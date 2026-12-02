@@ -1,0 +1,15 @@
+{{#if this.path}}
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 256 256"
+        fill="currentColor"
+        width={{or @size "1em"}}
+        height={{or @size "1em"}}
+        class="ph-icon ph-{{@name}}"
+        focusable="false"
+        aria-hidden={{if @label "false" "true"}}
+        role={{if @label "img"}}
+        aria-label={{@label}}
+        ...attributes
+    ><path d={{this.path}} /></svg>
+{{/if}}

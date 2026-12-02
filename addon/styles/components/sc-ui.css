@@ -1,0 +1,323 @@
+/*
+ * Ship Code shared UI pieces (theme tokens only, see layout/themes.css). Used by the console and the engines so the
+ * dashboard widgets, drawers and map cards look the same everywhere.
+ */
+
+/* ── Dashboard widgets ─────────────────────────────────────────────────────────────────────────────── */
+
+/* Label of a KPI card, widget header or mini-card: readable Thai, no caps, no tracking. */
+.sc-widget-label {
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--text-dim);
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* Secondary line under a value ("vs previous period", "0 snoozed", "Open Radar"). */
+.sc-widget-sub {
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+a.sc-widget-sub,
+.sc-widget-sub a,
+.sc-widget-link {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+a.sc-widget-sub:hover,
+.sc-widget-sub a:hover,
+.sc-widget-link:hover {
+    color: var(--accent-hover);
+}
+
+/* KPI card: plain surface, colour only on the icon tile. */
+.sc-kpi-card,
+body[data-theme] .sc-kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    color: var(--text);
+}
+
+/* Small icon tile in a KPI card; tone = neutral | accent | pending | progress | complete | closed | over. */
+.sc-icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 15px;
+    background: var(--surface-3);
+    color: var(--text-dim);
+}
+
+.sc-icon-tile--accent {
+    background: var(--accent-bg);
+    color: var(--accent);
+}
+
+.sc-icon-tile--pending {
+    background: var(--pending-bg);
+    color: var(--pending);
+}
+
+.sc-icon-tile--progress {
+    background: var(--progress-bg);
+    color: var(--progress);
+}
+
+.sc-icon-tile--complete {
+    background: var(--complete-bg);
+    color: var(--complete);
+}
+
+.sc-icon-tile--closed {
+    background: var(--closed-bg);
+    color: var(--closed);
+}
+
+.sc-icon-tile--over {
+    background: color-mix(in srgb, var(--over) 12%, transparent);
+    color: var(--over);
+}
+
+/* Segmented toggles (7d / 30d / 90d, Orders / On-time / Distance): selected = accent tint, never a solid fill. */
+.sc-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.sc-seg-btn {
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: var(--text-muted);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.sc-seg-btn:hover {
+    color: var(--text);
+    background: var(--surface-3);
+}
+
+.sc-seg-btn.is-selected,
+.sc-seg-btn[aria-pressed='true'] {
+    color: var(--accent);
+    background: var(--accent-bg);
+    font-weight: 600;
+}
+
+/* ── Header icon buttons (drawers, panels, map cards) ──────────────────────────────────────────────── */
+
+.sc-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sc-header-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-dim);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.sc-header-btn:hover:not(:disabled),
+.sc-header-btn:focus-visible,
+.sc-header-btn.is-open {
+    background: var(--surface-3);
+    color: var(--text);
+}
+
+.sc-header-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.sc-header-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.sc-header-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Thin vertical divider before the close button */
+.sc-header-divider {
+    display: inline-block;
+    width: 1px;
+    height: 20px;
+    margin: 0 2px;
+    background: var(--border);
+}
+
+/* Phosphor icons inherit the text colour */
+.ph-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: -0.125em;
+}
+
+/* The drawer close button keeps its old class (tests, custom headers): beat next.css's round grey style. */
+body[data-theme] .next-content-overlay .next-content-overlay-panel-container .next-content-overlay-panel .sc-header-btn,
+.next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel .sc-header-btn {
+    width: 34px;
+    height: 34px;
+    margin-left: 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-dim);
+}
+
+body[data-theme] .next-content-overlay .next-content-overlay-panel-container .next-content-overlay-panel .sc-header-btn:hover:not(:disabled),
+.next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel .sc-header-btn:hover:not(:disabled) {
+    background: var(--surface-3);
+    color: var(--text);
+}
+
+/* Header dropdown trigger: no extra box around the shared button */
+.sc-header-dd-trigger {
+    display: inline-flex;
+    outline: none;
+}
+
+/* Big KPI number: plain text colour (colour lives on the icon tile only) */
+.sc-kpi-value {
+    color: var(--text);
+}
+
+/* Token text colours for numbers and small status text */
+.sc-text { color: var(--text); }
+.sc-text-dim { color: var(--text-dim); }
+.sc-text-muted { color: var(--text-muted); }
+.sc-text-accent { color: var(--accent); }
+.sc-text-pending { color: var(--pending); }
+.sc-text-progress { color: var(--progress); }
+.sc-text-complete { color: var(--complete); }
+.sc-text-closed { color: var(--closed); }
+.sc-text-over { color: var(--over); }
+
+/* Widget frame (header bar + body) in theme tokens */
+.sc-widget-head {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.sc-widget-body {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 0;
+    color: var(--text);
+}
+
+.sc-mini-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+/* ── Ship Code: shared status pill (order status, colour categories = the status tokens) ─────────────────── */
+.sc-status-pill {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 0 8px;
+    border: 1px solid var(--closed-border, var(--border));
+    border-radius: 999px;
+    background: var(--closed-bg, var(--surface-3));
+    color: var(--closed);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
+}
+.sc-status-pill--pending { border-color: var(--pending-border, var(--border)); background: var(--pending-bg); color: var(--pending); }
+.sc-status-pill--progress { border-color: var(--progress-border, var(--border)); background: var(--progress-bg); color: var(--progress); }
+.sc-status-pill--complete { border-color: var(--complete-border, var(--border)); background: var(--complete-bg); color: var(--complete); }
+.sc-status-pill--over { border-color: color-mix(in srgb, var(--over) 35%, transparent); background: color-mix(in srgb, var(--over) 12%, transparent); color: var(--over); }
+
+/* ── filter pills (selected = accent tint) ─────────────────────────────────────────────────────────────── */
+.sc-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.sc-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-dim);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.sc-pill:hover { background: var(--surface-3); color: var(--text); }
+.sc-pill.is-selected,
+.sc-pill[aria-pressed='true'] {
+    border-color: transparent;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-weight: 600;
+}
+.sc-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ── buttons (primary = accent, secondary = surface + border) ──────────────────────────────────────────── */
+.sc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text-dim);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.sc-btn:hover { background: var(--surface-3); color: var(--text); }
+.sc-btn:disabled { opacity: 0.6; cursor: default; }
+.sc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sc-btn svg, .sc-btn .ph-icon { width: 16px; height: 16px; flex-shrink: 0; }
+.sc-btn--primary { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+.sc-btn--primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); color: var(--accent-fg); }
+.sc-btn--34 { height: 34px; }
