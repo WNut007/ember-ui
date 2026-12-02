@@ -1,0 +1,15 @@
+<button
+    type={{or @type "button"}}
+    class="sc-icon-btn sc-icon-btn--{{this.size}} sc-icon-btn--{{this.variant}} {{if @active 'is-active'}} {{@class}}"
+    aria-label={{@label}}
+    aria-pressed={{if @active "true"}}
+    data-sc-tooltip={{this.tooltip}}
+    data-sc-tooltip-placement={{@tooltipPlacement}}
+    disabled={{@disabled}}
+    data-test-icon-button={{this.icon}}
+    {{on "click" this.click}}
+    ...attributes
+>
+    <PhIcon @name={{this.icon}} @size={{this.iconSize}} />
+    {{yield}}
+</button>

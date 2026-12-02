@@ -1,0 +1,34 @@
+{{#if this.path}}
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 256 256"
+        fill="currentColor"
+        class={{this.classNames}}
+        data-icon={{this.faName}}
+        data-ph={{this.phosphorName}}
+        focusable="false"
+        aria-hidden={{if @title "false" "true"}}
+        role={{if @title "img"}}
+        aria-label={{@title}}
+        ...attributes
+    >{{#if @title}}<title>{{@title}}</title>{{/if}}<path d={{this.path}} /></svg>
+{{else}}
+    <this.FontAwesomeIcon
+        @icon={{@icon}}
+        @prefix={{@prefix}}
+        @size={{@size}}
+        @spin={{@spin}}
+        @pulse={{@pulse}}
+        @fixedWidth={{@fixedWidth}}
+        @border={{@border}}
+        @listItem={{@listItem}}
+        @rotation={{@rotation}}
+        @pull={{@pull}}
+        @flip={{@flip}}
+        @transform={{@transform}}
+        @mask={{@mask}}
+        @symbol={{@symbol}}
+        @title={{@title}}
+        ...attributes
+    />
+{{/if}}

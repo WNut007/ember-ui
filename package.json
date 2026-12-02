@@ -186,6 +186,9 @@
         "before": [
             "ember-cli-postcss"
         ],
+        "after": [
+            "@fortawesome/ember-fontawesome"
+        ],
         "configPath": "tests/dummy/config"
     },
     "prettier": {

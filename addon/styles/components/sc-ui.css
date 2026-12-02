@@ -165,8 +165,8 @@ body[data-theme] .sc-kpi-card {
 }
 
 .sc-header-btn svg {
-    width: 16px;
-    height: 16px;
+    width: 18px; /* header / toolbar icon buttons: 18px icons */
+    height: 18px;
 }
 
 /* Thin vertical divider before the close button */
@@ -321,3 +321,148 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
 .sc-btn--primary { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); font-weight: 600; }
 .sc-btn--primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); color: var(--accent-fg); }
 .sc-btn--34 { height: 34px; }
+
+/* ── IconButton: the one icon-only button (square, 4px corners) ─────────────────────────────────────
+   sm 28 (row actions, chips) · md 34 (headers, toolbars, search bars) · lg 40 (map control stack).
+   default: 1px border, surface, dim icon · hover surface-3 · active accent-bg + accent icon · danger --over. */
+.sc-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-dim);
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.sc-icon-btn--sm {
+    width: 28px;
+    height: 28px;
+}
+
+.sc-icon-btn--lg {
+    width: 40px;
+    height: 40px;
+}
+
+.sc-icon-btn:hover:not(:disabled) {
+    background: var(--surface-3);
+    color: var(--text);
+}
+
+.sc-icon-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.sc-icon-btn.is-active,
+.sc-icon-btn:active:not(:disabled) {
+    background: var(--accent-bg);
+    border-color: var(--accent-bg);
+    color: var(--accent);
+}
+
+.sc-icon-btn--ghost {
+    border-color: transparent;
+    background: transparent;
+}
+
+.sc-icon-btn--primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-fg);
+}
+
+.sc-icon-btn--primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    color: var(--accent-fg);
+}
+
+.sc-icon-btn--danger {
+    color: var(--over);
+}
+
+.sc-icon-btn--danger:hover:not(:disabled) {
+    color: var(--over);
+}
+
+.sc-icon-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.sc-icon-btn-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sc-icon-btn-stack {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* ── Chip tooltip (utils/sc-tooltip.js): replaces browser title tooltips ─────────────────────────── */
+.sc-tooltip {
+    position: fixed;
+    z-index: 100000;
+    max-width: 240px;
+    padding: 3px 8px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.1s ease;
+}
+
+.sc-tooltip.is-visible {
+    opacity: 1;
+}
+
+.sc-tooltip::after {
+    content: '';
+    position: absolute;
+    left: var(--sc-tooltip-arrow-x, 50%);
+    width: 7px;
+    height: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.sc-tooltip[data-placement='top']::after {
+    bottom: -4.5px;
+    border-top: 0;
+    border-left: 0;
+}
+
+.sc-tooltip[data-placement='bottom']::after {
+    top: -4.5px;
+    border-bottom: 0;
+    border-right: 0;
+}
+
+/* Phosphor glyphs drawn by <FaIcon> (components/fa-icon.js): square, same box as FontAwesome's */
+.svg-inline--fa.sc-ph-fa {
+    width: 1em;
+}
+
+.svg-inline--fa.sc-ph-fa.fa-fw {
+    width: 1.25em;
+}
