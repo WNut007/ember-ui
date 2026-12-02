@@ -137,7 +137,7 @@ body[data-theme] .sc-kpi-card {
     width: 34px;
     height: 34px;
     padding: 0;
-    border-radius: 8px;
+    border-radius: 4px; /* 4px corners everywhere */
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text-dim);
@@ -191,7 +191,7 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     width: 34px;
     height: 34px;
     margin-left: 0;
-    border-radius: 8px;
+    border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text-dim);
