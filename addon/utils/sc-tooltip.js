@@ -23,6 +23,16 @@ export function tooltipTextFor(el) {
 export function positionTooltip(tip, rect, viewport = { width: window.innerWidth, height: window.innerHeight }) {
     const gap = 8;
     const tipRect = tip.getBoundingClientRect();
+    // right: beside the element (vertical control stacks), when it fits; otherwise above / below as usual
+    if (tip.dataset.preferred === 'right' && rect.right + gap + tipRect.width <= viewport.width - 4) {
+        const middle = rect.top + rect.height / 2;
+        const topRight = Math.min(Math.max(4, middle - tipRect.height / 2), viewport.height - tipRect.height - 4);
+        tip.dataset.placement = 'right';
+        tip.style.top = `${Math.round(topRight)}px`;
+        tip.style.left = `${Math.round(rect.right + gap)}px`;
+        tip.style.setProperty('--sc-tooltip-arrow-y', `${Math.round(middle - topRight)}px`);
+        return 'right';
+    }
     const preferBelow = tip.dataset.preferred === 'bottom';
     const fitsAbove = rect.top - tipRect.height - gap >= 4;
     const placement = preferBelow || !fitsAbove ? 'bottom' : 'top';

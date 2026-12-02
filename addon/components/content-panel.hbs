@@ -16,7 +16,12 @@
                 >
                     {{#if (and @caretLeft (not @hideCaret))}}
                         <span class="icon-container" {{did-insert this.trackIconContainer}} {{on "click" this.toggle}}>
-                            <FaIcon @icon={{if this.isOpen (concat (or @caretIcon "chevron") "-down") (concat (or @caretIcon "chevron") "-up")}} @prefix="fas" />
+                            {{#if (eq @caretIcon "caret")}}
+                                {{! sidebar sections: 14px bold caret, down when open, right when closed }}
+                                <PhIcon @name={{if this.isOpen "caret-down-bold" "caret-right-bold"}} @size="14" class="sc-panel-caret" />
+                            {{else}}
+                                <FaIcon @icon={{if this.isOpen (concat (or @caretIcon "chevron") "-down") (concat (or @caretIcon "chevron") "-up")}} @prefix="fas" />
+                            {{/if}}
                         </span>
                     {{/if}}
 

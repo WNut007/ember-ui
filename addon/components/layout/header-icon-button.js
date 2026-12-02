@@ -53,6 +53,11 @@ export default class LayoutHeaderIconButtonComponent extends Component {
         return this.args.helpText ?? this.args.text ?? null;
     }
 
+    /** @size="sm" (or buttonComponentArgs.size): 28x28 for tree rows and table row actions; default 34x34. */
+    get isSmall() {
+        return (this.args.buttonComponentArgs?.size ?? this.args.size) === 'sm';
+    }
+
     get visible() {
         return this.args.visible !== false;
     }

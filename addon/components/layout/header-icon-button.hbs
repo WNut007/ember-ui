@@ -6,8 +6,8 @@
 {{#if this.visible}}
     <button
         type="button"
-        class="sc-header-btn {{@class}}"
-        title={{this.label}}
+        class="sc-header-btn {{if this.isSmall 'sc-header-btn--sm'}} {{@class}}"
+        data-sc-tooltip={{this.label}}
         aria-label={{this.label}}
         disabled={{this.isDisabled}}
         data-test-header-icon-button={{this.icon}}
