@@ -1,0 +1,64 @@
+import Component from '@glimmer/component';
+import { inject as service } from '@ember/service';
+import { action } from '@ember/object';
+
+/**
+ * Font Awesome names the header buttons are registered with, mapped to their Phosphor icon and label key.
+ * Anything else falls back to the given name (a Phosphor name) and the button's own help text.
+ */
+export const HEADER_ICONS = {
+    pencil: { icon: 'pencil-simple', label: 'edit' },
+    'pencil-alt': { icon: 'pencil-simple', label: 'edit' },
+    pen: { icon: 'pencil-simple', label: 'edit' },
+    edit: { icon: 'pencil-simple', label: 'edit' },
+    'pencil-simple': { icon: 'pencil-simple', label: 'edit' },
+    ellipsis: { icon: 'dots-three-bold', label: 'more' },
+    'ellipsis-h': { icon: 'dots-three-bold', label: 'more' },
+    'dots-three': { icon: 'dots-three-bold', label: 'more' },
+    'dots-three-bold': { icon: 'dots-three-bold', label: 'more' },
+    times: { icon: 'x', label: 'close' },
+    xmark: { icon: 'x', label: 'close' },
+    x: { icon: 'x', label: 'close' },
+};
+
+export function headerIconFor(name) {
+    return HEADER_ICONS[name] ?? null;
+}
+
+/**
+ * Works both with angle brackets (@icon, @label, @onClick, @disabled, @permission) and as a DropdownButton
+ * @buttonComponent (curly args: class, disabled, helpText; the click is handled by the dropdown trigger).
+ */
+export default class LayoutHeaderIconButtonComponent extends Component {
+    @service intl;
+    @service abilities;
+
+    get known() {
+        return headerIconFor(this.args.icon ?? this.args.buttonComponentArgs?.icon);
+    }
+
+    get icon() {
+        return this.known?.icon ?? this.args.icon ?? this.args.buttonComponentArgs?.icon ?? 'dots-three-bold';
+    }
+
+    get label() {
+        if (this.args.label) return this.args.label;
+        if (this.known) return this.intl.t(`ember-ui.components.layout.resource.panel.header-actions.${this.known.label}`);
+        return this.args.helpText ?? this.args.text ?? null;
+    }
+
+    get visible() {
+        return this.args.visible !== false;
+    }
+
+    get isDisabled() {
+        if (this.args.disabled) return true;
+        return Boolean(this.args.permission && this.abilities.cannot(this.args.permission));
+    }
+
+    @action click(event) {
+        if (this.isDisabled) return;
+        const fn = this.args.onClick;
+        if (typeof fn === 'function') fn(event);
+    }
+}

@@ -188,7 +188,50 @@ module('Integration | Component | layout/resource/panel/header-actions', functio
             await click('.my-cancel');
 
             assert.deepEqual(pressed, ['cancel']);
-            assert.dom('.my-cancel svg').hasClass('fa-xmark', 'the default cancel icon is a cross');
+            assert.dom('.my-cancel svg').hasClass('ph-x', 'the close icon is the Phosphor cross');
+            assert.dom('.my-cancel').hasClass('sc-header-btn', 'shared 34x34 header button');
+            assert.dom('.my-cancel').hasAttribute('aria-label', 'Close');
+        });
+    });
+
+    module('shared header icon buttons', function () {
+        test('edit and the more menu are 34x34 header buttons with Phosphor icons and labels, a divider before close', async function (assert) {
+            this.set('onPressCancel', () => pressed.push('cancel'));
+            this.set('actionButtons', [
+                { icon: 'pencil', fn: () => pressed.push('edit') },
+                { id: 'more', icon: 'ellipsis-h', iconPrefix: 'fas', items: [{ text: 'Delete', fn: () => pressed.push('delete') }] },
+            ]);
+
+            await render(hbs`<Layout::Resource::Panel::HeaderActions @resource={{this.resource}} @actionButtons={{this.actionButtons}} @onPressCancel={{this.onPressCancel}} />`);
+
+            const buttons = findAll('.sc-header-btn');
+            assert.deepEqual(
+                buttons.map((b) => [b.querySelector('svg').getAttribute('class').match(/ph-([a-z-]+)$/)[1], b.getAttribute('aria-label')]),
+                [
+                    ['pencil-simple', 'Edit'],
+                    ['dots-three-bold', 'More'],
+                    ['x', 'Close'],
+                ]
+            );
+            assert.dom('.sc-header-divider').exists({ count: 1 });
+            assert.strictEqual(buttons[2].previousElementSibling.classList.contains('sc-header-divider'), true, 'divider sits right before close');
+            assert.dom('button.btn').doesNotExist('no old-style buttons left');
+
+            await click(buttons[0]);
+            await click('[data-test-header-icon-button="dots-three-bold"]');
+            await click(findAll('.next-dd-item')[0]);
+            await click('[data-test-header-close]');
+            assert.deepEqual(pressed, ['edit', 'delete', 'cancel']);
+        });
+
+        test('a button without permission is disabled', async function (assert) {
+            this.owner.lookup('service:abilities').cannot = () => true;
+            this.set('actionButtons', [{ icon: 'pencil', permission: 'fleet-ops update vehicle', fn: () => pressed.push('edit') }]);
+
+            await render(hbs`<Layout::Resource::Panel::HeaderActions @resource={{this.resource}} @actionButtons={{this.actionButtons}} />`);
+
+            assert.dom('.sc-header-btn').isDisabled();
+            assert.dom('.sc-header-divider').doesNotExist('no close button, no divider');
         });
     });
 

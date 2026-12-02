@@ -21,17 +21,63 @@
             />
         {{/if}}
     {{/if}}
-    <Layout::Resource::ActionButtons @buttons={{@actionButtons}} @dropdownIcon="ellipsis" @dropdownSize="sm" @renderInPlace={{true}} />
+    {{#if this.otherButtons.length}}
+        <Layout::Resource::ActionButtons @buttons={{this.otherButtons}} @dropdownIcon="ellipsis" @dropdownSize="sm" @renderInPlace={{true}} />
+    {{/if}}
+    {{#each this.iconButtons as |button|}}
+        {{#if button.items}}
+            <DropdownButton
+                @buttonComponent={{component "layout/header-icon-button"}}
+                @buttonComponentArgs={{hash icon=button.icon}}
+                @helpText={{button.helpText}}
+                @renderInPlace={{or button.renderInPlace true}}
+                @horizontalPosition="right"
+                @disabled={{button.disabled}}
+                @permission={{button.permission}}
+                @triggerClass="sc-header-dd-trigger"
+                data-test-header-more
+                as |dd|
+            >
+                <div class="next-dd-menu mt-1 mx-0" role="menu">
+                    {{#each button.items as |item|}}
+                        {{#if item.separator}}
+                            <div class="next-dd-menu-seperator"></div>
+                        {{else}}
+                            <div class="px-1 {{item.wrapperClass}}">
+                                <a
+                                    href="javascript:;"
+                                    class="next-dd-item {{item.class}} {{if item.disabled 'disabled'}}"
+                                    disabled={{item.disabled}}
+                                    {{on "click" (dropdown-fn dd (or item.fn item.onClick (noop)))}}
+                                >
+                                    {{#if item.icon}}
+                                        <div class="w-7 flex-grow-0 flex-shrink-0">
+                                            <FaIcon @icon={{item.icon}} />
+                                        </div>
+                                    {{/if}}
+                                    <span>{{or item.text item.label}}</span>
+                                </a>
+                            </div>
+                        {{/if}}
+                    {{/each}}
+                </div>
+            </DropdownButton>
+        {{else}}
+            <Layout::HeaderIconButton
+                @icon={{button.icon}}
+                @label={{button.helpText}}
+                @onClick={{if button.perform (perform button.perform) (or button.onClick button.fn)}}
+                @disabled={{button.disabled}}
+                @permission={{button.permission}}
+                @visible={{button.visible}}
+            />
+        {{/if}}
+    {{/each}}
     {{#if @onPressCancel}}
-        <button
-            type="button"
-            class="next-content-overlay-panel-cancel-button {{@cancelButtonClass}}"
-            {{set-height @cancelButtonHeight}}
-            {{set-width @cancelButtonWidth}}
-            {{on "click" @onPressCancel}}
-        >
-            <FaIcon @icon={{or @cancelIcon "times"}} @size={{@iconSize}} @prefix={{or @iconPrefix "fas"}} class={{@iconClass}} />
-        </button>
+        {{#if this.hasActionsBeforeClose}}
+            <span class="sc-header-divider" aria-hidden="true"></span>
+        {{/if}}
+        <Layout::HeaderIconButton @icon="x" @onClick={{@onPressCancel}} class="next-content-overlay-panel-cancel-button {{@cancelButtonClass}}" data-test-header-close />
     {{/if}}
     {{yield to="end"}}
 </div>

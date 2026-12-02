@@ -1,0 +1,19 @@
+{{!--
+    Shared icon button for drawer / panel / card headers: 34x34, 8 px radius, 1 px border, surface background,
+    dim icon (sc-ui.css .sc-header-btn). Also the trigger of a header dropdown (DropdownButton @buttonComponent).
+    <Layout::HeaderIconButton @icon="pencil-simple" @label="Edit" @onClick={{this.edit}} />
+--}}
+{{#if this.visible}}
+    <button
+        type="button"
+        class="sc-header-btn {{@class}}"
+        title={{this.label}}
+        aria-label={{this.label}}
+        disabled={{this.isDisabled}}
+        data-test-header-icon-button={{this.icon}}
+        {{on "click" this.click}}
+        ...attributes
+    >
+        <PhIcon @name={{this.icon}} />
+    </button>
+{{/if}}

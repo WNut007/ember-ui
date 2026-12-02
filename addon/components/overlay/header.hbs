@@ -130,15 +130,11 @@
             </button>
         {{/if}}
         {{#if @onPressCancel}}
-            <button
-                type="button"
-                class="next-content-overlay-panel-cancel-button {{@cancelButtonClass}}"
-                {{set-height @cancelButtonHeight}}
-                {{set-width @cancelButtonWidth}}
-                {{on "click" this.cancel}}
-            >
-                <FaIcon @icon={{or @cancelIcon "times"}} @size={{@iconSize}} @prefix={{or @iconPrefix "fas"}} class={{@iconClass}} />
-            </button>
+            {{! Shared 34x34 header button (Layout::HeaderIconButton), thin divider before it when there are actions. }}
+            {{#if (or (has-block "actions") @actionButtons.length @overlay.onMaximize @overlay.onMinimize)}}
+                <span class="sc-header-divider" aria-hidden="true"></span>
+            {{/if}}
+            <Layout::HeaderIconButton @icon="x" @onClick={{this.cancel}} class="next-content-overlay-panel-cancel-button {{@cancelButtonClass}}" data-test-header-close />
         {{/if}}
     </div>
 </div>
