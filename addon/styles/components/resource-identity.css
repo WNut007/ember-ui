@@ -41,7 +41,7 @@ body[data-theme='dark'] .resource-hover-card .resource-hover-card-inner {
 .resource-summary-image,
 .resource-summary-icon {
     @apply h-9 w-9 border border-gray-200 object-cover dark:border-gray-700;
-    border-radius: 9999px;
+    border-radius: var(--radius);
 }
 
 .resource-summary-icon {

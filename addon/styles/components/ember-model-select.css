@@ -52,7 +52,7 @@
     height: calc(100% - 2px);
     padding: 0 15px;
     background: #fff;
-    border-radius: 4px;
+    border-radius: var(--radius);
     display: flex;
     align-items: center;
 }

@@ -11,7 +11,7 @@
 .next-sidebar-navigator-item,
 .next-sidebar-navigator-back {
     width: 100%;
-    border-radius: 0.375rem;
+    border-radius: var(--radius);
 }
 
 .next-sidebar-navigator-primary-action {

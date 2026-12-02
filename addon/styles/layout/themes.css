@@ -54,3 +54,7 @@ html[data-theme="midnight"] {
   --sc-accent-50:245 252 249; --sc-accent-100:236 250 243; --sc-accent-200:213 244 229; --sc-accent-300:183 236 210; --sc-accent-400:140 224 182; --sc-accent-500:95 212 154; --sc-accent-600:77 191 133; --sc-accent-700:59 124 95; --sc-accent-800:42 85 68; --sc-accent-900:30 56 48;
   color-scheme: dark;
 }
+
+:root {
+  --radius:4px; --radius-sm:3px;
+}

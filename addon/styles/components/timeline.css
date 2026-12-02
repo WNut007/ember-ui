@@ -47,7 +47,7 @@
 .timeline-arrow-left,
 .timeline-arrow-right {
     border: none;
-    border-radius: 6px;
+    border-radius: var(--radius);
     color: white;
     cursor: pointer;
     font-size: 14px;

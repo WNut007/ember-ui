@@ -135,7 +135,7 @@
     align-items: center;
     background: rgb(255 255 255);
     border: 1px solid rgb(229 231 235);
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     color: rgb(2 132 199);
     display: flex;
     font-size: 0.875rem;

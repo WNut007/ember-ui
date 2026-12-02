@@ -105,7 +105,7 @@ a.navbar-logo {
     height: 32px;
     margin-right: 1rem;
     box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    border-radius: 0.25rem;
+    border-radius: var(--radius);
     transition: opacity 200ms ease-in-out;
 }
 
@@ -116,7 +116,7 @@ a.navbar-logo:hover {
 a.navbar-logo > img {
     width: 32px;
     height: 32px;
-    border-radius: 0.25rem;
+    border-radius: var(--radius);
 }
 
 .leaflet-container a {

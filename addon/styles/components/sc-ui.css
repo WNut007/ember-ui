@@ -55,7 +55,7 @@ body[data-theme] .sc-kpi-card {
     flex-shrink: 0;
     width: 32px;
     height: 32px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-size: 15px;
     background: var(--surface-3);
     color: var(--text-dim);
@@ -102,7 +102,7 @@ body[data-theme] .sc-kpi-card {
     font-size: 13px;
     line-height: 1.4;
     padding: 2px 8px;
-    border-radius: 6px;
+    border-radius: var(--radius);
     color: var(--text-muted);
     background: transparent;
     border: 0;
@@ -137,7 +137,7 @@ body[data-theme] .sc-kpi-card {
     width: 34px;
     height: 34px;
     padding: 0;
-    border-radius: 4px; /* 4px corners everywhere */
+    border-radius: var(--radius); /* 4px corners everywhere */
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text-dim);
@@ -191,7 +191,7 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     width: 34px;
     height: 34px;
     margin-left: 0;
-    border-radius: 4px;
+    border-radius: var(--radius);
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text-dim);
@@ -241,7 +241,7 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
 
 .sc-mini-card {
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: var(--surface);
 }
 
@@ -252,7 +252,7 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     flex-shrink: 0;
     padding: 0 8px;
     border: 1px solid var(--closed-border, var(--border));
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     background: var(--closed-bg, var(--surface-3));
     color: var(--closed);
     font-size: 12px;
@@ -277,7 +277,7 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     height: 28px;
     padding: 0 12px;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     background: var(--surface);
     color: var(--text-dim);
     font-size: 13px;
@@ -305,7 +305,7 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     height: 34px;
     padding: 0 12px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: var(--surface);
     color: var(--text-dim);
     font-size: 13px;

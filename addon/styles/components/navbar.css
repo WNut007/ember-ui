@@ -132,8 +132,8 @@ body.sandbox-console .fleetbase-console-navbar::after {
     text-align: center;
     color: #4a5568;
     font-weight: 700;
-    border-bottom-left-radius: 0.5rem;
-    border-bottom-right-radius: 0.5rem;
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
     box-shadow:
         0 4px 6px -1px rgba(0, 0, 0, 0.1),
         0 2px 4px -1px rgba(0, 0, 0, 0.06);

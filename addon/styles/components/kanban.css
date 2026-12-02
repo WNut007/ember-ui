@@ -158,7 +158,7 @@
 
 .kanban-board .kanban-columns-container::-webkit-scrollbar-thumb {
   background: #cbd5e1; /* Light gray */
-  border-radius: 6px;
+  border-radius: var(--radius);
   border: 2px solid transparent; /* Creates padding around the thumb */
   background-clip: content-box; /* Makes border act as padding */
 }

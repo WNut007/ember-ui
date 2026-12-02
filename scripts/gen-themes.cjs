@@ -87,5 +87,8 @@ for (const name of ['slate', 'light', 'midnight']) {
         .join(' ');
     css += `\n${sel} {\n  ${tokens[name]}\n  ${g}\n  ${a}\n  color-scheme: ${name === 'midnight' ? 'dark' : 'light'};\n}\n`;
 }
+// Shape is the same in every theme: 4px corners everywhere, 3px for status tags; only avatars and dots are round.
+// Tailwind's rounded-sm/DEFAULT/md/lg/xl/2xl/3xl read these (console tailwind.config.js).
+css += `\n:root {\n  --radius:4px; --radius-sm:3px;\n}\n`;
 fs.writeFileSync(out, css);
 console.log('wrote', out, css.length, 'bytes');

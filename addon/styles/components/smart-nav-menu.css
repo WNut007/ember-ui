@@ -74,7 +74,7 @@
     min-height: 200px;
     display: flex;
     flex-direction: column;
-    border-radius: 8px;
+    border-radius: var(--radius);
     overflow: hidden;
     /* Dark theme defaults (matches .next-dd-menu dark bg) */
     background-color: #1f2937; /* gray-800 */
@@ -438,7 +438,7 @@ a.snm-dropdown-card,
     width: 24px;
     height: 24px;
     margin-left: 4px;
-    border-radius: 4px;
+    border-radius: var(--radius);
     border: none;
     background: transparent;
     cursor: pointer;
@@ -505,7 +505,7 @@ a.snm-dropdown-card,
     width: 680px;
     max-width: calc(100vw - 2rem);
     max-height: 60vh;
-    border-radius: 8px;
+    border-radius: var(--radius);
     overflow: hidden;
     @apply bg-gray-900 border border-gray-700 shadow-next-nav;
 }

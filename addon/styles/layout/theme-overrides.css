@@ -334,7 +334,7 @@ body[data-theme] .fleet-ops-kpi-tile-pop:hover {
     display: inline-flex;
     width: 1.5rem;
     height: 1rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius);
     overflow: hidden;
     border: 1px solid var(--border-bright);
     flex-shrink: 0;

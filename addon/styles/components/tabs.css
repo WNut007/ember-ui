@@ -184,7 +184,7 @@ body[data-theme='dark'] .ui-tabs > nav .ui-tab:disabled {
 }
 
 .fleetbase-pill-tabs > nav > a.ui-tab {
-    border-radius: 1rem;
+    border-radius: var(--radius);
     border: 1px solid #374151;
     background-color: #1f2937;
     margin-right: 0.75rem;

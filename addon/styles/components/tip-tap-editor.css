@@ -3,7 +3,7 @@
     flex-direction: column;
     border: 1px #e2e8f0 solid;
     background-color: #fff;
-    border-radius: 0.25rem;
+    border-radius: var(--radius);
     box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
@@ -16,8 +16,8 @@ body[data-theme='dark'] .tip-tap-editor {
     padding: 0.5rem;
     background-color: #ffffff;
     color: #000000;
-    border-bottom-left-radius: 0.25rem;
-    border-bottom-right-radius: 0.25rem;
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
 }
 
 body[data-theme='dark'] .tip-tap-editor > div.tiptap[contenteditable='true'] {
@@ -67,7 +67,7 @@ body[data-theme='dark'] .tip-tap-editor > div.tiptap[contenteditable='true'] blo
     white-space: pre;
     font-family: monospace;
     padding: 0.25rem 0.75rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius);
     background-color: #f3f4f6;
     box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
@@ -163,8 +163,8 @@ body[data-theme='dark'] .tip-tap-editor > .tip-tap-editor-controls {
 .tip-tap-editor > .tip-tap-editor-controls .tip-tap-colorpicker > input[type='color'] {
     border: 1px rgba(17, 24, 39, 1) solid;
     border-right: 0px;
-    border-top-left-radius: 0.25rem;
-    border-bottom-left-radius: 0.25rem;
+    border-top-left-radius: var(--radius);
+    border-bottom-left-radius: var(--radius);
     width: 18px;
     height: 22.8px;
     background-color: transparent;
@@ -182,8 +182,8 @@ body[data-theme='dark'] .tip-tap-editor > .tip-tap-editor-controls {
 }
 
 .tip-tap-editor > .tip-tap-editor-controls .tip-tap-colorpicker > input[type='color' i]::-webkit-color-swatch {
-    border-top-left-radius: 0.25rem;
-    border-bottom-left-radius: 0.25rem;
+    border-top-left-radius: var(--radius);
+    border-bottom-left-radius: var(--radius);
     border: unset;
 }
 
@@ -192,7 +192,7 @@ body[data-theme='dark'] .tip-tap-editor > .tip-tap-editor-controls {
     flex-direction: row;
     align-items: flex-start;
     padding: 0.15rem 0.2rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius);
     background-color: #e2e8f0;
     gap: 0.25rem;
 }
@@ -207,8 +207,8 @@ body[data-theme='dark'] .tip-tap-editor > .tip-tap-editor-controls > .tip-tap-ed
 
 .tip-tap-editor > .tip-tap-editor-controls > .tip-tap-editor-control-group.grouped-buttons > .ember-basic-dropdown:first-child > .ember-basic-dropdown-trigger > .btn-wrapper > button,
 .tip-tap-editor > .tip-tap-editor-controls > .tip-tap-editor-control-group.grouped-buttons > .btn-wrapper:first-child > button {
-    border-top-left-radius: 0.25rem;
-    border-bottom-left-radius: 0.25rem;
+    border-top-left-radius: var(--radius);
+    border-bottom-left-radius: var(--radius);
     border-right: 0;
 }
 
@@ -219,8 +219,8 @@ body[data-theme='dark'] .tip-tap-editor > .tip-tap-editor-controls > .tip-tap-ed
 
 .tip-tap-editor > .tip-tap-editor-controls > .tip-tap-editor-control-group.grouped-buttons > .ember-basic-dropdown:last-child > .ember-basic-dropdown-trigger > .btn-wrapper > button,
 .tip-tap-editor > .tip-tap-editor-controls > .tip-tap-editor-control-group.grouped-buttons > .btn-wrapper:last-child > button {
-    border-top-right-radius: 0.25rem;
-    border-bottom-right-radius: 0.25rem;
+    border-top-right-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
     border-left: 0;
 }
 

@@ -17,7 +17,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 50%;
+    border-radius: var(--radius-sm);
     font-size: 10px;
     font-weight: bold;
 }

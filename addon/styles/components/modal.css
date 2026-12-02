@@ -19,7 +19,7 @@
     --flb-modal-bg: #fff;
     --flb-modal-border-color: transparent;
     --flb-modal-border-width: 1px;
-    --flb-modal-border-radius: 0.5rem;
+    --flb-modal-border-radius: var(--radius);
     --flb-modal-box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
     --flb-modal-inner-border-radius: calc(0.5rem - 1px);
     --flb-modal-header-padding-x: 1rem;
