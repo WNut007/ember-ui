@@ -6,8 +6,8 @@
     --tab-text-secondary: #4b5563;
     --tab-text-hover: #111827;
     --tab-hover-bg: #f3f4f6;
-    --tab-active-indicator: #3b82f6;
-    --tab-focus-ring: #3b82f6;
+    --tab-active-indicator: var(--accent);
+    --tab-focus-ring: var(--accent);
     --tab-close-hover: #e5e7eb;
 }
 
@@ -19,8 +19,8 @@ body[data-theme='dark'] {
     --tab-text-secondary: #9ca3af;
     --tab-text-hover: #ffffff;
     --tab-hover-bg: #374151;
-    --tab-active-indicator: #3b82f6;
-    --tab-focus-ring: #3b82f6;
+    --tab-active-indicator: var(--accent);
+    --tab-focus-ring: var(--accent);
     --tab-close-hover: #4b5563;
 }
 
@@ -281,7 +281,7 @@ body[data-theme='dark'] .tab-badge {
 
 @media (prefers-contrast: high) {
     .tab-navigation[data-style='github'] .tab-item--active {
-        --tab-active-indicator: #2563eb;
+        --tab-active-indicator: var(--accent);
     }
 
     .tab-navigation .tab-item {

@@ -105,8 +105,8 @@
 }
 
 .timeline-item.active::after {
-    background-color: rgb(59, 130, 246);
-    border-color: rgb(37, 99, 235);
+    background-color: var(--accent);
+    border-color: var(--accent-hover);
 }
 
 .timeline-item::after {

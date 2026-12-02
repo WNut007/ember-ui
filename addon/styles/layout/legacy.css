@@ -848,7 +848,7 @@ body[data-theme='dark'] .ui-input-info-block.magic > .ui-input-info-block-inner 
 
 .ui-combo-box .options-list a.combo-box-option.selected:hover,
 .ui-combo-box .options-list a.combo-box-option.selected {
-    background-color: #76a9fa !important;
+    background-color: var(--accent-bg) !important;
 }
 
 .ui-combo-box .options-list a.combo-box-option.selected:hover,

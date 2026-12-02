@@ -191,28 +191,33 @@ a.btn.btn-success:active,
 a.btn.btn-magic,
 .fc-button.btn-magic,
 .ui-full-calendar .fc-button.btn-magic {
-    @apply text-white bg-indigo-600 border-indigo-700 shadow-sm;
+    @apply shadow-sm;
+    color: var(--accent-fg);
+    background-color: var(--accent);
+    border-color: var(--accent);
 }
 
 .btn.btn-magic:hover:not(:disabled),
 a.btn.btn-magic:hover:not(:disabled),
 .fc-button.btn-magic:hover:not(:disabled),
 .ui-full-calendar .fc-button.btn-magic:hover:not(:disabled) {
-    @apply bg-indigo-500 text-white;
+    background-color: var(--accent-hover);
+    color: var(--accent-fg);
 }
 
 .btn.btn-magic:focus,
 a.btn.btn-magic:focus,
 .fc-button.btn-magic:focus,
 .ui-full-calendar .fc-button.btn-magic:focus {
-    @apply outline-0 border-indigo-700;
+    @apply outline-0;
+    border-color: var(--accent-hover);
 }
 
 .btn.btn-magic:active,
 a.btn.btn-magic:active,
 .fc-button.btn-magic:active,
 .ui-full-calendar .fc-button.btn-magic:active {
-    @apply bg-indigo-700;
+    background-color: var(--accent-hover);
 }
 
 .btn.btn-black,
@@ -240,7 +245,7 @@ a.btn.btn-black:focus,
 a.btn.btn-black:active,
 .fc-button.btn-black:active,
 .ui-full-calendar .fc-button.btn-black:active {
-    @apply bg-indigo-900;
+    @apply bg-gray-900;
 }
 
 .btn.btn-secondary,

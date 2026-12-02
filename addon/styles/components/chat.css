@@ -245,8 +245,8 @@ body[data-theme='dark'] .chat-window-participants-container {
 }
 
 .chat-window-participants-container > .chat-window-participant-name {
-    border: 1px #2563eb solid;
-    color: #e5e7eb;
+    border: 1px color-mix(in srgb, var(--accent) 35%, transparent) solid;
+    color: var(--accent);
     font-size: 0.65rem;
     width: 70px;
     overflow: hidden;
@@ -254,7 +254,7 @@ body[data-theme='dark'] .chat-window-participants-container {
     white-space: nowrap;
     border-radius: 0.5rem;
     padding: 0.25rem;
-    background-color: #3b82f6;
+    background-color: var(--accent-bg);
     box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
@@ -535,7 +535,7 @@ body[data-theme='dark'] .chat-message-container .chat-message-content-bubble-con
 
 .chat-message-container .chat-message-content-bubble-container .chat-message-attachments-container .chat-attachment-file-preview:hover,
 .chat-message-container .chat-message-content-bubble-container .chat-message-attachments-container .chat-attachment-file-preview:focus {
-    border-color: #3b82f6;
+    border-color: var(--accent);
 }
 
 .chat-message-container .chat-message-content-bubble-container .chat-message-attachments-container .chat-attachment-file-preview .chat-attachment-file-preview-filename {
@@ -914,17 +914,17 @@ body[data-theme='dark'] .chat-message-container .chat-message-sender-bubble > .c
 
 .chat-inbox-conversation-row:hover,
 .chat-inbox-conversation-row.is-open {
-    border-color: #bad5f5;
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
     background:
-        linear-gradient(135deg, #fff, #eef6ff),
+        linear-gradient(135deg, #fff, var(--accent-bg)),
         #f6fbff;
     box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
 }
 
 .chat-inbox-conversation-row.has-unread {
-    border-color: #9cc4f1;
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
     background:
-        linear-gradient(135deg, #f8fbff, #eaf4ff),
+        linear-gradient(135deg, #f8fbff, var(--accent-bg)),
         #f0f7ff;
 }
 
@@ -936,7 +936,7 @@ body[data-theme='dark'] .chat-message-container .chat-message-sender-bubble > .c
     left: 0;
     width: 3px;
     border-radius: 0 9999px 9999px 0;
-    background-color: #3485e2;
+    background-color: var(--accent);
 }
 
 .chat-inbox-conversation-main {
@@ -994,8 +994,8 @@ body[data-theme='dark'] .chat-message-container .chat-message-sender-bubble > .c
     justify-content: center;
     font-size: 0.65rem;
     font-weight: 700;
-    color: #16539a;
-    background-color: #e6f0fb;
+    color: var(--accent);
+    background-color: var(--accent-bg);
 }
 
 .chat-inbox-conversation-avatar-count {
@@ -1037,7 +1037,7 @@ body[data-theme='dark'] .chat-message-container .chat-message-sender-bubble > .c
 }
 
 .chat-inbox-conversation-row.has-unread .chat-inbox-conversation-title {
-    color: #0f4f94;
+    color: var(--accent);
 }
 
 .chat-inbox-conversation-time {
@@ -1126,8 +1126,8 @@ body[data-theme='dark'] .chat-message-container .chat-message-sender-bubble > .c
     border-radius: 9999px;
     font-size: 0.68rem;
     font-weight: 700;
-    color: #fff;
-    background-color: #3485e2;
+    color: var(--accent-fg);
+    background-color: var(--accent);
     box-shadow: 0 0 0 2px #fff;
 }
 
@@ -1193,8 +1193,8 @@ body[data-theme='dark'] .chat-message-container .chat-message-sender-bubble > .c
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 0.5rem;
-    color: #3485e2;
-    background-color: #e6f0fb;
+    color: var(--accent);
+    background-color: var(--accent-bg);
 }
 
 .chat-compose-form {
@@ -1230,9 +1230,9 @@ body[data-theme='dark'] .chat-message-container .chat-message-sender-bubble > .c
 }
 
 .chat-compose-form > input:focus {
-    border-color: #3485e2;
+    border-color: var(--accent);
     outline: 0;
-    box-shadow: 0 0 0 1px #3485e2;
+    box-shadow: 0 0 0 1px var(--accent);
 }
 
 .chat-compose-selected-users {
@@ -1247,12 +1247,12 @@ body[data-theme='dark'] .chat-message-container .chat-message-sender-bubble > .c
     align-items: center;
     max-width: 100%;
     gap: 0.35rem;
-    border: 1px solid #bad5f5;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
     border-radius: 9999px;
     padding: 0.2rem 0.35rem 0.2rem 0.2rem;
     font-size: 0.75rem;
-    color: #16539a;
-    background-color: #e6f0fb;
+    color: var(--accent);
+    background-color: var(--accent-bg);
 }
 
 .chat-compose-selected-user img {
@@ -1269,7 +1269,7 @@ body[data-theme='dark'] .chat-message-container .chat-message-sender-bubble > .c
 
 .chat-compose-selected-user button {
     display: inline-flex;
-    color: #16539a;
+    color: var(--accent);
 }
 
 .chat-compose-contact-row {
@@ -1287,7 +1287,7 @@ body[data-theme='dark'] .chat-message-container .chat-message-sender-bubble > .c
 
 .chat-compose-contact-row:hover,
 .chat-compose-contact-row.is-selected {
-    background-color: #eef6ff;
+    background-color: var(--accent-bg);
 }
 
 .chat-compose-contact-avatar-wrap {
@@ -1348,8 +1348,8 @@ body[data-theme='dark'] .chat-message-container .chat-message-sender-bubble > .c
     width: 1.65rem;
     height: 1.65rem;
     border-radius: 0.5rem;
-    color: #3485e2;
-    background-color: #e6f0fb;
+    color: var(--accent);
+    background-color: var(--accent-bg);
 }
 
 .chat-compose-footer {
@@ -1431,7 +1431,7 @@ body[data-theme='dark'] .chat-inbox-conversation-row {
 
 body[data-theme='dark'] .chat-inbox-conversation-row:hover,
 body[data-theme='dark'] .chat-inbox-conversation-row.is-open {
-    border-color: #2563eb;
+    border-color: var(--accent);
     background:
         linear-gradient(135deg, #111827, #172235),
         #1f2937;
@@ -1439,10 +1439,10 @@ body[data-theme='dark'] .chat-inbox-conversation-row.is-open {
 }
 
 body[data-theme='dark'] .chat-inbox-conversation-row.has-unread {
-    border-color: #2563eb;
+    border-color: var(--accent);
     background:
-        linear-gradient(135deg, #102033, #0f2740),
-        #102033;
+        linear-gradient(135deg, var(--accent-bg), var(--accent-bg)),
+        var(--surface);
 }
 
 body[data-theme='dark'] .chat-inbox-conversation-row.has-unread .chat-inbox-conversation-title,
@@ -1484,9 +1484,9 @@ body[data-theme='dark'] .chat-compose-contact-check,
 body[data-theme='dark'] .chat-compose-selected-user,
 body[data-theme='dark'] .chat-inbox-conversation-avatar-count,
 body[data-theme='dark'] .chat-inbox-conversation-avatar-empty {
-    border-color: #16539a;
-    color: #bad5f5;
-    background-color: #0d2f57;
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    color: var(--accent);
+    background-color: var(--accent-bg);
 }
 
 @media (max-width: 767px) {

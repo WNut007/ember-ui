@@ -214,7 +214,7 @@ export default class ActivityLogComponent extends Component {
             default:
                 return {
                     text: this.intl.t('ember-ui.js.components.activity-log.updated'),
-                    class: 'bg-indigo-50 text-indigo-700 ring-indigo-200 dark:bg-indigo-900/20 dark:text-indigo-300 dark:ring-indigo-800',
+                    class: 'bg-blue-50 text-blue-700 ring-blue-200 dark:bg-blue-900/20 dark:text-blue-300 dark:ring-blue-800',
                 };
         }
     }

@@ -226,7 +226,7 @@ a.snm-dropdown-card,
 }
 
 .snm-dropdown-card-link:hover .snm-dropdown-card-icon {
-    color: #60a5fa; /* blue-400 */
+    color: var(--accent);
 }
 
 .snm-dropdown-card-title {
@@ -389,7 +389,7 @@ a.snm-dropdown-card,
 }
 
 .snm-dropdown-item:hover .snm-dropdown-item-icon {
-    color: #60a5fa; /* blue-400 */
+    color: var(--accent);
 }
 
 .snm-dropdown-item-title {
@@ -454,12 +454,12 @@ a.snm-dropdown-card,
 
 .snm-dropdown-pin-btn:hover {
     background-color: #374151; /* gray-700 */
-    color: #60a5fa; /* blue-400 */
+    color: var(--accent);
 }
 
 .snm-dropdown-pin-btn:active {
-    background-color: #1d4ed8; /* blue-700 */
-    color: #fff;
+    background-color: var(--accent-bg);
+    color: var(--accent);
 }
 
 /* ── Dropdown footer ────────────────────────────────────────────────────────── */
@@ -481,7 +481,7 @@ a.snm-dropdown-card,
 }
 
 .snm-dropdown-customise-link:hover {
-    color: #60a5fa; /* blue-400 */
+    color: var(--accent);
 }
 
 /* ── Customiser panel ───────────────────────────────────────────────────────── */
@@ -725,7 +725,7 @@ body[data-theme='light'] .snm-dropdown-item-icon {
 }
 
 body[data-theme='light'] .snm-dropdown-item:hover .snm-dropdown-item-icon {
-    color: #2563eb; /* blue-600 */
+    color: var(--accent);
 }
 
 body[data-theme='light'] .snm-dropdown-footer {
@@ -738,7 +738,7 @@ body[data-theme='light'] .snm-dropdown-customise-link {
 }
 
 body[data-theme='light'] .snm-dropdown-customise-link:hover {
-    color: #2563eb; /* blue-600 */
+    color: var(--accent);
 }
 
 body[data-theme='light'] .snm-dropdown-items::-webkit-scrollbar-thumb {
@@ -806,7 +806,7 @@ body[data-theme='light'] .snm-dropdown-card-icon {
 
 body[data-theme='light'] a.snm-dropdown-card:hover .snm-dropdown-card-icon,
 body[data-theme='light'] .snm-dropdown-card[href]:hover .snm-dropdown-card-icon {
-    color: #2563eb; /* blue-600 */
+    color: var(--accent);
 }
 
 body[data-theme='light'] .snm-dropdown-card-description {
@@ -829,11 +829,11 @@ body[data-theme='light'] .snm-dropdown-pin-btn {
 }
 body[data-theme='light'] .snm-dropdown-pin-btn:hover {
     background-color: #f3f4f6; /* gray-100 */
-    color: #2563eb; /* blue-600 */
+    color: var(--accent);
 }
 body[data-theme='light'] .snm-dropdown-pin-btn:active {
-    background-color: #dbeafe; /* blue-100 */
-    color: #1d4ed8; /* blue-700 */
+    background-color: var(--accent-bg);
+    color: var(--accent);
 }
 body[data-theme='light'] .snm-more-btn.is-open {
     @apply bg-gray-200 text-gray-900 rounded;

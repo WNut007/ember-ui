@@ -1540,12 +1540,12 @@ nav.next-sidebar {
 }
 
 .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel + .gutter:hover {
-    border-right: 2px #76a9fa solid;
+    border-right: 2px var(--accent) solid;
 }
 
 .next-sidebar > .next-sidebar-content + .gutter:hover::before,
 .next-sidebar.sidebar-is-resizing > .next-sidebar-content + .gutter::before {
-    background-color: #76a9fa;
+    background-color: var(--accent);
 }
 
 .next-sidebar .next-nav-item {
@@ -1584,8 +1584,8 @@ body[data-theme='dark'] .next-sidebar .next-content-panel-wrapper .next-sidebar-
 }
 
 body[data-theme='light'] .next-sidebar .next-content-panel-wrapper .next-content-panel-container .next-content-panel > .next-content-panel-header.next-sidebar-panel-toggle:hover {
-    background-color: rgb(59 130 246 / 100%);
-    background-color: rgb(59 130 246 / var(--tw-bg-opacity));
+    background-color: var(--accent-bg);
+    background-color: var(--accent-bg);
 }
 
 .next-sidebar .next-sidebar-panel-container > .next-sidebar-panel > .next-content-panel > .next-sidebar-panel-toggle {
@@ -2677,7 +2677,7 @@ a.text-danger:hover {
 
 .filter-radio-option > input[type='radio'] {
     @apply h-3.5 w-3.5 cursor-pointer;
-    accent-color: rgb(37 99 235);
+    accent-color: var(--accent);
     margin: 0;
 }
 
@@ -2866,8 +2866,8 @@ a.text-danger:hover {
 .fleetbase-loader {
     width: 16px;
     height: 16px;
-    border: 3px solid rgba(37, 99, 235, 0.75);
-    border-bottom-color: rgb(96, 165, 250);
+    border: 3px solid color-mix(in srgb, var(--accent) 75%, transparent);
+    border-bottom-color: var(--accent);
     border-radius: 50%;
     display: inline-block;
     box-sizing: border-box;
@@ -2936,17 +2936,17 @@ body[data-theme='dark'] .x-fleetbase-file > .x-fleetbase-file-wrapper {
 }
 
 .x-fleetbase-file > .x-fleetbase-file-wrapper:hover {
-    border: 1px #3b82f6 solid;
+    border: 1px var(--accent) solid;
 }
 
 .x-fleetbase-file > .x-fleetbase-file-wrapper .x-fleetbase-file-name {
-    background-color: #3b82f6;
+    background-color: var(--accent);
     padding: 0.15rem;
     border-radius: 0.15rem;
     text-align: center;
     font-size: 0.75rem;
     line-height: 1rem;
-    color: #fff;
+    color: var(--accent-fg);
 }
 
 .x-fleetbase-file > .x-fleetbase-file-wrapper .x-fleetbase-file-preview {

@@ -345,8 +345,41 @@ body[data-theme] .fleet-ops-kpi-tile-pop:hover {
 }
 
 .sc-theme-swatch-light > span:first-child { background: #f6f5f1; }
-.sc-theme-swatch-light > span:last-child { background: #0b1f3a; }
+.sc-theme-swatch-light > span:last-child { background: #1f4d2b; }
 .sc-theme-swatch-slate > span:first-child { background: #eef1f4; }
 .sc-theme-swatch-slate > span:last-child { background: #2e4d6b; }
 .sc-theme-swatch-midnight > span:first-child { background: #0e1116; }
 .sc-theme-swatch-midnight > span:last-child { background: #5fd49a; }
+
+/* Top navigation (header) items: accent tint when active or open, neutral tint on hover */
+.next-view-header-item.active,
+.next-view-header-item.is-open,
+body[data-theme] .next-view-header-item.active,
+body[data-theme] .next-view-header-item.is-open,
+body[data-theme] a.next-view-header-item.active {
+    background-color: var(--accent-bg);
+    color: var(--accent);
+    box-shadow: none;
+}
+
+.next-view-header-item:hover:not(.active):not(.is-open),
+body[data-theme] .next-view-header-item:hover:not(.active):not(.is-open),
+body[data-theme] a.next-view-header-item:hover:not(.active):not(.is-open) {
+    background-color: var(--surface-3);
+    color: var(--text);
+    box-shadow: none;
+}
+
+/* Map / Table / Board switch: neutral pills, the active one an accent tint */
+.next-map-container-view-switch > button,
+body[data-theme] .next-map-container-view-switch > button {
+    background-color: var(--surface-3);
+    color: var(--text-dim);
+}
+
+.next-map-container-view-switch > button.active,
+body[data-theme] .next-map-container-view-switch > button.active {
+    background-color: var(--accent-bg);
+    color: var(--accent);
+    font-weight: 600;
+}

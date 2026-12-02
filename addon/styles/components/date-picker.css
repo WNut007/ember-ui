@@ -2,17 +2,17 @@
     @apply shadow-md shadow-gray-900;
     --adp-z-index: 999999;
     --adp-day-name-color: rgb(17, 24, 39);
-    --adp-cell-background-color-selected: rgba(59, 130, 246, 1);
-    --adp-cell-background-color-selected-hover: rgba(96, 165, 250, 1);
-    --adp-cell-background-color-in-range: rgba(147, 197, 253, 0.1);
-    --adp-background-color-in-range-focused: rgba(147, 197, 253, 0.2);
+    --adp-cell-background-color-selected: var(--accent);
+    --adp-cell-background-color-selected-hover: var(--accent-hover);
+    --adp-cell-background-color-in-range: color-mix(in srgb, var(--accent) 10%, transparent);
+    --adp-background-color-in-range-focused: color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 body[data-theme='dark'].fleetbase-console .air-datepicker {
     --adp-background-color: rgb(55, 65, 81);
     --adp-background-color-hover: rgba(17, 24, 39, 0.75);
     --adp-background-color-active: rgb(31, 41, 55);
-    --adp-accent-color: rgba(96, 165, 250, 1);
+    --adp-accent-color: var(--accent);
     --adp-color: rgba(156, 163, 175, 1);
     --adp-color-secondary: rgba(243, 244, 246, 1);
     --adp-border-color: rgb(17, 24, 39);

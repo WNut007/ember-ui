@@ -6,7 +6,7 @@
 
 .remaining-normal {
     font-size: 24px;
-    color: #3498db;
+    color: var(--accent);
 }
 
 .remaining-low {
@@ -22,7 +22,7 @@
     height: 60px;
     border-radius: 50%;
     background-color: transparent;
-    border: 5px solid #3498db;
+    border: 5px solid var(--accent);
     animation: rotate 1s linear infinite;
 }
 

@@ -121,8 +121,8 @@
 }
 
 .fleetbase-calendar .ember-power-calendar-days .ember-power-calendar-day-grid .ember-power-calendar-day.ember-power-calendar-day--selected {
-    background-color: #88b7ff;
-    color: #1e1e1e;
+    background-color: var(--accent-bg);
+    color: var(--accent);
 }
 
 .fleetbase-daterange-input.input-group > div {

@@ -91,15 +91,15 @@
 
 .kanban-board .kanban-drop-indicator {
     height: 4px !important;
-    background: #3b82f6 !important;
+    background: var(--accent) !important;
     border-radius: 2px !important;
     margin: 8px 0 !important;
     opacity: 1 !important;
 }
 
 .kanban-board .kanban-column.drag-over {
-    background-color: rgba(59, 130, 246, 0.1) !important;
-    border: 2px dashed #3b82f6 !important;
+    background-color: color-mix(in srgb, var(--accent) 10%, transparent) !important;
+    border: 2px dashed var(--accent) !important;
 }
 
 .kanban-board .kanban-card-content {

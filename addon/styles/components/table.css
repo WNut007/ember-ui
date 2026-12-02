@@ -182,9 +182,9 @@
 }
 
 [data-theme='dark'] .next-table-empty-state-icon {
-    color: #93c5fd;
-    background: rgb(30 58 138 / 30%);
-    border-color: #1e40af;
+    color: var(--accent);
+    background: var(--accent-bg);
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 [data-theme='dark'] .next-table-empty-state-title {
@@ -200,13 +200,13 @@
 }
 
 [data-theme='dark'] .next-table-empty-state-docs-action {
-    color: #bfdbfe;
+    color: var(--accent);
 }
 
 [data-theme='dark'] .next-table-empty-state-docs-action:hover {
-    color: #dbeafe;
-    background: rgb(30 58 138 / 32%);
-    border-color: #1e40af;
+    color: var(--accent-hover);
+    background: var(--accent-bg);
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 [data-theme='light'] .table-wrapper {

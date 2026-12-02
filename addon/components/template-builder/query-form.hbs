@@ -13,7 +13,7 @@
             {{! Header }}
             <div class="flex items-center justify-between px-5 py-3.5 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
                 <div class="flex items-center space-x-2">
-                    <FaIcon @icon="database" class="w-4 h-4 text-indigo-500" />
+                    <FaIcon @icon="database" class="w-4 h-4 text-blue-500" />
                     <h3 class="text-sm font-semibold text-gray-900 dark:text-white">
                         {{if this.isEditing (t "ember-ui.components.template-builder.query-form.edit-query") (t "ember-ui.components.template-builder.query-form.new-query")}}
                     </h3>
@@ -81,12 +81,12 @@
                                 class="flex items-center space-x-2 px-2.5 py-2 rounded-lg border text-left transition-colors
                                     {{if
                                         (eq this.modelType rt.value)
-                                        'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300'
+                                        'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300'
                                         'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 text-gray-700 dark:text-gray-300'
                                     }}"
                                 {{on "click" (fn this.selectResourceType rt.value)}}
                             >
-                                <FaIcon @icon={{rt.icon}} class="w-3.5 h-3.5 flex-shrink-0 {{if (eq this.modelType rt.value) 'text-indigo-500' 'text-gray-400'}}" />
+                                <FaIcon @icon={{rt.icon}} class="w-3.5 h-3.5 flex-shrink-0 {{if (eq this.modelType rt.value) 'text-blue-500' 'text-gray-400'}}" />
                                 <span class="block text-xs font-medium truncate">{{rt.label}}</span>
                             </button>
                         {{/each}}

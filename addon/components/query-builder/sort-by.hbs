@@ -93,8 +93,8 @@
                                     </span>
                                     <span class="text-gray-500">→</span>
                                     <div class="flex items-center space-x-1">
-                                        <FaIcon @icon={{item.direction.icon}} @size="sm" class="text-indigo-600 dark:text-indigo-400" />
-                                        <span class="text-indigo-600 dark:text-indigo-400 font-medium">
+                                        <FaIcon @icon={{item.direction.icon}} @size="sm" class="text-blue-600 dark:text-blue-400" />
+                                        <span class="text-blue-600 dark:text-blue-400 font-medium">
                                             {{item.direction.label}}
                                         </span>
                                     </div>
@@ -105,7 +105,7 @@
 
                                 <button
                                     type="button"
-                                    class="text-gray-400 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors duration-200 p-1"
+                                    class="text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors duration-200 p-1"
                                     {{on "click" (fn this.toggleSortDirection index)}}
                                     title={{t "ember-ui.components.query-builder.sort-by.toggle-sort-direction"}}
                                 >
