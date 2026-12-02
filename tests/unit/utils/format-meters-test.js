@@ -14,7 +14,7 @@ module('Unit | Utility | format-meters', function () {
         assert.strictEqual(formatMeters(999), '1km');
         assert.strictEqual(formatMeters(500), '1km');
         assert.strictEqual(formatMeters(499), '0km', 'sub-half-kilometer collapses to zero');
-        assert.strictEqual(formatMeters(1234567), '1235km');
+        assert.strictEqual(formatMeters(1234567), '1,235km', 'thousands separators');
     });
 
     test('it rounds negative distances toward positive infinity', function (assert) {
@@ -37,7 +37,7 @@ module('Unit | Utility | format-meters', function () {
     });
 
     test('it handles very large values without switching to exponential notation', function (assert) {
-        assert.strictEqual(formatMeters(1e12), '1000000000km');
+        assert.strictEqual(formatMeters(1e12), '1,000,000,000km');
     });
 
     test('it always returns a km-suffixed string and is stable across calls', function (assert) {
