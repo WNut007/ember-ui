@@ -23,6 +23,17 @@ class AbilitiesStub extends Service {
     }
 }
 
+// A step of the active theme's gray ramp (ember-ui layout/themes.css: --sc-gray-N), resolved through a probe:
+// the Ship Code themes map Tailwind's gray utilities onto their own ramps, so the sidebar follows the theme.
+function themed(step) {
+    const probe = document.createElement('div');
+    probe.style.backgroundColor = `rgb(var(--sc-gray-${step}))`;
+    document.body.appendChild(probe);
+    const value = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return value;
+}
+
 module('Integration | Component | layout/sidebar/navigator', function (hooks) {
     setupRenderingTest(hooks);
     setupWindowMock(hooks);
@@ -543,7 +554,7 @@ module('Integration | Component | layout/sidebar/navigator', function (hooks) {
         assert.dom('#application-root-wormhole .next-sidebar-navigator-search-popover').exists();
         assert.dom('.next-sidebar-navigator-search-overlay').exists();
         assert.dom('.next-sidebar-navigator-search-popover').hasStyle({ position: 'fixed', width: '440px', zIndex: '900' });
-        assert.dom('.next-sidebar-navigator-search-popover').hasStyle({ borderColor: 'rgb(209, 213, 219)' });
+        assert.dom('.next-sidebar-navigator-search-popover').hasStyle({ borderColor: themed(300) });
         assert.notStrictEqual(getComputedStyle(document.querySelector('.next-sidebar-navigator-search-popover')).boxShadow, 'none', 'popover keeps a reduced explicit shadow');
         // openSearch walks `primed` -> (rAF) `opening` -> (180ms) `open`, so waitFor can catch
         // the popover while it is still primed and carrying neither class. Wait for the state
@@ -621,7 +632,7 @@ module('Integration | Component | layout/sidebar/navigator', function (hooks) {
             paddingRight: '8px',
             paddingBottom: '8px',
             paddingLeft: '8px',
-            backgroundColor: 'rgb(249, 250, 251)',
+            backgroundColor: themed(50),
         });
         assert.dom('.next-sidebar-navigator-search input').hasStyle({
             paddingTop: '0px',
@@ -633,13 +644,21 @@ module('Integration | Component | layout/sidebar/navigator', function (hooks) {
         });
     });
 
-    test('it uses gray active styling for light mode', async function (assert) {
+    test('the active item is an accent tint, never a solid fill', async function (assert) {
         await render(hbs`<Layout::Sidebar::Navigator @items={{this.items}} />`);
 
         const item = this.element.querySelector('.next-sidebar-navigator-item:first-of-type');
         item.classList.add('is-active');
 
-        assert.dom(item).hasStyle({ backgroundColor: 'rgb(229, 231, 235)', color: 'rgb(17, 24, 39)' });
+        // the theme's --accent-bg / --accent (ember-ui layout/theme-overrides.css), resolved through a probe
+        const probe = document.createElement('div');
+        probe.style.backgroundColor = 'var(--accent-bg)';
+        probe.style.color = 'var(--accent)';
+        document.body.appendChild(probe);
+        const expected = { backgroundColor: getComputedStyle(probe).backgroundColor, color: getComputedStyle(probe).color };
+        probe.remove();
+
+        assert.dom(item).hasStyle(expected);
         assert.dom('.next-sidebar-navigator-item:first-of-type').hasStyle({ cursor: 'default' });
     });
 

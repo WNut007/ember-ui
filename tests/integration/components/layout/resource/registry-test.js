@@ -11,6 +11,8 @@ const headerTexts = () =>
         .map((th) => th.textContent.trim())
         .filter(Boolean);
 const buttonWithIcon = (icon) => findAll('button').find((button) => button.querySelector(`svg.fa-${icon}`));
+// The resource panel header's more menu: the shared Phosphor header button (dots-three bold)
+const moreTrigger = () => find('[data-test-header-icon-button="dots-three-bold"]');
 const buttonWithText = (text) => findAll('button').find((button) => button.textContent.includes(text));
 
 async function clickFound(assert, element, what) {
@@ -242,7 +244,7 @@ module('Integration | Component | layout/resource registries', function (hooks) 
                 findAll('button').some((button) => button.textContent.includes('Print label')),
                 'the registered header button renders'
             );
-            await clickFound(assert, buttonWithIcon('ellipsis'), 'the dropdown trigger');
+            await clickFound(assert, moreTrigger(), 'the dropdown trigger');
             assert.deepEqual(
                 menuItems().map((item) => item.textContent.trim()),
                 ['Void', 'Send to Acme']
@@ -260,7 +262,7 @@ module('Integration | Component | layout/resource registries', function (hooks) 
 
             await render(hbs`<Layout::Resource::Panel @registry="ledger:invoice:details" @resource={{this.resource}} />`);
 
-            await clickFound(assert, buttonWithIcon('ellipsis'), 'the dropdown trigger');
+            await clickFound(assert, moreTrigger(), 'the dropdown trigger');
             assert.deepEqual(
                 menuItems().map((item) => item.textContent.trim()),
                 ['Send to Acme']
@@ -272,7 +274,7 @@ module('Integration | Component | layout/resource registries', function (hooks) 
 
             await render(hbs`<Layout::Resource::Panel @registry="ledger:invoice:details" @resource={{this.resource}} />`);
 
-            assert.notOk(buttonWithIcon('ellipsis'));
+            assert.notOk(moreTrigger());
         });
 
         test('a custom header component receives the merged buttons', async function (assert) {

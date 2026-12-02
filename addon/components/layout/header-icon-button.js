@@ -29,6 +29,8 @@ export function headerIconFor(name) {
  * Works both with angle brackets (@icon, @label, @onClick, @disabled, @permission) and as a DropdownButton
  * @buttonComponent (curly args: class, disabled, helpText; the click is handled by the dropdown trigger).
  */
+const FALLBACK_LABELS = { edit: 'Edit', more: 'More', close: 'Close' };
+
 export default class LayoutHeaderIconButtonComponent extends Component {
     @service intl;
     @service abilities;
@@ -43,7 +45,11 @@ export default class LayoutHeaderIconButtonComponent extends Component {
 
     get label() {
         if (this.args.label) return this.args.label;
-        if (this.known) return this.intl.t(`ember-ui.components.layout.resource.panel.header-actions.${this.known.label}`);
+        if (this.known) {
+            // the console translates these (th: แก้ไข / เพิ่มเติม / ปิด); English when an app has no translation
+            const key = `ember-ui.components.layout.resource.panel.header-actions.${this.known.label}`;
+            return this.intl.exists?.(key) ? this.intl.t(key) : FALLBACK_LABELS[this.known.label];
+        }
         return this.args.helpText ?? this.args.text ?? null;
     }
 

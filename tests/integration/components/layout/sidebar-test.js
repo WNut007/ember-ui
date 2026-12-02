@@ -3,6 +3,17 @@ import { setupRenderingTest } from 'dummy/tests/helpers';
 import { render, settled, triggerEvent } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 
+// A step of the active theme's gray ramp (ember-ui layout/themes.css: --sc-gray-N), resolved through a probe:
+// the Ship Code themes map Tailwind's gray utilities onto their own ramps, so the sidebar follows the theme.
+function themed(step) {
+    const probe = document.createElement('div');
+    probe.style.backgroundColor = `rgb(var(--sc-gray-${step}))`;
+    document.body.appendChild(probe);
+    const value = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return value;
+}
+
 module('Integration | Component | layout/sidebar', function (hooks) {
     setupRenderingTest(hooks);
 
@@ -110,7 +121,7 @@ module('Integration | Component | layout/sidebar', function (hooks) {
         const edgeStyles = window.getComputedStyle(sidebar, '::after');
 
         assert.strictEqual(edgeStyles.width, '1px');
-        assert.strictEqual(edgeStyles.backgroundColor, 'rgb(229, 231, 235)');
+        assert.strictEqual(edgeStyles.backgroundColor, themed(200), 'the theme gray-200');
 
         if (originalTheme) {
             document.body.dataset.theme = originalTheme;
@@ -129,7 +140,7 @@ module('Integration | Component | layout/sidebar', function (hooks) {
         const edgeStyles = window.getComputedStyle(sidebar, '::after');
 
         assert.strictEqual(edgeStyles.width, '1px');
-        assert.strictEqual(edgeStyles.backgroundColor, 'rgb(55, 65, 81)');
+        assert.strictEqual(edgeStyles.backgroundColor, themed(700), 'the theme gray-700');
 
         if (originalTheme) {
             document.body.dataset.theme = originalTheme;

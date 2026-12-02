@@ -94,13 +94,13 @@ module('Integration | Component | query-builder/limit', function (hooks) {
     test('the active quick option is highlighted', async function (assert) {
         await render(TEMPLATE);
 
-        assert.dom(quickLimitButton('50')).hasClass('border-indigo-300', 'the default matches a quick option');
-        assert.dom(quickLimitButton('100')).doesNotHaveClass('border-indigo-300');
+        assert.dom(quickLimitButton('50')).hasClass('border-blue-300', 'the default matches a quick option');
+        assert.dom(quickLimitButton('100')).doesNotHaveClass('border-blue-300');
 
         await click(quickLimitButton('100'));
 
-        assert.dom(quickLimitButton('100')).hasClass('border-indigo-300');
-        assert.dom(quickLimitButton('50')).doesNotHaveClass('border-indigo-300');
+        assert.dom(quickLimitButton('100')).hasClass('border-blue-300');
+        assert.dom(quickLimitButton('50')).doesNotHaveClass('border-blue-300');
     });
 
     test('the limit can be removed and the remove control then disappears', async function (assert) {
