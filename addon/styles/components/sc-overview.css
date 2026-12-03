@@ -708,3 +708,20 @@
 .sc-ov-map-zoom button:hover {
     background: var(--surface-3);
 }
+
+/*
+ * Overview map: dark navy in Slate (the default) and Midnight, as in the mockup. Option A2, chosen 3 Dec: the
+ * current OpenStreetMap tiles through a CSS filter, so no new tile provider. Light Paper keeps the plain tiles.
+ * The navy vehicle markers get a light halo so they stay visible on the dark map.
+ */
+html:not([data-theme='light']) .sc-ov-map .leaflet-tile-pane {
+    filter: grayscale(1) invert(1) sepia(1) hue-rotate(185deg) saturate(2.6) brightness(0.62) contrast(1.05);
+}
+
+html:not([data-theme='light']) .sc-ov-map .leaflet-container {
+    background: #0d1b30;
+}
+
+html:not([data-theme='light']) .sc-ov-map .leaflet-marker-pane img {
+    filter: drop-shadow(0 0 1px rgb(255 255 255 / 90%)) drop-shadow(0 0 3px rgb(255 255 255 / 45%));
+}
