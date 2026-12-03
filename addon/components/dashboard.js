@@ -5,16 +5,14 @@ import { next } from '@ember/runloop';
 
 /**
  * DashboardComponent for managing dashboards in an Ember application.
- * This component handles actions such as selecting, creating, deleting dashboards,
- * and managing widget selectors and dashboard editing states.
+ * It loads the dashboards for its slot, renders the header (title + <Dashboard::Actions>) and the
+ * widget grid, and hosts the widget selector panel.
  *
  * @extends Component
  */
 export default class DashboardComponent extends Component {
     @service store;
     @service intl;
-    @service notifications;
-    @service modalsManager;
     @service fetch;
     @service dashboard;
 
@@ -52,14 +50,6 @@ export default class DashboardComponent extends Component {
     }
 
     /**
-     * Action to select a dashboard.
-     * @param {Object} dashboard - The dashboard to be selected.
-     */
-    @action selectDashboard(dashboard) {
-        this.dashboard.selectDashboard.perform(dashboard);
-    }
-
-    /**
      * Sets the context for the widget selector panel.
      * @param {Object} widgetSelectorContext - The context object for the widget selector.
      */
@@ -68,69 +58,11 @@ export default class DashboardComponent extends Component {
     }
 
     /**
-     * Creates a new dashboard.
-     * @param {Object} dashboard - The dashboard to be created.
-     * @param {Object} [options={}] - Optional parameters for dashboard creation.
-     */
-    @action createDashboard(dashboard, options = {}) {
-        this.modalsManager.show('modals/create-dashboard', {
-            title: this.intl.t('component.dashboard.create-a-new-dashboard'),
-            acceptButtonText: this.intl.t('component.dashboard.confirm-create-dashboard'),
-            confirm: async (modal, done) => {
-                modal.startLoading();
-
-                // Get the name from the modal options
-                const { name } = modal.getOptions();
-
-                await this.dashboard.createDashboard.perform(name, {
-                    extension: this.args.extension,
-                    options: {
-                        widget_source_dashboard_id: this.dashboard.currentWidgetSourceDashboardId,
-                    },
-                });
-                done();
-            },
-            ...options,
-        });
-    }
-
-    /**
-     * Deletes a dashboard.
-     * @param {Object} dashboard - The dashboard to be deleted.
-     * @param {Object} [options={}] - Optional parameters for dashboard deletion.
-     */
-    // The only call site is dashboard.hbs, which passes the dashboard and nothing else.
-    @action deleteDashboard(dashboard, /* istanbul ignore next */ options = {}) {
-        if (this.dashboard.dashboards?.length === 1) {
-            return this.notifications.error(this.intl.t('component.dashboard.you-cannot-delete-this-dashboard'));
-        }
-
-        this.modalsManager.confirm({
-            title: this.intl.t('component.dashboard.are-you-sure-you-want-delete-dashboard', { dashboardName: dashboard.name }),
-            confirm: async (modal, done) => {
-                modal.startLoading();
-                await this.dashboard.deleteDashboard.perform(dashboard);
-                done();
-            },
-            ...options,
-        });
-    }
-
-    /**
      * Action to handle the addition of a widget.
      * @param {boolean} [state=true] - The state to set for adding a widget.
      */
-    // Both call sites in dashboard.hbs pass the state explicitly.
+    // The widget panel closes with an explicit false.
     @action onAddingWidget(/* istanbul ignore next */ state = true) {
         this.dashboard.onAddingWidget(state);
-    }
-
-    /**
-     * Changes the editing state of the dashboard.
-     * @param {boolean} [state=true] - The state to set for editing the dashboard.
-     */
-    // Both call sites in dashboard.hbs pass the state explicitly.
-    @action onChangeEdit(/* istanbul ignore next */ state = true) {
-        this.dashboard.onChangeEdit(state);
     }
 }

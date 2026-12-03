@@ -115,6 +115,75 @@
     font-weight: 600;
 }
 
+/* Overview header: brand tile, and the dashboard switcher / ⋯ as 40px icon buttons beside the refresh button */
+.sc-ov-logo {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius, 4px);
+    background: #0b1f3a; /* brand navy (shipcode-tms-logo) */
+}
+
+.sc-ov-header .sc-ov-dashboard-actions .btn-wrapper > .btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 4px);
+    background: var(--surface);
+    color: var(--text-dim);
+    box-shadow: none;
+}
+
+.sc-ov-header .sc-ov-dashboard-actions .btn-wrapper > .btn:hover {
+    background: var(--surface-3);
+}
+
+.sc-ov-header .sc-ov-dashboard-actions .btn-wrapper > .btn svg {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* Footer bar (navy, as in the mockup) */
+.sc-ov-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 100%;
+    padding: 0 20px;
+    border-radius: var(--radius, 4px);
+    background: #0b1f3a;
+    color: rgb(255 255 255 / 85%);
+    font-size: 13px;
+}
+
+.sc-ov-footer-zone,
+.sc-ov-footer-updated {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.sc-ov-footer-refresh {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius, 4px);
+    color: #fff;
+}
+
+.sc-ov-footer-refresh:hover {
+    background: rgb(255 255 255 / 12%);
+}
+
 /* Fleet picker: up to 104 fleets, so a search box and a scrolling list */
 .sc-ov-fleet.is-active {
     border-color: var(--accent);
@@ -127,6 +196,22 @@
 
 .sc-ov-fleet-menu {
     width: 18rem;
+}
+
+.sc-ov-fleet-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+}
+
+.sc-ov-fleet-item > span {
+    max-width: 100%;
+}
+
+.sc-ov-fleet-meta {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-muted);
 }
 
 .sc-ov-menu-search {
@@ -192,7 +277,8 @@
     width: 40px;
     height: 40px;
     font-size: 30px;
-    color: var(--text);
+    /* Phosphor fill weight, theme accent (navy in Slate), as in the mockup */
+    color: var(--accent);
 }
 
 .sc-ov-kpi-value {
@@ -273,7 +359,7 @@
     left: calc(50% + 22px);
     right: calc(-50% + 22px);
     height: 2px;
-    background: var(--text);
+    background: var(--accent);
 }
 
 .sc-ov-pipeline-label {
@@ -293,16 +379,12 @@
     justify-content: center;
     width: 40px;
     height: 40px;
-    border: 2px solid var(--text);
+    /* every step filled with the accent, white icon (mockup) */
+    border: 2px solid var(--accent);
     border-radius: 9999px;
-    background: var(--surface);
-    color: var(--text);
+    background: var(--accent);
+    color: var(--accent-fg);
     font-size: 18px;
-}
-
-.sc-ov-pipeline-dot.is-done {
-    background: var(--text);
-    color: var(--surface);
 }
 
 .sc-ov-pipeline-count {
