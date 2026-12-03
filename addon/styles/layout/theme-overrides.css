@@ -114,6 +114,17 @@ body[data-theme] table > tbody > tr.expandable-row:hover:not(.is-expanded) > td 
     border-color: var(--border);
 }
 
+/* Row hover: --surface-2 in every theme (phase 3 part 2 D); selected rows keep --accent-bg above.
+   :nth-child(n) only lifts the specificity over the old light/dark striping rules in table.css. */
+body[data-theme] .table-wrapper.table-fluid table tbody tr:nth-child(n):hover:not(.is-selected) > td,
+body[data-theme] .next-table-wrapper table > tbody > tr:nth-child(n):hover:not(.is-selected) > td {
+    background-color: var(--surface-2);
+}
+
+body[data-theme] .table-wrapper.table-fluid table tbody tr:nth-child(n):hover:not(.is-selected) {
+    box-shadow: none;
+}
+
 /* Pagination: the current page is solid accent */
 body[data-theme] .fleetbase-pagination .page-item.active {
     background-color: var(--accent);

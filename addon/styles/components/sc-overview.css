@@ -710,18 +710,39 @@
 }
 
 /*
- * Overview map: dark navy in Slate (the default) and Midnight, as in the mockup. Option A2, chosen 3 Dec: the
- * current OpenStreetMap tiles through a CSS filter, so no new tile provider. Light Paper keeps the plain tiles.
- * The navy vehicle markers get a light halo so they stay visible on the dark map.
+ * Map tiles never follow the theme (decision 3 Dec): normal OpenStreetMap colours in every theme, no tint or filter.
+ * Only the UI on top of the map (search, chips, menus, zoom, popups, credit chip) is themed.
  */
-html:not([data-theme='light']) .sc-ov-map .leaflet-tile-pane {
-    filter: grayscale(1) invert(1) sepia(1) hue-rotate(185deg) saturate(2.6) brightness(0.62) contrast(1.05);
+
+/* The console makes every basic-dropdown panel transparent; overview menus are cards. */
+body .ember-basic-dropdown-content.sc-ov-menu {
+    background: var(--surface);
+    color: var(--text);
 }
 
-html:not([data-theme='light']) .sc-ov-map .leaflet-container {
-    background: #0d1b30;
+/* Layer toggles: Phosphor checkboxes (the native input stays, visually hidden, for keyboard and screen readers). */
+.sc-ov-menu-check {
+    position: relative;
 }
 
-html:not([data-theme='light']) .sc-ov-map .leaflet-marker-pane img {
-    filter: drop-shadow(0 0 1px rgb(255 255 255 / 90%)) drop-shadow(0 0 3px rgb(255 255 255 / 45%));
+.sc-ov-menu-check input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sc-ov-menu-check .ph-icon {
+    flex: none;
+    color: var(--text-dim);
+}
+
+.sc-ov-menu-check.is-checked .ph-icon {
+    color: var(--accent);
+}
+
+.sc-ov-menu-check:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
 }

@@ -418,16 +418,28 @@ body[data-theme='dark'] .next-content-overlay .next-content-overlay-panel-contai
     @apply top-11;
 }
 
-.next-map-container .leaflet-popup .leaflet-popup-tip-container {
+/* Ship Code card popups (fleetops sc-map-card-popup) keep their arrow; other popups on the live map stay without. */
+.next-map-container .leaflet-popup:not(.sc-map-card-popup) .leaflet-popup-tip-container {
     @apply hidden;
 }
 
+/* Phase 3 part 2: themed card / chip in every theme, no dark boxes (4px corners, theme tokens). */
 .next-map-container .leaflet-popup-content-wrapper {
-    @apply rounded-md bg-gray-900 text-gray-100 shadow-next-nav border border-gray-900;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    color: var(--text);
 }
 
 .next-map-container .leaflet-tooltip {
-    @apply rounded-md bg-gray-900 text-gray-100 shadow-next-nav border border-gray-900 px-3 py-0.5 text-xs;
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    color: var(--text);
+    font-size: 12.5px;
 }
 
 .next-map-container .leaflet-tooltip.leaflet-tooltip-right:before {
