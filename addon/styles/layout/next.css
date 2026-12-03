@@ -755,7 +755,9 @@ html .leaflet-container .leaflet-control-attribution {
     line-height: 1.5;
 }
 
-html .leaflet-container .leaflet-control-attribution a {
+/* Outranks the dark themes' `body[data-theme='dark'] a:not([class*='text-'])` link colour (and its hover). */
+html body .leaflet-container .leaflet-control-attribution.leaflet-control a,
+html body .leaflet-container .leaflet-control-attribution.leaflet-control a:hover {
     color: #1d4ed8;
     text-decoration: underline;
 }
