@@ -115,6 +115,52 @@
     font-weight: 600;
 }
 
+/* Fleet picker: up to 104 fleets, so a search box and a scrolling list */
+.sc-ov-fleet.is-active {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.sc-ov-fleet-name {
+    max-width: 14rem;
+}
+
+.sc-ov-fleet-menu {
+    width: 18rem;
+}
+
+.sc-ov-menu-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sc-ov-menu-search input {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    box-shadow: none;
+}
+
+.sc-ov-menu-list {
+    max-height: 20rem;
+    overflow-y: auto;
+}
+
+.sc-ov-menu-note {
+    padding: 7px 10px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
 /* ── KPI strip: six tiles with separators ──────────────────────────────────────────────────────────── */
 .sc-ov-kpis {
     display: grid;
@@ -163,6 +209,11 @@
     font-size: 14px;
     font-weight: 500;
     color: var(--text-dim);
+}
+
+/* "▲ 100.0% vs prev. period" fits a 1/6-width tile at 1440px */
+.sc-ov-kpi .sc-widget-sub {
+    font-size: 12px;
 }
 
 .sc-ov-delta {
