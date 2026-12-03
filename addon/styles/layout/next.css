@@ -741,6 +741,25 @@ body[data-theme='dark'] .fleetbase-leaflet-map-container .leaflet-control-contai
     @apply transition-all duration-300;
 }
 
+/*
+ * Map tile credits (OpenStreetMap, CARTO when used) are a licence requirement: always visible and readable. One
+ * light chip with fixed dark text in every theme, so it reads the same on light tiles and on the navy-tinted ones
+ * (the dark themes otherwise turn the link light on Leaflet's white box).
+ */
+html .leaflet-container .leaflet-control-attribution {
+    padding: 1px 6px;
+    border-radius: var(--radius-sm, 3px) 0 0 0;
+    background: rgb(255 255 255 / 92%);
+    color: #374151;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+html .leaflet-container .leaflet-control-attribution a {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
 .next-map-search-bar-container {
     @apply absolute top-11 left-0 ml-20 mt-3 flex flex-col transition-all duration-300 opacity-0;
     z-index: 600;
