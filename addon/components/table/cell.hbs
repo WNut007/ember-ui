@@ -1,17 +1,30 @@
 {{#if @inHead}}
-    <th class="{{if @sortable 'is-sortable'}}" ...attributes {{did-insert this.setupComponent}}>
+    {{! A sortable header is one control (phase 3 part 7): the whole cell sorts on click, Enter or Space; the resizer
+        and any button, link or field inside the cell do not. }}
+    <th
+        class="{{if @sortable 'is-sortable'}} {{if (and @sortable this.isSorted) 'is-sorted'}}"
+        tabindex={{if @sortable "0"}}
+        aria-sort={{this.ariaSort}}
+        ...attributes
+        {{did-insert this.setupComponent}}
+        {{on "click" this.onHeaderClick}}
+        {{on "keydown" this.onHeaderKeydown}}
+    >
         <div class="th-inner-wrapper">
             <span class="th-content">{{yield}}</span>
             {{#if @sortable}}
-                <a href="javascript:;" class="sort-icon-wrapper" {{on "click" this.triggerSort}}>
+                <span class="sort-icon-wrapper" aria-hidden="true">
                     {{#if @showSortPriority}}
                         <span class="sort-priority-badge">{{@sortPriority}}</span>
                     {{/if}}
-                    <div>
-                        <FaIcon @icon="caret-up" class="sort-icon sort-icon-default {{if this.isAscending 'is-ascending'}}" />
-                        <FaIcon @icon="caret-down" class="sort-icon sort-icon-default {{if this.isDescending 'is-descending'}}" />
-                    </div>
-                </a>
+                    {{#if this.isAscending}}
+                        <PhIcon @name="arrow-up-bold" @size="13" class="sort-icon is-ascending" />
+                    {{else if this.isDescending}}
+                        <PhIcon @name="arrow-down-bold" @size="13" class="sort-icon is-descending" />
+                    {{else}}
+                        <PhIcon @name="caret-up-down" @size="13" class="sort-icon sort-icon-default" />
+                    {{/if}}
+                </span>
             {{/if}}
         </div>
         {{#if @resizable}}

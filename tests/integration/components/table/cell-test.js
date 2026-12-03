@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { render, click } from '@ember/test-helpers';
+import { render, click, triggerEvent, triggerKeyEvent } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 
 function tableContext(owner, table) {
@@ -132,6 +132,80 @@ module('Integration | Component | table/cell', function (hooks) {
             await render(hbs`<table><thead><tr><Table::Cell @inHead={{true}} @resizable={{true}} @column={{this.column}}>Name</Table::Cell></tr></thead></table>`);
 
             assert.dom('th .table-cell-resizer, th .resizer').exists('a resize handle is rendered');
+        });
+
+        test('clicking the header text sorts; clicking the resize handle does not', async function (assert) {
+            await render(hbs`
+                <table><thead><tr>
+                    <Table::Cell @inHead={{true}} @sortable={{true}} @resizable={{true}} @column={{this.column}}>Name</Table::Cell>
+                </tr></thead></table>
+            `);
+
+            await click('th .th-content');
+            assert.strictEqual(sorted.length, 1, 'the label sorts');
+            await click('th');
+            assert.strictEqual(sorted.length, 2, 'so does the rest of the cell');
+
+            await click('th .resizer');
+            assert.strictEqual(sorted.length, 2, 'the resize handle does not sort');
+        });
+
+        test('the click that ends a column resize does not sort', async function (assert) {
+            await render(hbs`
+                <table><thead><tr>
+                    <Table::Cell @inHead={{true}} @sortable={{true}} @resizable={{true}} @column={{this.column}}>Name</Table::Cell>
+                </tr></thead></table>
+            `);
+
+            await triggerEvent('th .resizer', 'mousedown', { clientX: 100 });
+            await triggerEvent(document, 'mousemove', { clientX: 140 });
+            await triggerEvent(document, 'mouseup');
+            await click('th .th-content');
+            assert.deepEqual(sorted, [], 'the drag ends on the header without sorting it');
+        });
+
+        test('controls inside a header cell do their own thing', async function (assert) {
+            const pressed = [];
+            this.set('press', () => pressed.push('menu'));
+            await render(hbs`
+                <table><thead><tr>
+                    <Table::Cell @inHead={{true}} @sortable={{true}} @column={{this.column}}>Name <button type="button" data-test-menu {{on "click" this.press}}>…</button></Table::Cell>
+                </tr></thead></table>
+            `);
+
+            await click('[data-test-menu]');
+            assert.deepEqual(pressed, ['menu']);
+            assert.deepEqual(sorted, [], 'a menu button does not sort');
+        });
+
+        test('a sortable header is focusable, sorts on Enter and Space, and reports aria-sort', async function (assert) {
+            await render(hbs`<table><thead><tr><Table::Cell @inHead={{true}} @sortable={{true}} @column={{this.column}}>Name</Table::Cell></tr></thead></table>`);
+
+            assert.dom('th').hasAttribute('tabindex', '0');
+            assert.dom('th').hasAttribute('aria-sort', 'none');
+            await triggerKeyEvent('th', 'keydown', 'Enter');
+            await triggerKeyEvent('th', 'keydown', ' ');
+            await triggerKeyEvent('th', 'keydown', 'Tab');
+            assert.strictEqual(sorted.length, 2, 'Enter and Space sort, other keys do not');
+        });
+
+        test('the sorted column is marked for its label and assistive tech', async function (assert) {
+            tableContext(this.owner, { sortColumns: [{ param: 'name', direction: 'desc' }], handleSort: () => {} });
+
+            await render(hbs`<table><thead><tr><Table::Cell @inHead={{true}} @sortable={{true}} @column={{this.column}}>Name</Table::Cell></tr></thead></table>`);
+
+            assert.dom('th').hasClass('is-sorted');
+            assert.dom('th').hasAttribute('aria-sort', 'descending');
+            assert.dom('.sort-icon.ph-arrow-down-bold').exists('one bold arrow for the active direction');
+        });
+
+        test('an unsortable header is not a control', async function (assert) {
+            await render(hbs`<table><thead><tr><Table::Cell @inHead={{true}}>Name</Table::Cell></tr></thead></table>`);
+            await click('th');
+
+            assert.dom('th').doesNotHaveAttribute('tabindex');
+            assert.dom('th').doesNotHaveAttribute('aria-sort');
+            assert.deepEqual(sorted, []);
         });
     });
 });

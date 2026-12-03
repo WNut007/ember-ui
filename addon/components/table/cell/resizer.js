@@ -61,8 +61,15 @@ export default class TableCellResizerComponent extends Component {
         this.tableCellNode.style.width = `${this.w + dx}px`;
     }
 
+    /** A click on the handle never reaches the header (it would sort the column). */
+    @action onClick(e) {
+        e.stopPropagation();
+    }
+
     @action onMouseUp() {
         this.resizerNode.classList.remove('resizing');
+        // the click that follows a drag lands on the header cell: Table::Cell ignores it (justResized)
+        if (this.tableCellNode?.dataset) this.tableCellNode.dataset.resizedAt = String(Date.now());
 
         document.removeEventListener('mousemove', this.onMouseMove);
         document.removeEventListener('mouseup', this.onMouseUp);

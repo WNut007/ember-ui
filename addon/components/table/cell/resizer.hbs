@@ -1,1 +1,2 @@
-<div class="resizer" {{did-insert this.setupComponent}} {{on "mousedown" this.onMouseDown}}></div>
+{{! a drag starts on mousedown (template-lint: no-pointer-down-event-binding does not apply to resizing) }}
+<div class="resizer" aria-hidden="true" {{! template-lint-disable no-pointer-down-event-binding }} {{did-insert this.setupComponent}} {{on "mousedown" this.onMouseDown}} {{on "click" this.onClick}}></div>
