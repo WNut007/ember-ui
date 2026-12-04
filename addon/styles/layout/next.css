@@ -742,7 +742,7 @@ body[data-theme='light'] .fleetbase-leaflet-map-container .leaflet-control-conta
 }
 
 .fleetbase-leaflet-map-container .leaflet-control-container .leaflet-bar.leaflet-control {
-    @apply bg-white rounded-full mb-3 flex flex-col items-center justify-center p-1 shadow-next-nav border-0 outline-0;
+    @apply bg-white rounded mb-3 flex flex-col items-center justify-center p-1 shadow-next-nav border-0 outline-0;
 }
 
 body[data-theme='dark'] .fleetbase-leaflet-map-container .leaflet-control-container .leaflet-bar.leaflet-control {

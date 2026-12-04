@@ -510,30 +510,31 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     transform: translateY(-50%) rotate(45deg);
 }
 
-/* Map control stack (fleetops map/toolbar): one vertical group of 40x40 buttons, 4px corners, Phosphor icons */
+/* Map controls (fleetops map/toolbar, part 9a-2 maptoolbar.png): two vertical groups of 40x40 buttons at the top left
+   of the map, 12px from its edges and 12px apart, 4px corners, Phosphor icons. The container itself draws nothing. */
 .next-map-container.next-map-container-layout-map .next-map-container-toolbar-container.sc-map-controls:not(.toolbar-container-horizontal) {
+    top: 12px;
+    left: 12px;
     width: auto;
-    padding: 3px;
-    gap: 0;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--shadow-md);
-}
-
-body[data-theme] .next-map-container.next-map-container-layout-map .sc-map-controls .next-map-container-toolbar-zoom-control,
-body[data-theme] .next-map-container.next-map-container-layout-map .sc-map-controls .next-map-container-toolbar-actions {
     margin: 0;
     padding: 0;
+    gap: 12px;
+    border: 0;
     border-radius: 0;
     background: transparent;
     box-shadow: none;
 }
 
-.next-map-container.next-map-container-layout-map .sc-map-controls:not(.toolbar-container-horizontal) .next-map-container-toolbar-actions {
-    margin-top: 3px;
-    padding-top: 3px;
-    border-top: 1px solid var(--border);
+body[data-theme] .next-map-container.next-map-container-layout-map .sc-map-controls .next-map-container-toolbar-zoom-control,
+body[data-theme] .next-map-container.next-map-container-layout-map .sc-map-controls .next-map-container-toolbar-actions {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
 }
 
 body[data-theme] .next-map-container.next-map-container-layout-map .sc-map-controls .toolbar-button {
