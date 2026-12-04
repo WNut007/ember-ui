@@ -1,0 +1,13 @@
+{{! A piece of metadata next to a title (phase 3 part 9a.4, badges.png "ป้ายข้อมูล"): no border or background, a 13px
+    icon and 12.5px dimmed text. @icon is a Phosphor name (PhIcon) or, with @faIcon, a FontAwesome name. Renders
+    nothing when there is no text, so callers can pass optional values straight through. }}
+{{#if (or @text (has-block))}}
+    <span class="sc-meta-chip {{@class}}" title={{@title}} ...attributes>
+        {{#if @icon}}
+            <PhIcon @name={{@icon}} @size="13" class="sc-meta-chip-icon" />
+        {{else if @faIcon}}
+            <FaIcon @icon={{@faIcon}} class="sc-meta-chip-icon" />
+        {{/if}}
+        <span class="sc-meta-chip-text">{{#if (has-block)}}{{yield}}{{else}}{{@text}}{{/if}}</span>
+    </span>
+{{/if}}

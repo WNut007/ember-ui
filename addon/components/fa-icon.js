@@ -16,7 +16,8 @@ export default class FaIconComponent extends Component {
     get phosphorName() {
         if (this.args.mask || this.args.symbol) return null;
         if (this.args.prefix === 'fab') return null; // brand logos stay FontAwesome
-        const name = phosphorNameFor(this.args.icon);
+        // Aliases (home, sliders-h, …) are looked up under FontAwesome's canonical name too (house, sliders, …).
+        const name = phosphorNameFor(this.args.icon) ?? phosphorNameFor(this.faName);
         return name && PHOSPHOR_PATHS[name] ? name : null;
     }
 

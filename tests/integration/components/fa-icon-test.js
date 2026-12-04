@@ -33,4 +33,16 @@ module('Integration | Component | fa-icon (Phosphor mapping)', function (hooks) 
         await render(hbs`<FaIcon @icon="rotate" @spin={{true}} @title="กำลังโหลด" />`);
         assert.dom('svg').hasClass('fa-spin').hasAttribute('role', 'img').hasAttribute('aria-label', 'กำลังโหลด');
     });
+
+    test('FontAwesome aliases use the mapping of their canonical name (part 9a.1)', async function (assert) {
+        this.set('icon', 'home');
+        await render(hbs`<FaIcon @icon={{this.icon}} />`);
+        assert.dom('svg').hasAttribute('data-ph', 'house', 'home is house').hasClass('sc-ph-fa');
+
+        this.set('icon', 'sliders-h');
+        assert.dom('svg').hasAttribute('data-ph', 'sliders-horizontal', 'sliders-h is sliders');
+
+        this.set('icon', 'store');
+        assert.dom('svg').hasAttribute('data-ph', 'storefront');
+    });
 });

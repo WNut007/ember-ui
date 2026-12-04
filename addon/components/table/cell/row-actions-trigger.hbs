@@ -1,0 +1,13 @@
+{{! The ⋮ trigger of a table's row-actions menu (phase 3 part 9a.2): a 28x28 ghost icon button, no background or
+    border until the row is hovered or the button is focused (see .sc-row-actions-btn in theme-overrides.css).
+    Used for the cheap closed placeholder and as the real dropdown's @buttonComponent. }}
+<button
+    type="button"
+    class="sc-row-actions-btn {{@class}}"
+    aria-label={{t "common.more-actions"}}
+    data-sc-tooltip={{t "common.more-actions"}}
+    disabled={{@disabled}}
+    data-test-row-actions-button
+>
+    <PhIcon @name="dots-three-bold" @size="17" class="sc-row-actions-icon" />
+</button>

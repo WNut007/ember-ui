@@ -11,7 +11,8 @@ module('Integration | Component | badge', function (hooks) {
 
         assert.dom('.status-badge').hasClass('in-transit-status-badge');
         assert.dom('.status-badge').hasText('In transit');
-        assert.dom('.status-badge svg[data-icon="circle"]').exists('renders the default status dot icon');
+        assert.dom('.status-badge .sc-status-dot').exists('renders the 6px status dot (part 9a.4)');
+        assert.dom('.status-badge').hasClass('sc-status-progress', 'in_transit is in the progress category');
     });
 
     test('it falls back to the info styling when no type or status is provided', async function (assert) {

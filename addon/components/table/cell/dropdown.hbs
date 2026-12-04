@@ -1,6 +1,7 @@
-<div class="cell-dropdown-button overflow-visible {{@column.wrapperClass}}" {{did-insert this.setupComponent}} ...attributes>
+<div class="cell-dropdown-button overflow-visible {{@column.wrapperClass}} {{if this.isRowActions 'sc-row-actions'}}" {{did-insert this.setupComponent}} ...attributes>
     {{#if this.activated}}
         <DropdownButton
+            @buttonComponent={{if this.isRowActions "table/cell/row-actions-trigger"}}
             @icon={{@column.ddButtonIcon}}
             @iconPrefix={{@column.ddButtonIconPrefix}}
             @text={{this.buttonText}}
@@ -44,14 +45,18 @@
                 {{on "click" this.activate}}
                 {{on "keydown" this.activateFromKeyboard}}
             >
-                <span class="btn-wrapper inline-flex rounded-md shadow-sm">
-                    <button class="btn btn-default btn-xs" type="button">
-                        {{#if @column.ddButtonIcon}}
-                            <FaIcon @icon={{@column.ddButtonIcon}} @prefix={{@column.ddButtonIconPrefix}} class={{if this.buttonText "mr-2"}} />
-                        {{/if}}
-                        <div class="truncate">{{this.buttonText}}</div>
-                    </button>
-                </span>
+                {{#if this.isRowActions}}
+                    <Table::Cell::RowActionsTrigger />
+                {{else}}
+                    <span class="btn-wrapper inline-flex rounded-md shadow-sm">
+                        <button class="btn btn-default btn-xs" type="button">
+                            {{#if @column.ddButtonIcon}}
+                                <FaIcon @icon={{@column.ddButtonIcon}} @prefix={{@column.ddButtonIconPrefix}} class={{if this.buttonText "mr-2"}} />
+                            {{/if}}
+                            <div class="truncate">{{this.buttonText}}</div>
+                        </button>
+                    </span>
+                {{/if}}
             </div>
         </div>
         {{! template-lint-enable no-nested-interactive require-presentational-children }}

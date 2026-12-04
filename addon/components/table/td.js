@@ -1,5 +1,6 @@
 import TableCellComponent from './cell';
 import { htmlSafe } from '@ember/template';
+import isRowActionsColumn, { ROW_ACTIONS_WIDTH } from '../../utils/is-row-actions-column';
 
 export default class TableTdComponent extends TableCellComponent {
     get isSticky() {
@@ -35,8 +36,13 @@ export default class TableTdComponent extends TableCellComponent {
         return column?._stickyZIndex || 15;
     }
 
+    get isRowActions() {
+        return isRowActionsColumn(this.args.column);
+    }
+
     get width() {
         const { column, width } = this.args;
+        if (this.isRowActions) return `${ROW_ACTIONS_WIDTH}px`;
         const value = width || column?.width;
         if (!value) return null;
         return typeof value === 'number' ? `${value}px` : value;

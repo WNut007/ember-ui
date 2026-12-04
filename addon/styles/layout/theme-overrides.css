@@ -195,127 +195,76 @@ body[data-theme] .fleetbase-pagination .page-item.active {
     color: var(--accent-fg);
 }
 
-/* Status badges: light pill, coloured text (default / info = neutral accent tint) */
-body .status-badge > span {
+/* Status tags (phase 3 part 9a.4, mockup badges.png): 2px corners, 1px border, 12px semibold, a 6px dot.
+   The colour comes from ONE status → category map (utils/status-category.js) that the Badge component turns into
+   .sc-status-<category>; nothing else picks status colours. Unknown statuses stay neutral grey. */
+body .status-badge.sc-status-tag,
+body[data-theme] .status-badge.sc-status-tag:not(.shadow-none) {
+    box-shadow: none; /* flat tags in every theme */
+}
+
+body .status-badge.sc-status-tag > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
     background-color: var(--surface-3);
-    border-color: var(--border);
     color: var(--text-dim);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    white-space: nowrap;
 }
 
-body .status-badge.info-status-badge > span {
-    background-color: var(--accent-bg);
-    border-color: transparent;
-    color: var(--accent);
+body .status-badge.sc-status-tag .sc-status-dot {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: currentColor;
 }
 
-body .status-badge.pending-status-badge > span,
-body .status-badge.waiting-status-badge > span,
-body .status-badge.created-status-badge > span,
-body .status-badge.scheduled-status-badge > span,
-body .status-badge.draft-status-badge > span,
-body .status-badge.queued-status-badge > span,
-body .status-badge.unassigned-status-badge > span,
-body .status-badge.assigned-status-badge > span,
-body .status-badge.awaiting-status-badge > span,
-body .status-badge.idle-status-badge > span,
-body .status-badge.paused-status-badge > span,
-body .status-badge.on-break-status-badge > span,
-body .status-badge.warning-status-badge > span,
-body .status-badge.open-status-badge > span,
-body .status-badge.due-status-badge > span,
-body .status-badge.yellow-status-badge > span,
-body .status-badge.orange-status-badge > span {
+body .status-badge.sc-status-tag > span > svg {
+    margin-right: 0 !important; /* the gap spaces a custom icon */
+}
+
+body .status-badge.sc-status-pending > span {
     background-color: var(--pending-bg);
     border-color: var(--pending-border);
     color: var(--pending);
 }
 
-body .status-badge.dispatched-status-badge > span,
-body .status-badge.started-status-badge > span,
-body .status-badge.in-progress-status-badge > span,
-body .status-badge.in_progress-status-badge > span,
-body .status-badge.enroute-status-badge > span,
-body .status-badge.driver-enroute-status-badge > span,
-body .status-badge.in-transit-status-badge > span,
-body .status-badge.on-route-status-badge > span,
-body .status-badge.driving-status-badge > span,
-body .status-badge.picked-up-status-badge > span,
-body .status-badge.arrived-status-badge > span,
-body .status-badge.loading-status-badge > span,
-body .status-badge.processing-status-badge > span,
-body .status-badge.on-duty-status-badge > span,
-body .status-badge.blue-status-badge > span {
+body .status-badge.sc-status-progress > span {
     background-color: var(--progress-bg);
     border-color: var(--progress-border);
     color: var(--progress);
 }
 
-body .status-badge.completed-status-badge > span,
-body .status-badge.complete-status-badge > span,
-body .status-badge.delivered-status-badge > span,
-body .status-badge.success-status-badge > span,
-body .status-badge.succeeded-status-badge > span,
-body .status-badge.paid-status-badge > span,
-body .status-badge.settled-status-badge > span,
-body .status-badge.captured-status-badge > span,
-body .status-badge.resolved-status-badge > span,
-body .status-badge.confirmed-status-badge > span,
-body .status-badge.confirm-status-badge > span,
-body .status-badge.accepted-status-badge > span,
-body .status-badge.published-status-badge > span,
-body .status-badge.posted-status-badge > span,
-body .status-badge.live-status-badge > span,
-body .status-badge.enabled-status-badge > span,
-body .status-badge.operational-status-badge > span,
-body .status-badge.active-status-badge > span,
-body .status-badge.available-status-badge > span,
-body .status-badge.online-status-badge > span,
-body .status-badge.connected-status-badge > span,
-body .status-badge.reimbursed-status-badge > span,
-body .status-badge.green-status-badge > span {
+body .status-badge.sc-status-complete > span {
     background-color: var(--complete-bg);
     border-color: var(--complete-border);
     color: var(--complete);
 }
 
-body .status-badge.cancelled-status-badge > span,
-body .status-badge.canceled-status-badge > span,
-body .status-badge.closed-status-badge > span,
-body .status-badge.offline-status-badge > span,
-body .status-badge.recently-offline-status-badge > span,
-body .status-badge.long-offline-status-badge > span,
-body .status-badge.disconnected-status-badge > span,
-body .status-badge.disabled-status-badge > span,
-body .status-badge.inactive-status-badge > span,
-body .status-badge.archived-status-badge > span,
-body .status-badge.off-duty-status-badge > span,
-body .status-badge.voided-status-badge > span,
-body .status-badge.void-status-badge > span,
-body .status-badge.refunded-status-badge > span,
-body .status-badge.wont-fix-status-badge > span,
-body .status-badge.expired-status-badge > span,
-body .status-badge.gray-status-badge > span {
+body .status-badge.sc-status-closed > span {
     background-color: var(--closed-bg);
     border-color: var(--closed-border);
     color: var(--closed);
 }
 
-body .status-badge.failed-status-badge > span,
-body .status-badge.failure-status-badge > span,
-body .status-badge.error-status-badge > span,
-body .status-badge.declined-status-badge > span,
-body .status-badge.rejected-status-badge > span,
-body .status-badge.suspended-status-badge > span,
-body .status-badge.deleted-status-badge > span,
-body .status-badge.overdue-status-badge > span,
-body .status-badge.critical-status-badge > span,
-body .status-badge.danger-status-badge > span,
-body .status-badge.fault-status-badge > span,
-body .status-badge.red-status-badge > span {
-    background-color: var(--pending-bg);
+body .status-badge.sc-status-over > span {
     background-color: color-mix(in srgb, var(--over) 10%, transparent);
     border-color: color-mix(in srgb, var(--over) 30%, transparent);
     color: var(--over);
+}
+
+/* In a table cell every status tag has the same width and height, so a column of statuses lines up (issues.png). */
+body .next-table-wrapper td .status-badge.sc-status-tag > span {
+    box-sizing: border-box;
+    min-width: 112px;
+    height: 26px;
 }
 
 /* Online / offline dots (driver, vehicle): online = complete, offline = closed. Replaces the pale-yellow dot. */
@@ -456,4 +405,106 @@ body[data-theme] .next-map-container-view-switch > button.active {
     background-color: var(--accent-bg);
     color: var(--accent);
     font-weight: 600;
+}
+
+/* ── Table row actions (phase 3 part 9a.2, mockup rowact.png option A) ──────────────────────────────────────────
+   The ⋮ column is narrow (44px, set on th/td by is-row-actions-column) and right-aligned; the trigger is a 28x28
+   ghost icon button that only gets a surface and border on row hover, keyboard focus or while its menu is open. */
+body[data-theme] .sc-row-actions-cell {
+    padding-left: 0 !important;
+    padding-right: 8px !important;
+    text-align: right;
+}
+
+body[data-theme] .sc-row-actions,
+body[data-theme] .sc-row-actions .ember-basic-dropdown,
+body[data-theme] .sc-row-actions .ember-basic-dropdown-trigger {
+    display: inline-flex;
+    justify-content: flex-end;
+}
+
+body[data-theme] .sc-row-actions-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition:
+        background-color 0.12s ease,
+        border-color 0.12s ease,
+        color 0.12s ease;
+}
+
+body[data-theme] .sc-row-actions-icon {
+    transform: rotate(90deg); /* dots-three-bold turned upright = dots-three-vertical bold */
+}
+
+body[data-theme] tr:hover .sc-row-actions-btn,
+body[data-theme] tr:focus-within .sc-row-actions-btn,
+body[data-theme] .sc-row-actions-btn.dd-is-open,
+body[data-theme] .sc-row-actions-btn:focus-visible {
+    background: var(--surface-3);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+body[data-theme] .sc-row-actions-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+body[data-theme] .sc-row-actions-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ── Meta chip + count badge (phase 3 part 9a.4, mockup badges.png) ─────────────────────────────────────────── */
+body .sc-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    color: var(--text-dim);
+    font-size: 12.5px;
+    line-height: 18px;
+    white-space: nowrap;
+}
+
+body .sc-meta-chip-icon {
+    flex-shrink: 0;
+    width: 13px;
+    height: 13px;
+    color: var(--text-muted);
+}
+
+body .sc-meta-chip-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body .sc-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 2px;
+    background-color: var(--surface-3);
+    color: var(--text-dim);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+body .sc-count-badge.is-highlight {
+    background-color: var(--pending-bg);
+    color: var(--pending);
 }

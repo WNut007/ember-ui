@@ -2,8 +2,14 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action, computed } from '@ember/object';
 import { schedule } from '@ember/runloop';
+import isRowActionsColumn from '../../../utils/is-row-actions-column';
 
 export default class TableCellDropdownComponent extends Component {
+    /** The table's ⋮ column (ellipsis icon, no text): a ghost icon trigger instead of the grey pill (part 9a.2). */
+    get isRowActions() {
+        return isRowActionsColumn(this.args.column);
+    }
+
     @tracked tableCellNode;
     /** The real dropdown is only built once the row's actions are used (see the template). */
     @tracked activated = false;

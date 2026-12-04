@@ -1,4 +1,5 @@
 import TableCellComponent from './cell';
+import isRowActionsColumn, { ROW_ACTIONS_WIDTH } from '../../utils/is-row-actions-column';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 
@@ -82,7 +83,10 @@ export default class TableThComponent extends TableCellComponent {
     @action setupTableCellNode(tableCellNode) {
         const { column, width } = this.args;
 
-        if (column?.width) {
+        if (isRowActionsColumn(column)) {
+            tableCellNode.style.width = `${ROW_ACTIONS_WIDTH}px`;
+            tableCellNode.classList.add('sc-row-actions-cell');
+        } else if (column?.width) {
             tableCellNode.style.width = typeof column.width === 'number' ? `${column.width}px` : column.width;
         }
 

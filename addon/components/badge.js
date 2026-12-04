@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
 import { humanize } from 'ember-cli-string-helpers/helpers/humanize';
+import statusCategory from '../utils/status-category';
 
 const BADGE_SIZE_CLASS = {
     xxs: 'status-badge-xxs',
@@ -35,6 +36,12 @@ export default class BadgeComponent extends Component {
             }
         }
         return humanize([`${value}`]);
+    }
+
+    /** pending | progress | complete | closed | over | neutral — from @type when it names one, else from the status. */
+    get category() {
+        const fromType = statusCategory(this.args.type);
+        return fromType !== 'neutral' ? fromType : statusCategory(this.args.status);
     }
 
     get sizeClass() {

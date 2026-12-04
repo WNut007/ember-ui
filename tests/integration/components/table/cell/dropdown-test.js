@@ -264,4 +264,37 @@ module('Integration | Component | table/cell/dropdown', function (hooks) {
             assert.dom('.ember-basic-dropdown-trigger').isFocused();
         });
     });
+    module('row actions column (part 9a.2)', function (hooks) {
+        hooks.beforeEach(function () {
+            this.set('column', { cellComponent: 'table/cell/dropdown', ddButtonText: false, ddButtonIcon: 'ellipsis-h', actions: [{ label: 'Edit', fn: (row) => invoked.push(row) }] });
+        });
+
+        test('a closed row shows the ghost ⋮ button, not the grey pill', async function (assert) {
+            await render(IN_CELL);
+
+            assert.dom('.cell-dropdown-button').hasClass('sc-row-actions');
+            assert.dom('[data-test-row-actions-button]').exists({ count: 1 });
+            assert.dom('[data-test-row-actions-button]').hasAttribute('aria-label');
+            assert.dom('.btn.btn-default').doesNotExist('no pill button');
+        });
+
+        test('the real dropdown keeps the ghost trigger and still runs the action', async function (assert) {
+            await render(IN_CELL);
+            await click(trigger());
+
+            assert.dom('[data-test-row-actions-button]').exists({ count: 1 }, 'the open dropdown uses the same trigger');
+            assert.dom('.next-dd-item').exists({ count: 1 });
+            await click('.next-dd-item');
+            assert.deepEqual(invoked, [ROW]);
+        });
+
+        test('a labelled dropdown is not a row actions column', async function (assert) {
+            this.set('column', { cellComponent: 'table/cell/dropdown', ddButtonText: 'More', ddButtonIcon: 'ellipsis-h', actions: [] });
+
+            await render(IN_CELL);
+
+            assert.dom('[data-test-row-actions-button]').doesNotExist();
+            assert.dom(trigger()).containsText('More');
+        });
+    });
 });

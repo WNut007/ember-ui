@@ -1,0 +1,6 @@
+{{! A small count after a tab or menu label (phase 3 part 9a.4, badges.png "ป้ายตัวเลข"): 11.5px, 2px corners,
+    --surface-3. @highlight uses the pending colours (something waits for attention). Hidden when @count is
+    empty, unless @showZero is set. }}
+{{#if (or @showZero (and @count (not-eq @count 0) (not-eq @count "0")))}}
+    <span class="sc-count-badge {{if @highlight 'is-highlight'}} {{@class}}" ...attributes>{{@count}}</span>
+{{/if}}

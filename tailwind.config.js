@@ -28,6 +28,18 @@ module.exports = {
     ],
     theme: {
         extend: {
+            // 4px corners everywhere (--radius, themes.css); rounded-sm = 3px for status tags; rounded-full stays for
+            // avatars and dots. This config compiles the whole console's CSS (lib/postcss-options.js), so the mapping
+            // must live here — the console's own tailwind.config.js is not used for the build.
+            borderRadius: {
+                sm: 'var(--radius-sm, 3px)',
+                DEFAULT: 'var(--radius, 4px)',
+                md: 'var(--radius, 4px)',
+                lg: 'var(--radius, 4px)',
+                xl: 'var(--radius, 4px)',
+                '2xl': 'var(--radius, 4px)',
+                '3xl': 'var(--radius, 4px)',
+            },
             // The host app sets the console font in --sc-font-sans (Ship Code: Anuphan); hosts that do not
             // define it keep the previous stack.
             fontFamily: {
