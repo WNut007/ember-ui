@@ -14,36 +14,36 @@ module('Integration | Helper | n-a', function (hooks) {
         assert.dom(this.element).hasText('Fleetbase');
     });
 
-    test('it renders a dash for null and undefined', async function (assert) {
+    test('it renders an em dash for null and undefined', async function (assert) {
         this.set('value', null);
 
         await render(hbs`{{n-a this.value}}|{{n-a this.missing}}`);
 
-        assert.dom(this.element).hasText('-|-');
+        assert.dom(this.element).hasText('—|—');
     });
 
-    test('it renders a dash for an empty string', async function (assert) {
+    test('it renders an em dash for an empty string', async function (assert) {
         this.set('value', '');
 
         await render(hbs`{{n-a this.value}}`);
 
-        assert.dom(this.element).hasText('-');
+        assert.dom(this.element).hasText('—');
     });
 
-    test('it renders a dash for a whitespace only string', async function (assert) {
+    test('it renders an em dash for a whitespace only string', async function (assert) {
         this.set('value', '    ');
 
         await render(hbs`{{n-a this.value}}`);
 
-        assert.dom(this.element).hasText('-');
+        assert.dom(this.element).hasText('—');
     });
 
-    test('it renders a dash for an empty array', async function (assert) {
+    test('it renders an em dash for an empty array', async function (assert) {
         this.set('value', []);
 
         await render(hbs`{{n-a this.value}}`);
 
-        assert.dom(this.element).hasText('-');
+        assert.dom(this.element).hasText('—');
     });
 
     test('it uses a custom fallback when provided', async function (assert) {

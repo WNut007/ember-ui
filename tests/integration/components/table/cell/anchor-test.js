@@ -9,7 +9,7 @@ module('Integration | Component | table/cell/anchor', function (hooks) {
     test('it renders a dash when there is no value and no anchor text', async function (assert) {
         await render(hbs`<Table::Cell::Anchor />`);
 
-        assert.dom('a').hasText('-', 'an empty cell is rendered as a dash rather than blank');
+        assert.dom('a').hasText('—', 'an empty cell is rendered as an em dash rather than blank');
     });
 
     test('it renders the value when one is supplied', async function (assert) {

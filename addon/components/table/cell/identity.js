@@ -63,7 +63,9 @@ export default class TableCellIdentityComponent extends Component {
     }
 
     get emptyText() {
-        return this.column.emptyText ?? '-';
+        // part 9a.3: empty cells read "—" (columns that still pass the old "-" get the dash too)
+        const text = this.column.emptyText;
+        return text === undefined || text === null || text === '-' ? '—' : text;
     }
 
     get label() {

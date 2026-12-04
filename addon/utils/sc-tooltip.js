@@ -3,14 +3,18 @@
  * shown 300ms after hover or keyboard focus, above the element with an arrow (below when there is no room).
  *
  * One delegated listener on the document covers the console and every engine. It reads data-sc-tooltip, or the
- * title of a button / link / [role=button]; a title is moved to data-sc-tooltip on first hover so the browser's own
+ * title of a button / link / [role=button], or (data-sc-tooltip-overflow) the element's own text while it is truncated; a title is moved to data-sc-tooltip on first hover so the browser's own
  * tooltip box does not appear as well.
  */
 const SHOW_DELAY = 300;
-const TARGET = '[data-sc-tooltip], button[title], a[title], [role="button"][title], [role="menuitem"][title], .toolbar-button[title]';
+const TARGET = '[data-sc-tooltip], [data-sc-tooltip-overflow], button[title], a[title], [role="button"][title], [role="menuitem"][title], .toolbar-button[title]';
 
 export function tooltipTextFor(el) {
     if (!el) return '';
+    // table text cells: the full text, only while it is cut off by the ellipsis
+    if (el.hasAttribute('data-sc-tooltip-overflow') && !el.getAttribute('data-sc-tooltip')) {
+        return el.scrollWidth > el.clientWidth + 1 ? (el.textContent || '').trim() : '';
+    }
     if (el.hasAttribute('title')) {
         const title = el.getAttribute('title');
         el.removeAttribute('title');

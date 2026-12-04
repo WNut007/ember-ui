@@ -206,7 +206,13 @@ module('Integration | Component | layout/resource/panel/header-actions', functio
 
             const buttons = findAll('.sc-header-btn');
             assert.deepEqual(
-                buttons.map((b) => [b.querySelector('svg').getAttribute('class').match(/ph-([a-z-]+)$/)[1], b.getAttribute('aria-label')]),
+                buttons.map((b) => [
+                    b
+                        .querySelector('svg')
+                        .getAttribute('class')
+                        .match(/ph-([a-z-]+)$/)[1],
+                    b.getAttribute('aria-label'),
+                ]),
                 [
                     ['pencil-simple', 'Edit'],
                     ['dots-three-bold', 'More'],
@@ -214,7 +220,7 @@ module('Integration | Component | layout/resource/panel/header-actions', functio
                 ]
             );
             assert.dom('.sc-header-divider').exists({ count: 1 });
-            assert.strictEqual(buttons[2].previousElementSibling.classList.contains('sc-header-divider'), true, 'divider sits right before close');
+            assert.true(buttons[2].previousElementSibling.classList.contains('sc-header-divider'), 'divider sits right before close');
             assert.dom('button.btn').doesNotExist('no old-style buttons left');
 
             await click(buttons[0]);
@@ -222,6 +228,57 @@ module('Integration | Component | layout/resource/panel/header-actions', functio
             await click(findAll('.next-dd-item')[0]);
             await click('[data-test-header-close]');
             assert.deepEqual(pressed, ['edit', 'delete', 'cancel']);
+        });
+
+        test('a danger delete button moves into the ⋯ menu as the last red item after a divider', async function (assert) {
+            this.set('onPressCancel', () => {});
+            this.set('actionButtons', [
+                { id: 'edit', icon: 'edit', fn: () => pressed.push('edit') },
+                { id: 'delete', icon: 'trash', type: 'danger', fn: () => pressed.push('delete') },
+                { id: 'more', icon: 'ellipsis-h', items: [{ text: 'Attach', fn: () => pressed.push('attach') }] },
+            ]);
+
+            await render(hbs`<Layout::Resource::Panel::HeaderActions @resource={{this.resource}} @actionButtons={{this.actionButtons}} @onPressCancel={{this.onPressCancel}} />`);
+
+            assert.dom('[data-test-header-icon-button="trash"]').doesNotExist('no delete header button');
+            assert.dom('button.btn-danger').doesNotExist('no filled danger button');
+            assert.strictEqual(findAll('.sc-header-btn').length, 3, 'edit · ⋯ · close');
+
+            await click('[data-test-header-icon-button="dots-three-bold"]');
+            const items = findAll('.next-dd-menu .next-dd-item');
+            assert.strictEqual(items.length, 2);
+            assert.dom(items[1]).hasClass('sc-dd-item-danger');
+            assert.dom(items[1]).hasAttribute('data-test-header-menu-danger');
+            assert.dom('.next-dd-menu .next-dd-menu-seperator').exists({ count: 1 }, 'divider before the destructive item');
+
+            await click(items[1]);
+            assert.deepEqual(pressed, ['delete']);
+        });
+
+        test('a labelled danger button (freeze) gets a ⋯ menu of its own when there is none', async function (assert) {
+            this.set('actionButtons', [
+                { label: 'เติมเงิน', type: 'primary', onClick: () => pressed.push('topup') },
+                { label: 'ระงับกระเป๋าเงิน', icon: 'lock', type: 'danger', onClick: () => pressed.push('freeze') },
+            ]);
+
+            await render(hbs`<Layout::Resource::Panel::HeaderActions @resource={{this.resource}} @actionButtons={{this.actionButtons}} />`);
+
+            assert.dom('button.btn').exists({ count: 1 }, 'only the labelled primary action stays in the header');
+            assert.dom('button.btn').containsText('เติมเงิน');
+
+            await click('[data-test-header-icon-button="dots-three-bold"]');
+            assert.dom('.next-dd-menu .sc-dd-item-danger').hasText('ระงับกระเป๋าเงิน');
+            assert.dom('.next-dd-menu .next-dd-menu-seperator').doesNotExist('nothing to separate from');
+        });
+
+        test('a destructive action without permission is left out of the menu', async function (assert) {
+            this.owner.lookup('service:abilities').can = () => false;
+            this.set('actionButtons', [{ id: 'delete', icon: 'trash', type: 'danger', permission: 'fleet-ops delete part', fn: () => {} }]);
+
+            await render(hbs`<Layout::Resource::Panel::HeaderActions @resource={{this.resource}} @actionButtons={{this.actionButtons}} />`);
+
+            assert.dom('[data-test-header-icon-button="dots-three-bold"]').doesNotExist('no empty menu');
+            assert.dom('[data-test-header-icon-button="trash"]').doesNotExist();
         });
 
         test('a button without permission is disabled', async function (assert) {

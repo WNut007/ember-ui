@@ -1,17 +1,13 @@
-<div class="relative" aria-label={{or @value "-"}}>
-    <span class={{@column.cellClassNames}}>
-        {{#if (has-block)}}
-            {{yield}}
-        {{else}}
-            {{#if @column.formatValue}}
-                {{or (@column.formatValue @value @row) "-"}}
-            {{else if @column.humanize}}
-                {{smart-humanize (or @value "-")}}
-            {{else}}
-                {{or @value "-"}}
-            {{/if}}
-        {{/if}}
-    </span>
+{{! Plain text cell (part 9a.3): "—" muted when empty, Thai/English table dates, one line with an ellipsis and the
+    full text as a tooltip only when it is cut off (data-sc-tooltip-overflow). }}
+<div class="relative" aria-label={{or @value "—"}}>
+    {{#if (has-block)}}
+        <span class={{@column.cellClassNames}}>{{yield}}</span>
+    {{else}}
+        {{#let (table-cell-text @column @row @value) as |cell|}}
+            <span class="sc-cell-text {{if cell.empty 'sc-cell-empty'}} {{if cell.date 'sc-cell-date'}} {{@column.cellClassNames}}" data-sc-tooltip-overflow>{{cell.text}}</span>
+        {{/let}}
+    {{/if}}
     {{#if @column.showOnlineIndicator}}
         <FaIcon @icon="circle" class="absolute left-0 top-0 {{if (get @row (or @onlineColumn 'online')) 'text-status-online' 'text-status-offline'}}" />
     {{/if}}

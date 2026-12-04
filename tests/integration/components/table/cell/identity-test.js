@@ -106,7 +106,7 @@ module('Integration | Component | table/cell/identity', function (hooks) {
             this.set('row', null);
 
             await render(TEMPLATE);
-            assert.dom('[data-test-identity-empty-text]').hasText('-');
+            assert.dom('[data-test-identity-empty-text]').hasText('—');
 
             this.set('column', { emptyText: 'None' });
             assert.dom('[data-test-identity-empty-text]').hasText('None');
@@ -291,6 +291,29 @@ module('Integration | Component | table/cell/identity', function (hooks) {
             await render(TEMPLATE);
 
             assert.deepEqual(badgeLabels(), ['One', 'Two'], 'the default limit is two');
+        });
+
+        test('badges are a muted second line under the name, joined by " · ", not pill chips', async function (assert) {
+            registerWidget(this.owner, {
+                badges: () => [
+                    { key: 'plate', label: 'กข 1234' },
+                    { key: 'driver', label: 'สมชาย' },
+                ],
+            });
+
+            await render(TEMPLATE);
+
+            assert.dom('.sc-identity-lines [data-test-identity-label]').exists('the name is line 1');
+            assert.dom('.sc-identity-lines [data-test-identity-sub]').hasText('กข 1234 · สมชาย', 'secondary info on line 2');
+            assert.dom('[data-test-resource-identity-meta-badge].rounded-lg').doesNotExist('no pill chips');
+        });
+
+        test('no second line without badges', async function (assert) {
+            registerWidget(this.owner, { badges: () => [] });
+
+            await render(TEMPLATE);
+
+            assert.dom('[data-test-identity-sub]').doesNotExist();
         });
 
         test('column.badgeLimit raises or lowers the cap', async function (assert) {

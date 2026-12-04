@@ -1,0 +1,22 @@
+{{! Stat strip (phase 3 part 9b.4 / kpis.png option A; used in drawers by 9a.4): one --surface container, 1px gaps
+    as dividers, cells with a 30px icon coloured by meaning (normal --accent, warning --pending, problem --over,
+    empty --closed), a 13.5px dimmed label (no uppercase), a 24px tabular value (ellipsis + tooltip) and an optional
+    12px line. @cells = [{ icon, label, value, meta, tone }]; @columns 2 (drawers, half cards) or 4 (full width). }}
+<div class="sc-stat-strip sc-stat-strip-cols-{{or @columns 4}}" data-test-stat-strip ...attributes>
+    {{#each @cells as |cell|}}
+        {{#if cell}}
+            <div class="sc-stat-cell" data-test-stat-cell={{or cell.key cell.label}} data-tone={{or cell.tone "normal"}}>
+                {{#if cell.icon}}
+                    <span class="sc-stat-icon" aria-hidden="true"><FaIcon @icon={{cell.icon}} /></span>
+                {{/if}}
+                <div class="sc-stat-body">
+                    <div class="sc-stat-label">{{cell.label}}</div>
+                    <div class="sc-stat-value" data-sc-tooltip-overflow>{{n-a cell.value "—"}}</div>
+                    {{#if cell.meta}}
+                        <div class="sc-stat-meta">{{cell.meta}}</div>
+                    {{/if}}
+                </div>
+            </div>
+        {{/if}}
+    {{/each}}
+</div>

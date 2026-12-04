@@ -1,0 +1,29 @@
+{{! A drawer detail section as a label/value list (part 9a.4): label ~110px --text-muted, value --text 500.
+    @fields = [{ label, value, key? }]; empty values are hidden and named in one muted line at the bottom,
+    "ยังไม่ระบุ: <labels>" — never rows of "-". A field may pass `component` (+ `args`) instead of a value. @title is
+    an optional Thai sentence-case section label. }}
+<section class="sc-detail-section" data-test-detail-list ...attributes>
+    {{#if @title}}
+        <h3 class="sc-detail-title">{{@title}}</h3>
+    {{/if}}
+    {{#if this.filled.length}}
+        <dl class="sc-detail-list">
+            {{#each this.filled as |field|}}
+                <div class="sc-detail-row" data-test-detail-row={{or field.key field.label}}>
+                    <dt class="sc-detail-label">{{field.label}}</dt>
+                    <dd class="sc-detail-value">
+                        {{#if field.component}}
+                            {{component field.component value=field.value args=field.args}}
+                        {{else}}
+                            {{field.value}}
+                        {{/if}}
+                    </dd>
+                </div>
+            {{/each}}
+        </dl>
+    {{/if}}
+    {{yield}}
+    {{#if this.missing.length}}
+        <p class="sc-detail-missing" data-test-detail-missing>{{this.missingLine}}</p>
+    {{/if}}
+</section>

@@ -6,11 +6,45 @@ import { hbs } from 'ember-cli-htmlbars';
 module('Integration | Component | table/cell/base', function (hooks) {
     setupRenderingTest(hooks);
 
-    test('it renders a dash for an empty value', async function (assert) {
+    test('it renders a muted em dash for an empty value', async function (assert) {
         await render(hbs`<Table::Cell::Base />`);
 
-        assert.dom('span').hasText('-');
-        assert.dom('div').hasAttribute('aria-label', '-', 'the accessible label mirrors the dash');
+        assert.dom('span').hasText('—');
+        assert.dom('span').hasClass('sc-cell-empty');
+        assert.dom('div').hasAttribute('aria-label', '—', 'the accessible label mirrors the dash');
+    });
+
+    test('an old "-" value is shown as the muted em dash too', async function (assert) {
+        await render(hbs`<Table::Cell::Base @value="-" />`);
+
+        assert.dom('span').hasText('—');
+        assert.dom('span').hasClass('sc-cell-empty');
+    });
+
+    test('text cells truncate and offer the full text as a tooltip only when cut', async function (assert) {
+        await render(hbs`<div style="width: 90px"><Table::Cell::Base @value="ชัยวัฒน์ เพชรรัตน์ ขนส่งด่วนพิเศษ" /></div>`);
+
+        assert.dom('span').hasClass('sc-cell-text');
+        assert.dom('span').hasAttribute('data-sc-tooltip-overflow');
+    });
+
+    test('a fooAt column shows the raw foo_at date in the table format', async function (assert) {
+        this.set('column', { valuePath: 'createdAt' });
+        this.set('row', { created_at: new Date(2026, 10, 24, 6, 46), createdAt: '2026-11-24 06:46' });
+
+        await render(hbs`<Table::Cell::Base @column={{this.column}} @row={{this.row}} @value="2026-11-24 06:46" />`);
+
+        assert.dom('span').hasText('24 Nov 2026 06:46');
+        assert.dom('span').hasClass('sc-cell-date');
+    });
+
+    test('dateFormat: false keeps the value as given', async function (assert) {
+        this.set('column', { valuePath: 'createdAt', dateFormat: false });
+        this.set('row', { created_at: new Date(2026, 10, 24, 6, 46) });
+
+        await render(hbs`<Table::Cell::Base @column={{this.column}} @row={{this.row}} @value="vor 2 Tagen" />`);
+
+        assert.dom('span').hasText('vor 2 Tagen');
     });
 
     test('it renders the value and exposes it as the accessible label', async function (assert) {
@@ -23,18 +57,15 @@ module('Integration | Component | table/cell/base', function (hooks) {
     test('it treats an empty string as absent', async function (assert) {
         await render(hbs`<Table::Cell::Base @value="" />`);
 
-        assert.dom('span').hasText('-');
+        assert.dom('span').hasText('—');
     });
 
-    test('it renders a dash for zero and false, which the `or` fallback treats as empty', async function (assert) {
-        // Documented caveat: the cell uses `{{or @value "-"}}`, so any falsy
-        // value — including a meaningful numeric 0 — displays as a dash. Callers
-        // that need to show 0 must pass a pre-formatted string.
+    test('zero is a value; false is an empty cell', async function (assert) {
         await render(hbs`<Table::Cell::Base @value={{0}} />`);
-        assert.dom('span').hasText('-');
+        assert.dom('span').hasText('0');
 
         await render(hbs`<Table::Cell::Base @value={{false}} />`);
-        assert.dom('span').hasText('-');
+        assert.dom('span').hasText('—');
     });
 
     test('it humanizes the value when the column asks for it', async function (assert) {

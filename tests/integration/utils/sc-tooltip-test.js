@@ -36,6 +36,22 @@ module('Integration | Utility | sc-tooltip (chip tooltips)', function (hooks) {
         assert.notOk(button.hasAttribute('aria-describedby'));
     });
 
+    test('overflow cells show their full text only while it is cut off', async function (assert) {
+        await render(hbs`<div style="padding: 80px">
+            <span data-test-cut data-sc-tooltip-overflow style="display:block;width:60px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">ชัยวัฒน์ เพชรรัตน์ ขนส่ง</span>
+            <span data-test-fits data-sc-tooltip-overflow style="display:block;width:300px;overflow:hidden;white-space:nowrap">สั้น</span>
+        </div>`);
+
+        await triggerEvent('[data-test-fits]', 'pointerover');
+        await new Promise((r) => setTimeout(r, 400));
+        assert.notOk(document.querySelector('.sc-tooltip.is-visible'), 'no tooltip when the text fits');
+        await triggerEvent('[data-test-fits]', 'pointerout');
+
+        await triggerEvent('[data-test-cut]', 'pointerover');
+        await waitUntil(() => document.querySelector('.sc-tooltip.is-visible'), { timeout: 2000 });
+        assert.strictEqual(document.querySelector('.sc-tooltip').textContent, 'ชัยวัฒน์ เพชรรัตน์ ขนส่ง', 'the full text');
+    });
+
     test('IconButton labels use the same chip', async function (assert) {
         await render(hbs`<div style="padding: 80px"><IconButton @icon="x" @label="ปิด" /></div>`);
         await triggerEvent('button', 'focusin');

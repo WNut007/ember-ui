@@ -15,6 +15,7 @@ export default {
     "ember-ui.components.activity-log.to": "to",
     "ember-ui.components.activity-log.with": "with",
     "ember-ui.components.array-input.add": "Add",
+    "ember-ui.components.detail-list.not-specified": "Not specified: {fields}",
     "ember-ui.components.array-input.data-input": "Data Input",
     "ember-ui.components.array-input.remove": "Remove",
     "ember-ui.components.aside-item-scroller.create-resource": "Create {resource}",

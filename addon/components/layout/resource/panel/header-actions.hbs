@@ -47,6 +47,7 @@
                                 <a
                                     href="javascript:;"
                                     class="next-dd-item {{item.class}} {{if item.disabled 'disabled'}}"
+                                    data-test-header-menu-danger={{item.destructive}}
                                     disabled={{item.disabled}}
                                     {{on "click" (dropdown-fn dd (or item.fn item.onClick (noop)))}}
                                 >

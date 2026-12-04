@@ -31,12 +31,12 @@ module('Integration | Component | table/td', function (hooks) {
             assert.dom(CELL).hasText('Alex Driver');
         });
 
-        test('an empty value renders as a dash', async function (assert) {
+        test('an empty value renders as a muted em dash', async function (assert) {
             this.set('value', null);
 
             await render(TEMPLATE);
 
-            assert.dom(CELL).hasText('-');
+            assert.dom(CELL).hasText('—');
         });
 
         test('a humanizing column tidies the value', async function (assert) {

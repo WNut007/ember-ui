@@ -1,0 +1,39 @@
+{{! One drawer header for every resource (phase 3 part 9a.4, badges.png): 56px photo/icon tile (4px), name + status
+    tag, meta chips below (<:meta>), header buttons right (HeaderActions: [labelled] · edit · ⋯ · | · close).
+    @image / @fallbackSrc, or @icon (FontAwesome name, Phosphor through the FaIcon override); @title; @status
+    (+ @statusText); @round = a person (driver, contact, user): round tile, objects keep the 4px square; <:badges> for more tags; <:meta> for MetaChip rows; the default block goes to HeaderActions. }}
+<div class="sc-drawer-header" data-test-drawer-header ...attributes>
+    <div class="sc-drawer-header-tile {{if @round 'is-round'}}" data-test-drawer-header-tile>
+        {{#if @image}}
+            <Image src={{@image}} @fallbackSrc={{or @fallbackSrc (config "defaultValues.placeholderImage")}} alt="" class="sc-drawer-header-img" />
+        {{else}}
+            <FaIcon @icon={{or @icon "cube"}} class="sc-drawer-header-icon" />
+        {{/if}}
+    </div>
+    <div class="sc-drawer-header-body">
+        <div class="sc-drawer-header-title-row">
+            <h1 class="sc-drawer-header-title" data-test-drawer-header-title data-sc-tooltip-overflow>{{n-a @title "—"}}</h1>
+            {{#if @status}}
+                <Badge @status={{@status}} @text={{@statusText}} data-test-drawer-header-status />
+            {{/if}}
+            {{yield to="badges"}}
+        </div>
+        {{#if (has-block "meta")}}
+            <div class="sc-drawer-header-meta" data-test-drawer-header-meta>{{yield to="meta"}}</div>
+        {{/if}}
+    </div>
+    <div class="sc-drawer-header-actions next-view-header-right">
+        <Layout::Resource::Panel::HeaderActions
+            @resource={{@resource}}
+            @saveTask={{@saveTask}}
+            @saveOptions={{@saveOptions}}
+            @saveDisabled={{@saveDisabled}}
+            @pojoResource={{@pojoResource}}
+            @authSchema={{@authSchema}}
+            @actionButtons={{@actionButtons}}
+            @onPressCancel={{@onPressCancel}}
+        >
+            {{yield}}
+        </Layout::Resource::Panel::HeaderActions>
+    </div>
+</div>

@@ -155,8 +155,9 @@ module('Integration | Component | table', function (hooks) {
             return headerCells().find((cell) => cell.textContent.includes(label));
         }
 
+        // phase 3 part 7: the whole header cell sorts (Table::Cell onHeaderClick); there is no link inside it any more
         function sortLink(label) {
-            return sortableHeader(label)?.querySelector('a, button');
+            return sortableHeader(label);
         }
 
         test('a non-sortable column does not sort', async function (assert) {

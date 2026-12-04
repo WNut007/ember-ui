@@ -36,6 +36,30 @@
                 class="{{@headerClass}} resource-panel-header"
             />
         {{/let}}
+    {{else if (or @headerIcon @headerImage)}}
+        {{! Shared drawer header (part 9a.4): tile + title + status tag + meta chips (@headerMeta = [{ icon, text }]). }}
+        <Layout::Resource::Panel::Identity
+            @resource={{this.resource}}
+            @title={{@headerTitle}}
+            @icon={{@headerIcon}}
+            @image={{@headerImage}}
+            @status={{@headerStatus}}
+            @statusText={{@headerStatusText}}
+            @authSchema={{this.authSchema}}
+            @saveTask={{@saveTask}}
+            @saveDisabled={{@saveDisabled}}
+            @pojoResource={{@pojoResource}}
+            @saveOptions={{@saveOptions}}
+            @onPressCancel={{this.onPressCancel}}
+            @actionButtons={{this.actionButtons}}
+            class="resource-panel-header {{@headerClass}}"
+        >
+            <:meta>
+                {{#each @headerMeta as |chip|}}
+                    {{#if chip}}<MetaChip @faIcon={{chip.icon}} @text={{chip.text}} />{{/if}}
+                {{/each}}
+            </:meta>
+        </Layout::Resource::Panel::Identity>
     {{else}}
         <Layout::Resource::Panel::Header
             @authSchema={{this.authSchema}}
@@ -57,7 +81,7 @@
         />
     {{/if}}
 
-    <Overlay::Body class="no-padding {{@bodyClass}}">
+    <Overlay::Body class="no-padding {{@bodyClass}}" data-sc-detail-fields {{sc-detail-fields}}>
         {{yield this.resource}}
     </Overlay::Body>
 </Overlay>

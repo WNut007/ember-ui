@@ -1,0 +1,12 @@
+{{! Priority (part 9a.3, mockup issues.png): 3-bar signal + label, fixed width, no pill.
+    ต่ำ 1 grey bar · กลาง 2 orange · สูง 3 red · วิกฤต 3 red + bold. Other values (e.g. scheduled-maintenance) plain text. }}
+{{#let (table-cell-priority @value) as |p|}}
+    {{#if p.level}}
+        <span class="sc-priority is-{{p.level}}" data-test-priority={{p.level}}>
+            <span class="sc-priority-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="sc-priority-label">{{p.label}}</span>
+        </span>
+    {{else}}
+        <span class="sc-cell-text {{if p.empty 'sc-cell-empty'}}" data-test-priority-other data-sc-tooltip-overflow>{{p.label}}</span>
+    {{/if}}
+{{/let}}

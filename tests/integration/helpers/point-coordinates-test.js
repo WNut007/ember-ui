@@ -110,4 +110,14 @@ module('Integration | Helper | point-coordinates', function (hooks) {
 
         assert.dom(this.element).hasText('Invalid coordinates|Invalid coordinates|Invalid coordinates');
     });
+
+    test('empty=true: no position (0,0) and invalid values give an empty field', async function (assert) {
+        this.set('zero', new this.Point([0, 0]));
+        this.set('real', new this.Point([100.5018, 13.7563]));
+        this.set('nothing', null);
+
+        await render(hbs`[{{point-coordinates this.zero empty=true}}|{{point-coordinates this.nothing empty=true}}|{{point-coordinates this.real empty=true}}]`);
+
+        assert.dom(this.element).hasText('[||13.7563 100.5018]');
+    });
 });

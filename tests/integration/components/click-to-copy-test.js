@@ -39,7 +39,7 @@ module('Integration | Component | click-to-copy', function (hooks) {
     test('it renders a placeholder when no value is provided', async function (assert) {
         await render(hbs`<ClickToCopy />`);
 
-        assert.dom('.click-to-copy--value').hasText('-');
+        assert.dom('.click-to-copy--value').hasText('—');
     });
 
     test('it yields block content in place of the value', async function (assert) {

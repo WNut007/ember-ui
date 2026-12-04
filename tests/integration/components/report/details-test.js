@@ -72,8 +72,8 @@ module('Integration | Component | report/details', function (hooks) {
         await render(TEMPLATE);
 
         const [title, description] = fieldValues();
-        assert.strictEqual(title, '-');
-        assert.strictEqual(description, '-');
+        assert.strictEqual(title, '—');
+        assert.strictEqual(description, '—');
     });
 
     test('it renders with no resource at all', async function (assert) {

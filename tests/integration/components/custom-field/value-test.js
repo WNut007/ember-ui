@@ -49,7 +49,7 @@ module('Integration | Component | custom-field/value', function (hooks) {
 
         await render(hbs`<CustomField::Value @customField={{this.customField}} @subject={{this.subject}} />`);
 
-        assert.dom('.field-value').hasText('-');
+        assert.dom('.field-value').hasText('—');
     });
 
     test('it renders a yes badge for truthy boolean fields', async function (assert) {
@@ -94,7 +94,7 @@ module('Integration | Component | custom-field/value', function (hooks) {
         this.set('subject', createSubject());
 
         await render(hbs`<CustomField::Value @customField={{this.customField}} @subject={{this.subject}} />`);
-        assert.dom('.field-value').hasText('-');
+        assert.dom('.field-value').hasText('—');
 
         this.set('subject', createSubject([{ custom_field_uuid: 'custom-field-1', value: 'High' }]));
         await settled();
@@ -123,7 +123,7 @@ module('Integration | Component | custom-field/value', function (hooks) {
 
         await render(hbs`<CustomField::Value @customField={{this.customField}} @subject={{this.subject}} />`);
 
-        assert.dom('.field-value').hasText('-', 'the field falls back with nothing to read');
+        assert.dom('.field-value').hasText('—', 'the field falls back with nothing to read');
     });
 
     test('a file value that arrives already parsed is used as-is', async function (assert) {
@@ -264,7 +264,7 @@ module('Integration | Component | custom-field/value', function (hooks) {
             await render(hbs`<CustomField::Value @customField={{this.customField}} @subject={{this.subject}} />`);
 
             assert.dom('img.custom-field-signature-image').doesNotExist();
-            assert.dom('.field-value').hasText('-');
+            assert.dom('.field-value').hasText('—');
         });
 
         test('a file reference resolving after the field is gone is dropped', async function (assert) {

@@ -1,10 +1,16 @@
 import { helper } from '@ember/component/helper';
 import Point from '@fleetbase/fleetops-data/utils/geojson/point';
 
-export default helper(function pointCoordinates([point]) {
+/**
+ * {{point-coordinates point}} → "lat lng". With `empty=true` (drawer detail fields, part 9a.4) a missing point or
+ * the 0,0 "no position" point gives '' so the field counts as empty instead of showing "0 0" / "Invalid coordinates".
+ */
+export default helper(function pointCoordinates([point], { empty = false } = {}) {
     if (point instanceof Point) {
-        return `${point.coordinates[1]} ${point.coordinates[0]}`;
+        const [lng, lat] = point.coordinates;
+        if (empty && !Number(lat) && !Number(lng)) return '';
+        return `${lat} ${lng}`;
     }
 
-    return 'Invalid coordinates';
+    return empty ? '' : 'Invalid coordinates';
 });

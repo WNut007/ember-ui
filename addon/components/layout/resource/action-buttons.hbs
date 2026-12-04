@@ -69,7 +69,7 @@
     {{else}}
         <Button
             @type={{actionButton.type}}
-            @text={{actionButton.text}}
+            @text={{or actionButton.text actionButton.label}}
             @onClick={{if actionButton.perform (perform actionButton.perform) (or actionButton.onClick actionButton.fn)}}
             @size={{actionButton.size}}
             @buttonType={{actionButton.buttonType}}
