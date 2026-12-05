@@ -568,20 +568,30 @@ body[data-theme] .next-map-container.next-map-container-layout-map .sc-map-contr
     opacity: 0.4;
 }
 
-/* active-order count: a small chip on the corner of its button */
+/* active-order count inside its own button, under the icon (9a-2 review): a corner chip covered the icon, and a
+   chip poking out of the corner would cover the neighbouring button in the joined group. */
+.sc-map-controls .toolbar-button:has(> .sc-map-count-chip) {
+    flex-direction: column;
+    gap: 1px;
+}
+
+.sc-map-controls .toolbar-button:has(> .sc-map-count-chip) svg {
+    width: 15px;
+    height: 15px;
+}
+
 .sc-map-controls .sc-map-count-chip {
-    position: absolute;
-    top: 2px;
-    right: 1px;
+    position: static;
     min-width: 16px;
-    height: 14px;
+    max-width: 34px;
+    height: 13px;
     padding: 0 3px;
     border-radius: var(--radius-sm);
     background: var(--accent);
     color: var(--accent-fg);
     font-size: 9.5px;
     font-weight: 600;
-    line-height: 14px;
+    line-height: 13px;
     text-align: center;
     font-variant-numeric: tabular-nums;
     pointer-events: none;

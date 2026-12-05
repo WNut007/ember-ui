@@ -84,29 +84,39 @@ module('Integration | Component | modal', function (hooks) {
             return find(selector).getBoundingClientRect();
         }
 
-        test('by default the dialog grows and the overlay scrolls, opening at the top', async function (assert) {
-            await render(TALL);
+        // 9a-2 review 6: in a themed app a modal never runs below the screen — header and footer (Save) stay in
+        // view and only the body scrolls, with or without @scrollable.
+        module('in a themed app', function (hooks) {
+            let previous;
+            hooks.beforeEach(function () {
+                previous = document.body.dataset.theme;
+                document.body.dataset.theme = 'light';
+            });
+            hooks.afterEach(function () {
+                if (previous === undefined) delete document.body.dataset.theme;
+                else document.body.dataset.theme = previous;
+            });
 
-            const overlay = dialog();
-            assert.true(overlay.scrollHeight > overlay.clientHeight, 'the overlay is what scrolls');
-            assert.strictEqual(overlay.scrollTop, 0, 'focusing the content did not scroll it away from the top');
-            assert.true(rect('.flb--modal-header').top >= rect(DIALOG).top, 'the header opens in view');
-            assert.dom('.flb--modal-dialog').doesNotHaveClass('flb--modal-dialog-scrollable');
+            test('a tall modal stays inside the screen: header and footer in view, the body scrolls', async function (assert) {
+                await render(TALL);
 
-            const margin = parseFloat(getComputedStyle(find('.flb--modal-dialog')).marginBottom);
-            assert.true(margin > 0, 'the dialog keeps a bottom margin');
-            assert.true(overlay.scrollHeight >= find('.flb--modal-dialog').offsetHeight + 2 * margin - 1, 'the margin below the footer is scrollable to');
-        });
+                const overlay = rect(DIALOG);
+                assert.true(rect('.flb--modal-header').top >= overlay.top - 1, 'the header is in view');
+                assert.true(rect('.flb--modal-footer').bottom <= overlay.bottom + 1, 'the footer (Save) is in view');
+                assert.strictEqual(getComputedStyle(find('.flb--modal-body')).overflowY, 'auto', 'the body scrolls');
+                assert.strictEqual(dialog().scrollTop, 0, 'the overlay did not scroll');
+            });
 
-        test('@scrollable holds the dialog to the viewport and scrolls the body instead', async function (assert) {
-            this.set('scrollable', true);
+            test('@scrollable keeps the same layout', async function (assert) {
+                this.set('scrollable', true);
 
-            await render(TALL);
+                await render(TALL);
 
-            const modal = rect(DIALOG);
-            assert.true(rect('.flb--modal-header').top >= modal.top, 'the header is pinned in view');
-            assert.true(rect('.flb--modal-footer').bottom <= modal.bottom + 1, 'and so is the footer');
-            assert.strictEqual(getComputedStyle(find('.flb--modal-body')).overflowY, 'auto', 'the body scrolls');
+                const overlay = rect(DIALOG);
+                assert.true(rect('.flb--modal-header').top >= overlay.top - 1, 'the header is pinned in view');
+                assert.true(rect('.flb--modal-footer').bottom <= overlay.bottom + 1, 'and so is the footer');
+                assert.strictEqual(getComputedStyle(find('.flb--modal-body')).overflowY, 'auto', 'the body scrolls');
+            });
         });
     });
 

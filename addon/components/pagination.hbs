@@ -26,20 +26,8 @@
     </div>
     <div class="fleetbase-pagination-meta-info-wrapper hidden sm:flex-1 sm:flex sm:items-center sm:justify-between {{@metaInfoWrapperClass}}">
         <div class={{concat "fleetbase-pagination-meta-info" " " @metaInfoClass}}>
-            <p class="fleetbase-pagination-meta-info-content text-sm leading-5 text-gray-700 pagination-showing {{@metaInfoParagraph}}">
-                {{t "ember-ui.components.pagination.showing"}}
-                <span class="font-medium">
-                    {{this.from}}
-                </span>
-                {{t "ember-ui.components.pagination.to"}}
-                <span class="font-medium">
-                    {{this.to}}
-                </span>
-                {{t "ember-ui.components.pagination.of"}}
-                <span class="font-medium">
-                    {{this.totalResults}}
-                </span>
-                {{t "ember-ui.components.pagination.results"}}
+            <p class="fleetbase-pagination-meta-info-content text-sm leading-5 text-gray-700 pagination-showing {{@metaInfoParagraph}}" data-test-pagination-summary>
+                {{this.summary}}
             </p>
         </div>
 
@@ -49,7 +37,7 @@
                     <Spinner @iconClass="text-sky-500 fa-spin-800ms {{@loadingIconClass}}" />
                 </div>
             {{/if}}
-            <span class="fleetbase-pagination-meta-info-paging-inner relative z-0 inline-flex shadow-sm {{@innerPaginationClass}}">
+            <span class="fleetbase-pagination-meta-info-paging-inner relative z-0 inline-flex shadow-sm {{@innerPaginationClass}} {{if this.isEmpty 'hidden'}}">
                 <button
                     id="fleetbase-pagination-backward-button"
                     type="button"

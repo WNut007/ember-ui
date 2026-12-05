@@ -1,1 +1,1 @@
-export { default } from '@fleetbase/ember-ui/components/layout/resource/action-buttons';
+export { default, onePrimary } from '@fleetbase/ember-ui/components/layout/resource/action-buttons';

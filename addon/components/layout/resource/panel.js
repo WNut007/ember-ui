@@ -8,6 +8,14 @@ import applyContextComponentArguments from '@fleetbase/ember-core/utils/apply-co
 import lookupResourceView, { mergeHeaderButtons } from '../../../utils/resource-view';
 
 export default class LayoutResourcePanelComponent extends Component {
+    /**
+     * A form panel (it has a save task): Save and Cancel live in a sticky footer (9a-2 review), not in the header.
+     * Custom headers keep their own buttons; @noFooter opts out.
+     */
+    get hasFooter() {
+        return Boolean(this.args.saveTask) && !this.args.headerComponent && !this.args.noFooter;
+    }
+
     @service store;
     @service fetch;
     @service intl;
@@ -15,7 +23,40 @@ export default class LayoutResourcePanelComponent extends Component {
     @service notifications;
     @service hostRouter;
     @service contextPanel;
+    @service modalsManager;
     @tracked overlayContext;
+
+    /** Unsaved-changes guard (9a-2 review 4): set once the user types/toggles in the form, baseline at first touch. */
+    _touched = false;
+    _baseline = null;
+
+    snapshot() {
+        try {
+            const resource = this.resource;
+            if (!resource) return null;
+            return JSON.stringify(typeof resource.serialize === 'function' ? resource.serialize() : resource);
+        } catch {
+            return null;
+        }
+    }
+
+    /** First pointer/focus inside the body: remember the form as it was set up (defaults, onOpen setup). */
+    @action takeBaseline() {
+        if (this._baseline === null) this._baseline = this.snapshot();
+    }
+
+    @action markTouched() {
+        this._touched = true;
+    }
+
+    /** A form panel (save task) whose record or fields changed since it opened. Details drawers are never dirty. */
+    get isDirty() {
+        if (!this.args.saveTask || this.args.noUnsavedGuard) return false;
+        if (this._touched) return true;
+        const resource = this.resource;
+        if (resource && !resource.isNew && resource.hasDirtyAttributes) return true;
+        return this._baseline !== null && this.snapshot() !== this._baseline;
+    }
 
     // Mirror args (reactive)
     get resource() {
@@ -62,8 +103,34 @@ export default class LayoutResourcePanelComponent extends Component {
         contextComponentCallback(this, 'onOverlayReady', ...arguments);
     }
 
+    /**
+     * Close / Cancel / Esc. With unsaved changes it asks first: "ยกเลิกการแก้ไข?" · ทิ้งการแก้ไข (rolls the record back,
+     * then closes as before) · แก้ไขต่อ (stays).
+     */
     @action onPressCancel() {
-        return contextComponentCallback(this, 'onPressCancel', this.resource);
+        if (!this.isDirty || !this.modalsManager?.confirm) {
+            return contextComponentCallback(this, 'onPressCancel', this.resource);
+        }
+        return this.modalsManager.confirm({
+            title: this.intl.t('common.discard-changes-title'),
+            body: this.intl.t('common.discard-changes-prompt'),
+            acceptButtonText: this.intl.t('common.discard-changes'),
+            acceptButtonScheme: 'danger',
+            acceptButtonIcon: 'trash',
+            declineButtonText: this.intl.t('common.keep-editing'),
+            modalClass: 'sc-discard-changes-modal',
+            confirm: () => {
+                const resource = this.resource;
+                try {
+                    if (resource && !resource.isNew && typeof resource.rollbackAttributes === 'function') resource.rollbackAttributes();
+                } catch {
+                    // a rollback failure must not trap the user in the panel
+                }
+                this._touched = false;
+                this._baseline = null;
+                return contextComponentCallback(this, 'onPressCancel', resource);
+            },
+        });
     }
 
     @action onOpen() {

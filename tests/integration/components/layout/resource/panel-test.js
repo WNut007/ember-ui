@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { render, click, find, findAll, settled } from '@ember/test-helpers';
+import { render, click, find, findAll, settled, fillIn } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import { task } from 'ember-concurrency';
 import EmberObject from '@ember/object';
@@ -236,12 +236,46 @@ module('Integration | Component | layout/resource/panel', function (hooks) {
             }).create();
         }
 
-        test('the header offers a save button governed by the default auth schema', async function (assert) {
+        test('a form panel has a sticky footer with Cancel and Save, not a header Save', async function (assert) {
+            this.set('host', saveTaskHost());
+            this.set('cancel', () => {});
+
+            await render(hbs`<Layout::Resource::Panel @resource={{this.resource}} @saveTask={{this.host.save}} @onPressCancel={{this.cancel}} />`);
+
+            assert.dom('[data-test-panel-footer]').exists('the footer is rendered');
+            assert.dom('[data-test-panel-footer-save]').exists('save is in the footer');
+            assert.dom('[data-test-panel-footer-cancel]').exists('cancel is in the footer');
+            assert.dom('.next-view-header-right button.btn-primary').doesNotExist('no second save in the header');
+        });
+
+        test('@noFooter keeps the save in the header', async function (assert) {
             this.set('host', saveTaskHost());
 
-            await render(hbs`<Layout::Resource::Panel @resource={{this.resource}} @saveTask={{this.host.save}} />`);
+            await render(hbs`<Layout::Resource::Panel @resource={{this.resource}} @saveTask={{this.host.save}} @noFooter={{true}} />`);
 
-            assert.dom('.resource-panel-header button.btn').exists('the save control is rendered');
+            assert.dom('[data-test-panel-footer]').doesNotExist();
+            assert.dom('.resource-panel-header button.btn').exists('the save control is in the header');
+        });
+
+        test('cancel without changes closes at once; after typing it asks first', async function (assert) {
+            this.set('host', saveTaskHost());
+            let cancelled = 0;
+            const confirms = [];
+            Object.defineProperty(this.owner.lookup('service:modals-manager'), 'confirm', { configurable: true, value: (options) => confirms.push(options) });
+            this.set('cancel', () => cancelled++);
+
+            await render(hbs`<Layout::Resource::Panel @resource={{this.resource}} @saveTask={{this.host.save}} @onPressCancel={{this.cancel}}><input id="f" /></Layout::Resource::Panel>`);
+
+            await click('[data-test-panel-footer-cancel]');
+            assert.strictEqual(cancelled, 1, 'clean form: closes');
+            assert.strictEqual(confirms.length, 0, 'no question');
+
+            await fillIn('#f', 'x');
+            await click('[data-test-panel-footer-cancel]');
+            assert.strictEqual(cancelled, 1, 'dirty form: not closed yet');
+            assert.strictEqual(confirms.length, 1, 'asked to discard');
+            confirms[0].confirm();
+            assert.strictEqual(cancelled, 2, 'discarding closes it');
         });
 
         test('an explicit authSchema is used instead of the default', async function (assert) {
@@ -249,7 +283,7 @@ module('Integration | Component | layout/resource/panel', function (hooks) {
 
             await render(hbs`<Layout::Resource::Panel @resource={{this.resource}} @saveTask={{this.host.save}} @authSchema="storefront" />`);
 
-            assert.dom('.resource-panel-header button.btn').exists('the save control still renders under a different schema');
+            assert.dom('[data-test-panel-footer-save]').exists('the save control still renders under a different schema');
         });
     });
 });

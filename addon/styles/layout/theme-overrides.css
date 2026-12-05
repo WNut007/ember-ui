@@ -393,6 +393,49 @@ body[data-theme] a.next-view-header-item:hover:not(.active):not(.is-open) {
     box-shadow: none;
 }
 
+/* Top nav "เพิ่มเติม" (9a-2 review, navmore.png A): same 34px / 4px item as the others; hover and open = --surface-2
+   with a 1px --border-bright inset, kept while the menu is open; narrow headers drop the label (icon + caret). */
+body .snm-container .snm-more-btn,
+body[data-theme] .snm-container .snm-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    width: auto;
+    min-width: 34px;
+    padding: 0 10px;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+body .snm-container .snm-more-btn:hover,
+body .snm-container .snm-more-btn.is-open,
+body[data-theme] .snm-container .snm-more-btn:hover:not(.active),
+body[data-theme] .snm-container .snm-more-btn.is-open {
+    background-color: var(--surface-2);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--border-bright);
+}
+
+body .snm-container .snm-more-btn .snm-more-caret {
+    color: var(--text-dim);
+    transition: transform 0.15s ease;
+}
+
+body .snm-container .snm-more-btn.is-open .snm-more-caret {
+    transform: rotate(180deg);
+}
+
+@media (max-width: 1279px) {
+    body .snm-container .snm-more-btn .snm-more-label {
+        display: none;
+    }
+}
+
 /* Map / Table / Board switch: neutral pills, the active one an accent tint */
 .next-map-container-view-switch > button,
 body[data-theme] .next-map-container-view-switch > button {
@@ -683,6 +726,59 @@ body[data-theme] .next-table-wrapper .floating-pagination {
     box-shadow: none;
 }
 
+/* Side panels / drawers (9a-2 review 3): every left/right panel starts at the app header's bottom edge and ends at
+   the viewport bottom, wherever it was opened (inside the map it used to start under the toolbar band and run 52px
+   past the screen, so the page scrolled and the title, Save and Close slid under the nav). The panel is a column:
+   header (fixed) · body (the only scrolling part) · footer (Cancel / Save, always visible). */
+@media (min-width: 768px) {
+    /* right-hand panels = every drawer and form; left ones (live map order list) belong to the map and stay in it */
+    body .next-content-overlay.next-content-overlay-pos-right:not(.chat-compose-overlay) {
+        position: fixed;
+        top: var(--sc-app-header-h, 57px);
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: auto;
+        height: auto;
+    }
+
+    body .next-content-overlay.next-content-overlay-pos-right:not(.chat-compose-overlay) > .next-content-overlay-panel-container {
+        top: 0;
+        bottom: 0;
+        height: 100%;
+        max-height: 100%;
+    }
+}
+
+body .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel:has(> .sc-panel-footer) {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+body .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel:has(> .sc-panel-footer) > :not(.next-content-overlay-panel-body):not(.sc-panel-footer) {
+    flex: none;
+}
+
+body .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel:has(> .sc-panel-footer) > .next-content-overlay-panel-body {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+body .sc-panel-footer {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
 /* Old-style drawer fields (.field-info-container) as label/value rows (part 9a.4): label ~110px --text-muted in
    sentence case (no 11px uppercase), value --text 500; empty fields hidden by the sc-detail-fields modifier, which
    names them once per group in data-sc-missing ("ยังไม่ระบุ: …"). */
@@ -971,4 +1067,256 @@ body .tab-navigation .tab-item--active .tab-badge,
 body .tab-navigation .tab-item[aria-selected='true'] .tab-badge {
     background-color: var(--accent-bg);
     color: var(--accent);
+}
+
+/* Date + time field (9a-2 review 5): one text field in the user's language + calendar button; native inputs hidden. */
+body .ui-date-time-input.sc-dti {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 34px;
+    padding: 0 4px 0 0;
+}
+
+body .sc-dti .sc-dti-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    box-shadow: none;
+    outline: none;
+}
+
+body .sc-dti .sc-dti-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius, 4px);
+    color: var(--text-dim);
+}
+
+body .sc-dti .sc-dti-btn:hover:not(:disabled) {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+body .sc-dti .sc-dti-native {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+body .sc-dti.is-disabled {
+    opacity: 0.6;
+}
+
+/* Metadata editor (9a-2 review 5): toolbar controls on the form sizes (forms.png): 34px, 4px radius, one text size;
+   the key/value table on the surface tokens, no hard-coded greys. */
+body .sc-meta-toolbar > input,
+body .sc-meta-toolbar > button,
+body .sc-meta-toolbar > * > button {
+    height: 34px;
+    min-height: 34px;
+    border-radius: var(--radius, 4px);
+    font-size: 13px;
+    line-height: 1;
+}
+
+body .sc-meta-toolbar > button,
+body .sc-meta-toolbar > * > button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+}
+
+body .sc-meta-toolbar > input {
+    width: 160px;
+    padding: 0 10px;
+}
+
+body .sc-meta-editor > div:has(> table) {
+    border-color: var(--border);
+    border-radius: var(--radius, 4px);
+}
+
+body .sc-meta-editor table thead {
+    background: var(--surface);
+    color: var(--text-dim);
+}
+
+body .sc-meta-editor table tbody tr {
+    background: var(--surface);
+}
+
+body .sc-meta-editor table tbody {
+    border-color: var(--border);
+}
+
+body .sc-meta-editor table input:not([type='checkbox']) {
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 4px);
+    background: var(--surface);
+    color: var(--text);
+}
+
+/* No blue-grey slab (9a-2 review 6): boxes inside panels/forms are the panel surface with a 1px border. */
+body .sc-surface-box {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
+/* Read-only / disabled inputs: --surface-2, dim text, 1px border — never the gray-100 fill. */
+body[data-theme] .form-input:disabled,
+body[data-theme] .form-input[readonly],
+body[data-theme] .form-select:disabled,
+body[data-theme] textarea:disabled,
+body[data-theme] textarea[readonly],
+body[data-theme] input:disabled:not([type='checkbox']):not([type='radio']),
+body[data-theme] input[readonly]:not([type='checkbox']):not([type='radio']),
+body[data-theme] .ember-power-select-trigger[aria-disabled='true'] {
+    background-color: var(--surface-2);
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    -webkit-text-fill-color: var(--text-dim);
+}
+
+/* Modals in every module = the create-order panel surfaces (9a-2 review 6). Header and footer --surface with 1px
+   --border separators; body --surface (only it scrolls); footer sticky with the buttons on the right. Tokens only, so
+   Slate, Light Paper and Midnight follow the theme. */
+body[data-theme] .flb--modal.flb--modal > .flb--modal-dialog > .flb--modal-content {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 4px);
+    max-height: 100%;
+    overflow: hidden;
+}
+
+/* Long modal forms (9a-2 review 6): 24px from the top and bottom of the screen at most, centred; the modal never runs
+   below the screen — the body scrolls, header and footer (Cancel + Save) stay in view. */
+body[data-theme] .flb--modal.flb--modal > .flb--modal-dialog {
+    margin-top: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    height: calc(100% - 48px);
+    min-height: 0;
+    max-height: calc(100% - 48px);
+}
+
+body[data-theme] .flb--modal.flb--modal > .flb--modal-dialog > .flb--modal-content {
+    width: 100%;
+}
+
+/* Stacked modals: each modal above the first brings its own dimmed overlay. */
+body[data-theme] .flb--modal.show ~ .flb--modal.show {
+    background-color: rgb(0 0 0 / 0.25);
+}
+
+/* Scroll shadows: a soft shade at the top / bottom edge of a scrolling form body while more content is above / below
+   (local backgrounds cover the shade at the scroll ends). */
+body[data-theme] .flb--modal.flb--modal > .flb--modal-dialog > .flb--modal-content > .flb--modal-body,
+body .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel:has(> .sc-panel-footer) > .next-content-overlay-panel-body {
+    background:
+        linear-gradient(var(--surface) 30%, transparent) top / 100% 24px no-repeat local,
+        linear-gradient(transparent, var(--surface) 70%) bottom / 100% 24px no-repeat local,
+        radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.14), transparent) top / 100% 8px no-repeat scroll,
+        radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.14), transparent) bottom / 100% 8px no-repeat scroll;
+    background-color: var(--surface);
+}
+
+body[data-theme] .flb--modal.flb--modal > .flb--modal-dialog > .flb--modal-content > .flb--modal-header {
+    flex: none;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+body[data-theme] .flb--modal.flb--modal > .flb--modal-dialog > .flb--modal-content > .flb--modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+body[data-theme] .flb--modal.flb--modal > .flb--modal-dialog > .flb--modal-content > .flb--modal-footer {
+    position: sticky;
+    bottom: 0;
+    flex: none;
+    justify-content: flex-end;
+    gap: 8px;
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 var(--radius, 4px) var(--radius, 4px);
+}
+
+body[data-theme] .flb--modal .flb--modal-footer .modal-footer-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-left: auto;
+}
+
+/* No uppercase section titles anywhere in panels and modals ("รายละเอียด Fleet", not "รายละเอียด FLEET"). */
+body .next-content-panel-title,
+body .next-content-panel-header h2,
+body .next-content-panel-header h3,
+body .flb--modal-body h2,
+body .flb--modal-body h3,
+body .next-content-overlay-panel-body h2,
+body .next-content-overlay-panel-body h3 {
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* Table pages (9a-2 review, tables): the page is a column — toolbar · table (takes the free height, scrolls) · footer.
+   The footer is always at the bottom of the content area, with 0, 3 or 100 rows: the wrapper's grid gives the table
+   row the free space (1fr) and the pagination row its own height (it used to stretch to ~250px, so its top border sat
+   mid-page with a blank band under it). An empty table fills its row so the empty state is centred between header
+   and footer. */
+body .next-table-wrapper.has-floating-pagination {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+body .next-table-wrapper.has-floating-pagination > table {
+    align-self: start;
+}
+
+body .next-table-wrapper.has-floating-pagination:has(.next-table-empty-state-row) > table {
+    align-self: stretch;
+    height: 100%;
+}
+
+body .next-table-wrapper.has-floating-pagination > .floating-pagination {
+    align-self: end;
+    height: auto;
+}
+
+body .next-table-wrapper .next-table-empty-state-row > td {
+    vertical-align: middle;
+}
+
+/* the empty row takes the free height (the tbody spacer row would otherwise take it and leave the message on top) */
+body .next-table-wrapper.has-floating-pagination:has(.next-table-empty-state-row) > table > tbody::after {
+    display: none;
+}
+
+body .next-table-wrapper.has-floating-pagination:has(.next-table-empty-state-row) .next-table-empty-state-row {
+    height: 100%;
 }

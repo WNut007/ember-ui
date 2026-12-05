@@ -49,6 +49,7 @@ export default class LayoutHeaderSmartNavMenuComponent extends Component {
     @service abilities;
     @service router;
     @service hostRouter;
+    @service intl;
 
     // ─── Tracked state ────────────────────────────────────────────────────────
 
@@ -355,9 +356,18 @@ export default class LayoutHeaderSmartNavMenuComponent extends Component {
             scheduleOnce('afterRender', this, this._recalculate);
         });
         this._resizeObserver.observe(element);
+        // Labels change width with the language ("More" -> "เพิ่มเติม") while the container keeps its width: re-measure.
+        this._onLocale = () => scheduleOnce('afterRender', this, this._recalculate);
+        try {
+            this._offLocale = this.intl?.onLocaleChanged?.(this._onLocale, this) ?? null;
+        } catch {
+            this._offLocale = null;
+        }
     }
 
     _teardownObserver() {
+        if (typeof this._offLocale === 'function') this._offLocale();
+        this._offLocale = null;
         /* istanbul ignore else -- the observer is created during setup and only cleared here, so teardown always finds one */
         if (this._resizeObserver) {
             this._resizeObserver.disconnect();
@@ -437,7 +447,12 @@ export default class LayoutHeaderSmartNavMenuComponent extends Component {
 
         // Reserve space for the customise button (always rendered inside the container).
         const CUSTOMISE_BTN_WIDTH = 44;
-        const availableWidth = parentWidth - fixedSiblingsWidth - CUSTOMISE_BTN_WIDTH;
+        // ...and for the labelled "เพิ่มเติม" button (9a-2 review: icon + label + caret, ~110px), measured once rendered.
+        // Reserved whenever something can overflow, so the last visible item never runs under it.
+        const MORE_BTN_FALLBACK_WIDTH = 120;
+        const mayOverflow = alwaysOverflow.length > 0 || this.overflowItems.length > 0 || itemWidths.reduce((sum, w) => sum + w, 0) > parentWidth - fixedSiblingsWidth - CUSTOMISE_BTN_WIDTH;
+        const moreBtnWidth = mayOverflow ? (this._moreBtnEl?.offsetWidth ? this._moreBtnEl.offsetWidth + 8 : MORE_BTN_FALLBACK_WIDTH) : 0;
+        const availableWidth = parentWidth - fixedSiblingsWidth - CUSTOMISE_BTN_WIDTH - moreBtnWidth;
 
         let cumulative = 0;
         let cutoff = 0;

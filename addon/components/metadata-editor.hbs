@@ -1,9 +1,9 @@
-<div class="space-y-2" ...attributes>
+<div class="space-y-2 sc-meta-editor" ...attributes>
     <div class="flex items-center justify-between {{@actionsWrapperClass}}">
         {{#if this.label}}
             <h3 class="text-sm font-medium text-gray-800 dark:text-gray-200">{{this.label}}</h3>
         {{/if}}
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 sc-meta-toolbar">
             <input type="text" placeholder={{t "ember-ui.components.metadata-editor.filter-keys"}} class="form-input form-input-sm" {{on "input" this.onFilter}} />
             <button type="button" class="btn btn-xs btn-default text-xs px-2 py-1 rounded" {{on "click" this.addRow}}>
                 {{t "ember-ui.components.metadata-editor.add"}}

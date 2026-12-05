@@ -700,7 +700,8 @@ module('Integration | Component | layout/header/smart-nav-menu', function (hooks
 
             await measured();
 
-            assert.strictEqual(barItems().length, 2, 'only what fits stays in the bar');
+            // the labelled More button's width is reserved too (9a-2 review 2), so one item fewer fits
+            assert.strictEqual(barItems().length, 1, 'only what fits beside the More button stays in the bar');
 
             await click(moreButton());
             assert.strictEqual(pinButtons(this).length, 12, 'and all twelve are reachable from the dropdown');

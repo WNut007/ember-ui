@@ -1,20 +1,46 @@
-<div class="ui-date-time-input grid grid-cols-2 gap-2" ...attributes>
-    <Input
-        @type="date"
-        @value={{this.date}}
-        min={{@minDate}}
-        max={{@maxDate}}
-        aria-label={{t "ember-ui.components.date-time-input.date-input"}}
-        class="border-0 m-0 p-0 bg-transparent"
-        {{on "input" (fn this.update "date")}}
+{{! 9a-2 review 5: one text field in the user's language ("24 พ.ย. 2026 06:46"; typed as dd/mm/yyyy HH:mm, 24h) +
+    a calendar button that opens the native picker. The native date/time inputs stay (visually hidden) as the picker
+    and for keyboard/test access. }}
+<div class="ui-date-time-input sc-dti {{if @disabled 'is-disabled'}}" ...attributes>
+    <input
+        type="text"
+        class="sc-dti-text"
+        value={{this.displayValue}}
+        placeholder={{t "ember-ui.components.date-time-input.placeholder"}}
+        aria-label={{t "ember-ui.components.date-time-input.date-time"}}
+        disabled={{@disabled}}
+        autocomplete="off"
+        data-test-dti-text
+        {{on "focus" this.startEdit}}
+        {{on "change" this.commitText}}
+        {{on "blur" this.endEdit}}
     />
-    <Input
-        @type="time"
-        @value={{this.time}}
-        min={{@minTime}}
-        max={{@maxTime}}
-        aria-label={{t "ember-ui.components.date-time-input.time-input"}}
-        class="border-0 m-0 p-0 bg-transparent"
-        {{on "input" (fn this.update "time")}}
-    />
+    <button type="button" class="sc-dti-btn" aria-label={{t "ember-ui.components.date-time-input.open-picker"}} disabled={{@disabled}} data-test-dti-picker {{on "click" this.openPicker}}>
+        <PhIcon @name="calendar-blank" @size="16" />
+    </button>
+    <div class="sc-dti-native">
+        <Input
+            @type="date"
+            @value={{this.date}}
+            min={{@minDate}}
+            max={{@maxDate}}
+            aria-label={{t "ember-ui.components.date-time-input.date-input"}}
+            class="border-0 m-0 p-0 bg-transparent"
+            tabindex="-1"
+            disabled={{@disabled}}
+            {{did-insert (fn this.setNode "dateInput")}}
+            {{on "input" (fn this.update "date")}}
+        />
+        <Input
+            @type="time"
+            @value={{this.time}}
+            min={{@minTime}}
+            max={{@maxTime}}
+            aria-label={{t "ember-ui.components.date-time-input.time-input"}}
+            class="border-0 m-0 p-0 bg-transparent"
+            tabindex="-1"
+            disabled={{@disabled}}
+            {{on "input" (fn this.update "time")}}
+        />
+    </div>
 </div>

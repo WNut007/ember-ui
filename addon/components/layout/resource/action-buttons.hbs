@@ -1,4 +1,4 @@
-{{#each @buttons as |actionButton|}}
+{{#each this.buttons as |actionButton|}}
     {{#if actionButton.items}}
         <DropdownButton
             @text={{or actionButton.text actionButton.label}}

@@ -46,7 +46,7 @@
             @status={{@headerStatus}}
             @statusText={{@headerStatusText}}
             @authSchema={{this.authSchema}}
-            @saveTask={{@saveTask}}
+            @saveTask={{unless this.hasFooter @saveTask}}
             @saveDisabled={{@saveDisabled}}
             @pojoResource={{@pojoResource}}
             @saveOptions={{@saveOptions}}
@@ -65,7 +65,7 @@
             @authSchema={{this.authSchema}}
             @resource={{this.resource}}
             @title={{@headerTitle}}
-            @saveTask={{@saveTask}}
+            @saveTask={{unless this.hasFooter @saveTask}}
             @saveDisabled={{@saveDisabled}}
             @pojoResource={{@pojoResource}}
             @saveOptions={{@saveOptions}}
@@ -81,7 +81,28 @@
         />
     {{/if}}
 
-    <Overlay::Body class="no-padding {{@bodyClass}}" data-sc-detail-fields {{sc-detail-fields}}>
+    <Overlay::Body
+        class="no-padding {{@bodyClass}}"
+        data-sc-detail-fields
+        {{sc-detail-fields}}
+        {{on "pointerdown" this.takeBaseline}}
+        {{on "focusin" this.takeBaseline}}
+        {{on "input" this.markTouched}}
+        {{on "change" this.markTouched}}
+    >
         {{yield this.resource}}
     </Overlay::Body>
+
+    {{#if this.hasFooter}}
+        <Layout::Resource::Panel::Footer
+            @resource={{this.resource}}
+            @saveTask={{@saveTask}}
+            @saveOptions={{@saveOptions}}
+            @saveDisabled={{@saveDisabled}}
+            @pojoResource={{@pojoResource}}
+            @authSchema={{this.authSchema}}
+            @modelName={{@modelName}}
+            @onPressCancel={{this.onPressCancel}}
+        />
+    {{/if}}
 </Overlay>

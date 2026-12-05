@@ -1,11 +1,28 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action, computed, defineProperty } from '@ember/object';
+import { inject as service } from '@ember/service';
 import { alias, gt, not } from '@ember/object/computed';
 import getWithDefault from '@fleetbase/ember-core/utils/get-with-default';
 import PaginationItems from '../utils/pagination/items';
 
 export default class PaginationComponent extends Component {
+    @service intl;
+
+    /** No results at all: the footer says "0 รายการ" and hides the page buttons (9a-2 review, tables). */
+    get isEmpty() {
+        return Number(this.args.meta?.total ?? 0) === 0;
+    }
+
+    /** "แสดง 1–25 จาก 120 รายการ" / "0 รายการ". */
+    get summary() {
+        const total = Number(this.args.meta?.total ?? 0);
+        if (!total) return this.intl.t('ember-ui.components.pagination.count', { total: 0 });
+        const from = Number(this.args.meta?.from) || 1;
+        const to = Math.min(Number(this.args.meta?.to) || from, total);
+        return this.intl.t('ember-ui.components.pagination.summary', { from, to, total });
+    }
+
     /**
      * Whether to truncate pages items
      *

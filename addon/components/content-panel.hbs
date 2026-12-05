@@ -20,7 +20,7 @@
                                 {{! sidebar sections: 14px bold caret, down when open, right when closed }}
                                 <PhIcon @name={{if this.isOpen "caret-down-bold" "caret-right-bold"}} @size="14" class="sc-panel-caret" />
                             {{else}}
-                                <FaIcon @icon={{if this.isOpen (concat (or @caretIcon "chevron") "-down") (concat (or @caretIcon "chevron") "-up")}} @prefix="fas" />
+                                <FaIcon @icon={{if this.isOpen (concat (or @caretIcon "chevron") "-up") (concat (or @caretIcon "chevron") "-down")}} @prefix="fas" />
                             {{/if}}
                         </span>
                     {{/if}}
@@ -238,7 +238,7 @@
                     {{/if}}
                     {{#unless (or @caretLeft @hideCaret)}}
                         <a href="#" class="icon-container" {{did-insert this.trackIconContainer}} {{on "click" this.toggle}}>
-                            <FaIcon @icon={{if this.isOpen (concat (or @caretIcon "chevron") "-down") (concat (or @caretIcon "chevron") "-up")}} @prefix="fas" />
+                            <FaIcon @icon={{if this.isOpen (concat (or @caretIcon "chevron") "-up") (concat (or @caretIcon "chevron") "-down")}} @prefix="fas" />
                         </a>
                     {{/unless}}
                 </div>

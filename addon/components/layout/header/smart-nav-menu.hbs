@@ -30,12 +30,15 @@
             class="snm-more-btn next-view-header-item {{if this.isMoreOpen 'is-open'}}"
             aria-haspopup="true"
             aria-expanded={{if this.isMoreOpen "true" "false"}}
-            aria-label={{t "ember-ui.components.layout.header.smart-nav-menu.more-extensions"}}
-            title={{t "ember-ui.components.layout.header.smart-nav-menu.more-extensions"}}
+            aria-label={{t "ember-ui.components.layout.header.smart-nav-menu.more"}}
+            data-test-snm-more
             {{did-insert this.registerMoreBtn}}
             {{on "click" this.toggleMore}}
         >
-            <FaIcon @icon="ellipsis" @size="sm" />
+            {{! 9a-2 review (navmore.png option A): squares-four + "เพิ่มเติม" + caret, no tooltip }}
+            <PhIcon @name="squares-four" @size="17" class="snm-more-icon" />
+            <span class="snm-more-label">{{t "ember-ui.components.layout.header.smart-nav-menu.more"}}</span>
+            <PhIcon @name="caret-down-bold" @size="12" class="snm-more-caret" />
         </button>
     {{/if}}
 

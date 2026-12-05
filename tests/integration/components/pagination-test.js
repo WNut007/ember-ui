@@ -312,4 +312,20 @@ module('Integration | Component | pagination', function (hooks) {
 
         assert.dom('.fleetbase-pagination-page-item.active').hasText('2', 'the page advanced with nothing listening');
     });
+
+    module('summary line', function () {
+        test('with data: Showing from–to of total', async function (assert) {
+            this.set('meta', { current_page: 1, last_page: 5, from: 1, to: 25, total: 120 });
+            await render(hbs`<Pagination @meta={{this.meta}} />`);
+            assert.dom('[data-test-pagination-summary]').hasText('Showing 1–25 of 120 results');
+            assert.dom('.fleetbase-pagination-meta-info-paging-inner').doesNotHaveClass('hidden');
+        });
+
+        test('no results: the count only, no page buttons', async function (assert) {
+            this.set('meta', { current_page: 1, last_page: 1, from: null, to: null, total: 0 });
+            await render(hbs`<Pagination @meta={{this.meta}} />`);
+            assert.dom('[data-test-pagination-summary]').hasText('0 results');
+            assert.dom('.fleetbase-pagination-meta-info-paging-inner').hasClass('hidden');
+        });
+    });
 });

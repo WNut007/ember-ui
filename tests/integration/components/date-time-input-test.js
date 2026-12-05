@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { fillIn, render } from '@ember/test-helpers';
+import { blur, fillIn, focus, render } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 
 module('Integration | Component | date-time-input', function (hooks) {
@@ -172,5 +172,34 @@ module('Integration | Component | date-time-input', function (hooks) {
         await fillIn('[aria-label="Date Input"]', '');
 
         assert.dom('[aria-label="Date Input"]').hasValue('');
+    });
+
+    test("the text field shows the value in the user's language and dd/mm/yyyy while editing", async function (assert) {
+        this.owner.lookup('service:intl').setLocale(['th-th']);
+        await render(hbs`<DateTimeInput @value="2026-11-24 06:46" />`);
+        assert.dom('[data-test-dti-text]').hasValue('24 พ.ย. 2026 06:46');
+        await focus('[data-test-dti-text]');
+        assert.dom('[data-test-dti-text]').hasValue('24/11/2026 06:46');
+        this.owner.lookup('service:intl').setLocale(['en-us']);
+    });
+
+    test('typing dd/mm/yyyy HH:mm updates the value; nonsense is put back', async function (assert) {
+        const calls = [];
+        this.set('onUpdate', (date, text) => calls.push(text));
+        await render(hbs`<DateTimeInput @value="2026-11-24 06:46" @onUpdate={{this.onUpdate}} />`);
+        await fillIn('[data-test-dti-text]', '5/12/2026 18:30');
+        assert.deepEqual(calls, ['2026-12-05 18:30']);
+        await fillIn('[data-test-dti-text]', '31/02/2026 10:00');
+        assert.deepEqual(calls, ['2026-12-05 18:30'], 'an impossible date is not sent');
+        await blur('[data-test-dti-text]');
+        assert.dom('[data-test-dti-text]').hasValue('5 Dec 2026 18:30');
+    });
+
+    test('a typed date without time keeps the time already set', async function (assert) {
+        const calls = [];
+        this.set('onUpdate', (date, text) => calls.push(text));
+        await render(hbs`<DateTimeInput @value="2026-11-24 06:46" @onUpdate={{this.onUpdate}} />`);
+        await fillIn('[data-test-dti-text]', '01/01/2027');
+        assert.deepEqual(calls, ['2027-01-01 06:46']);
     });
 });

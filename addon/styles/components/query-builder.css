@@ -3,7 +3,9 @@
 }
 
 .query-builder-panel-header {
-    @apply flex items-center justify-between px-4 py-2 bg-gray-100 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-700;
+    @apply flex items-center justify-between px-4 py-2 border-b;
+    background-color: var(--surface);
+    border-color: var(--border);
 }
 
 .query-builder-panel-header.without-border-b {

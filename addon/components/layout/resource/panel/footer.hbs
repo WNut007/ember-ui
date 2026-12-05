@@ -1,0 +1,18 @@
+{{! Sticky panel footer (9a-2 review): ยกเลิก (secondary) · บันทึก / สร้าง (primary, right). Always visible: the panel
+    is a flex column and only its body scrolls. }}
+<div class="sc-panel-footer" data-test-panel-footer ...attributes>
+    {{yield}}
+    <span class="flex-1"></span>
+    {{#if @onPressCancel}}
+        <Button @type="default" @text={{t "common.cancel"}} @onClick={{@onPressCancel}} data-test-panel-footer-cancel />
+    {{/if}}
+    <Button
+        @type="primary"
+        @icon={{if @resource.isNew "check" "save"}}
+        @text={{if @resource.isNew (t "ember-ui.components.layout.resource.panel.header-actions.create-model" model=this.modelName) (t "ember-ui.components.layout.resource.panel.header-actions.save-changes")}}
+        @onClick={{perform @saveTask @resource @saveOptions}}
+        @disabled={{if @pojoResource @saveDisabled (or @saveDisabled (cannot-write @resource schema=@authSchema))}}
+        @isLoading={{@saveTask.isRunning}}
+        data-test-panel-footer-save
+    />
+</div>
