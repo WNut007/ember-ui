@@ -1,0 +1,30 @@
+{{#if (eq this.kind "pill")}}
+    <div
+        class="sc-loading-pill {{if this.flag.visible 'is-visible'}}"
+        role="status"
+        aria-live="polite"
+        aria-hidden={{if this.flag.visible "false" "true"}}
+        data-test-loading-pill
+        data-visible={{if this.flag.visible "true" "false"}}
+        {{did-insert this.sync @active}}
+        {{did-update this.sync @active}}
+        ...attributes
+    >
+        {{#if this.flag.visible}}
+            <span class="sc-loading-pill-spinner" aria-hidden="true"></span>
+            <span>{{or @text (t "ember-ui.components.loading-indicator.loading")}}</span>
+        {{/if}}
+    </div>
+{{else}}
+    <div
+        class="sc-loading-bar {{if this.flag.visible 'is-visible'}}"
+        role="progressbar"
+        aria-busy={{if this.flag.visible "true" "false"}}
+        aria-label={{or @text (t "ember-ui.components.loading-indicator.loading")}}
+        data-test-loading-bar
+        data-visible={{if this.flag.visible "true" "false"}}
+        {{did-insert this.sync @active}}
+        {{did-update this.sync @active}}
+        ...attributes
+    ></div>
+{{/if}}

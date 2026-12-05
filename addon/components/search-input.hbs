@@ -1,0 +1,23 @@
+<div class="sc-search-input {{@wrapperClass}}" data-test-search-input {{did-update this.syncValue @value}} {{did-update this.syncSearching @isSearching}}>
+    <span class="sc-search-input-icon" aria-hidden="true">
+        {{#if this.busy.visible}}
+            <span class="sc-inline-spinner" data-test-search-spinner></span>
+        {{else}}
+            <FaIcon @icon="search" @size="xs" />
+        {{/if}}
+    </span>
+    {{! one-way: the built-in <Input @value> wrote every keystroke straight into the controller's query (a route
+        refresh per key, past the 300 ms debounce); the search task is now the only writer }}
+    <input
+        type="text"
+        value={{@value}}
+        aria-label={{or @ariaLabel (t "common.search-input")}}
+        placeholder={{@placeholder}}
+        class="form-input form-input-sm sc-search-input-field {{@inputClass}}"
+        disabled={{@disabled}}
+        {{on "input" this.onInput}}
+    />
+    {{#if this.statusText}}
+        <span class="sc-search-input-status" role="status" aria-live="polite" data-test-search-status>{{this.statusText}}</span>
+    {{/if}}
+</div>

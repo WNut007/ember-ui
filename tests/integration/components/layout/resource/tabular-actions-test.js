@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { render, click, triggerKeyEvent, find, findAll } from '@ember/test-helpers';
+import { render, click, fillIn, triggerKeyEvent, find, findAll } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 
 const SEARCH = 'input[type="text"]';
@@ -90,13 +90,14 @@ module('Integration | Component | layout/resource/tabular-actions', function (ho
             assert.dom(SEARCH).hasAttribute('placeholder', 'Find a truck');
         });
 
-        test('typing in the search box reports each keystroke', async function (assert) {
+        test('typing in the search box reports each change', async function (assert) {
             this.set('onSearch', (event) => searches.push(event.target.value));
 
             await render(TEMPLATE);
-            await triggerKeyEvent(SEARCH, 'keyup', 'A');
+            await fillIn(SEARCH, 'A');
+            await triggerKeyEvent(SEARCH, 'keyup', 'ArrowLeft');
 
-            assert.strictEqual(searches.length, 1, 'the handler is called on key up');
+            assert.deepEqual(searches, ['A'], 'the handler gets the input change, not keys that change nothing');
         });
 
         test('the search box can be disabled and seeded', async function (assert) {

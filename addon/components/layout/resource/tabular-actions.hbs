@@ -1,13 +1,14 @@
 {{yield}}
 {{#if @onSearch}}
-    <Input
-        @type="text"
+    <SearchInput
         @value={{@searchQuery}}
-        aria-label={{t "common.search"}}
-        placeholder={{or @searchPlaceholder (concat (t "common.search") " " (pluralize @title))}}
-        class="w-64 form-input form-input-sm {{@searchInputClass}}"
-        disabled={{@searchDisabled}}
-        {{on "keyup" @onSearch}}
+        @onSearch={{@onSearch}}
+        @resultCount={{this.searchResultCount}}
+        @isSearching={{@isSearching}}
+        @ariaLabel={{t "common.search"}}
+        @placeholder={{or @searchPlaceholder (concat (t "common.search") " " (pluralize @title))}}
+        @inputClass="w-64 {{@searchInputClass}}"
+        @disabled={{@searchDisabled}}
     />
 {{/if}}
 {{#if @onSubmitBulkSearch}}

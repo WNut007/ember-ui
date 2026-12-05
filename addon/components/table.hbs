@@ -78,7 +78,15 @@
                                             <FaIcon @icon={{@emptyStateIcon}} @prefix={{@emptyStateIconPrefix}} />
                                         </div>
                                     {{/if}}
-                                    <div class="next-table-empty-state-title">{{or @emptyStateTitle (t "ember-ui.components.table.no-records-found")}}</div>
+                                    {{#if (and @searchQuery @onClearSearch)}}
+                                        <div class="next-table-empty-state-title" data-test-table-no-results>
+                                            {{t "ember-ui.components.search-input.no-results"}}
+                                            ·
+                                            <button type="button" class="sc-link" data-test-table-clear-search {{on "click" (or @onClearSearch (noop))}}>{{t "ember-ui.components.search-input.clear-search"}}</button>
+                                        </div>
+                                    {{else}}
+                                        <div class="next-table-empty-state-title">{{or @emptyStateTitle (t "ember-ui.components.table.no-records-found")}}</div>
+                                    {{/if}}
                                     {{#if @emptyStateDescription}}
                                         <div class="next-table-empty-state-description">{{@emptyStateDescription}}</div>
                                     {{/if}}

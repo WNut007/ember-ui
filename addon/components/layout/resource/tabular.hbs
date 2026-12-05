@@ -3,6 +3,8 @@
         @title={{@title}}
         @searchQuery={{@searchQuery}}
         @onSearch={{@onSearch}}
+        @searchResultCount={{@data.meta.total}}
+        @isSearching={{@isSearching}}
         @searchDisabled={{@searchDisabled}}
         @actionsWrapperClass="space-x-1"
         @actionsRenderDestination={{@actionsRenderDestination}}
@@ -75,6 +77,7 @@
             @emptyStateIconPrefix={{@emptyStateIconPrefix}}
             @emptyStateAction={{@emptyStateAction}}
             @searchQuery={{@searchQuery}}
+            @onClearSearch={{if @onSearch this.clearSearch}}
             @isFiltered={{@isFiltered}}
         />
     {{/if}}

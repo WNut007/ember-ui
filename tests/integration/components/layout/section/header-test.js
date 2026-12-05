@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { render, triggerKeyEvent, find } from '@ember/test-helpers';
+import { render, fillIn } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import Service from '@ember/service';
 import Evented from '@ember/object/evented';
@@ -135,14 +135,13 @@ module('Integration | Component | layout/section/header', function (hooks) {
             assert.dom('input').hasAttribute('placeholder', 'Find an order');
         });
 
-        test('typing reports each keystroke', async function (assert) {
+        test('typing reports each change', async function (assert) {
             const events = [];
             this.set('onSearch', (event) => events.push(event.target.value));
 
             await render(hbs`<Layout::Section::Header @title="Orders" @onSearch={{this.onSearch}} />`);
 
-            find('input').value = 'ord';
-            await triggerKeyEvent('input', 'keyup', 'D');
+            await fillIn('input', 'ord');
 
             assert.deepEqual(events, ['ord']);
         });

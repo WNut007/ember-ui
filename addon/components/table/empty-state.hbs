@@ -11,6 +11,11 @@
         {{#if this.note}}
             <p class="next-table-empty-state-note">{{this.note}}</p>
         {{/if}}
+        {{#if this.canClearSearch}}
+            <p class="next-table-empty-state-note" data-test-table-no-results>
+                <button type="button" class="sc-link" data-test-table-clear-search {{on "click" this.clearSearch}}>{{t "ember-ui.components.search-input.clear-search"}}</button>
+            </p>
+        {{/if}}
     </div>
 
     {{#if (or @primaryAction @secondaryAction)}}

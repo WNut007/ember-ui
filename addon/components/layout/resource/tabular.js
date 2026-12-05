@@ -85,6 +85,11 @@ export default class LayoutResourceTabularComponent extends Component {
         return this.columns.some((c) => !isNone(c?.sticky));
     }
 
+    /** "ล้างคำค้น" in the empty state: the same path as clearing the box (controllerSearchTask clears at once). */
+    @action clearSearch() {
+        if (typeof this.args.onSearch === 'function') this.args.onSearch({ target: { value: '' } });
+    }
+
     @action setColumns(columns) {
         const visibility = { ...this.columnVisibility };
         for (const column of columns) {

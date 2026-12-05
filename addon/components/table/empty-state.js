@@ -17,6 +17,16 @@ export default class TableEmptyStateComponent extends Component {
         return Boolean(this.args.context?.isFiltered || (typeof searchQuery === 'string' && searchQuery.trim().length > 0));
     }
 
+    /** "ล้างคำค้น" under the no-match message while a search is active (review fix 7.5). */
+    get canClearSearch() {
+        const searchQuery = this.args.context?.searchQuery;
+        return typeof searchQuery === 'string' && searchQuery.trim().length > 0 && typeof this.args.context?.onClearSearch === 'function';
+    }
+
+    @action clearSearch() {
+        this.args.context?.onClearSearch?.();
+    }
+
     get title() {
         if (this.hasSearchOrFilter && this.args.filteredTitle) {
             return this.args.filteredTitle;

@@ -777,6 +777,9 @@ body .sc-panel-footer {
     padding: 10px 16px;
     background: var(--surface);
     border-top: 1px solid var(--border);
+    /* positioned children of the scrolling body (phone flag picker, badges) never paint over the footer */
+    position: relative;
+    z-index: 3;
 }
 
 /* Old-style drawer fields (.field-info-container) as label/value rows (part 9a.4): label ~110px --text-muted in
@@ -1257,6 +1260,8 @@ body[data-theme] .flb--modal.flb--modal > .flb--modal-dialog > .flb--modal-conte
 body[data-theme] .flb--modal.flb--modal > .flb--modal-dialog > .flb--modal-content > .flb--modal-footer {
     position: sticky;
     bottom: 0;
+    /* above positioned children of the scrolling body (phone flag picker +66 drew over the footer) */
+    z-index: 3;
     flex: none;
     justify-content: flex-end;
     gap: 8px;
@@ -1319,4 +1324,163 @@ body .next-table-wrapper.has-floating-pagination:has(.next-table-empty-state-row
 
 body .next-table-wrapper.has-floating-pagination:has(.next-table-empty-state-row) .next-table-empty-state-row {
     height: 100%;
+}
+
+/* Dashboard header menus (กลุ่มรถ, ช่วงวันที่, live-fleet layers) render in the top-level dropdown layer so no widget
+   cell clips them: above cards (<= 600), below the modal backdrop / modal (1000 / 1055). */
+#ember-basic-dropdown-wormhole .ember-basic-dropdown-content.sc-ov-menu {
+    z-index: 950;
+}
+
+/* ── Selection (review fix 7.3): one subtle rule for selected rows/cards in every theme ───────────────────────────
+   --accent-bg-subtle = the accent at ~6%; selected = that tint + a 3px accent bar on the left; hover = --surface-2.
+   No dark slab in Midnight: the tint is derived from the theme's own accent. */
+body[data-theme] {
+    --accent-bg-subtle: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+body[data-theme] .sc-select-row {
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+body[data-theme] .sc-select-row:hover {
+    background-color: var(--surface-2);
+}
+
+body[data-theme] .sc-select-row.is-selected,
+body[data-theme] .sc-select-row.is-selected:hover {
+    background-color: var(--accent-bg-subtle);
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* ── Loading feedback (review fix 7.5) ─────────────────────────────────────────────────────────────────────────────
+   Bar: 2px indeterminate accent bar under a list header. Pill: "กำลังโหลด…" top-centre over a map. Both are only
+   drawn when <LoadingIndicator> decides the work is slow (> 300 ms, kept >= 300 ms). */
+body .sc-loading-bar {
+    position: relative;
+    flex: none;
+    height: 2px;
+    overflow: hidden;
+    background: transparent;
+}
+
+body .sc-loading-bar.is-visible::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 35%;
+    background: var(--accent);
+    border-radius: 1px;
+    animation: sc-loading-bar 1.1s ease-in-out infinite;
+}
+
+@keyframes sc-loading-bar {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(290%);
+    }
+}
+
+body .sc-loading-pill {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    z-index: 650;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 12px;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.12));
+    pointer-events: none;
+}
+
+body .sc-loading-pill.is-visible {
+    display: inline-flex;
+}
+
+body .sc-loading-pill-spinner,
+body .sc-inline-spinner {
+    display: inline-block;
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--border-bright, var(--border));
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: sc-spin 0.7s linear infinite;
+}
+
+@keyframes sc-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* the list keeps its old items, faded, while new results load (no blank screen) */
+body .sc-is-refreshing {
+    opacity: 0.6;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body .sc-loading-bar.is-visible::before {
+        animation-duration: 2.5s;
+    }
+    body .sc-loading-pill-spinner,
+    body .sc-inline-spinner {
+        animation-duration: 1.6s;
+    }
+}
+
+/* ── Search box (review fix 7.5): magnifier -> spinner while searching, status "กำลังค้นหา…" / "พบ N รายการ" ── */
+body .sc-search-input {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body .sc-search-input-icon {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+body .sc-search-input .sc-search-input-field {
+    padding-left: 28px;
+}
+
+body .sc-search-input-status {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+body .sc-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
 }

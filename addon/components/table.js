@@ -89,6 +89,7 @@ export default class TableComponent extends Component {
             pagination: this.args.pagination,
             paginationMeta: this.args.paginationMeta,
             searchQuery: this.args.searchQuery,
+            onClearSearch: this.args.onClearSearch,
             isFiltered: this.args.isFiltered,
         };
     }

@@ -5,6 +5,11 @@ import { getOwner } from '@ember/application';
 import lookupResourceView, { mergeHeaderButtons } from '../../../utils/resource-view';
 
 export default class LayoutResourceTabularActionsComponent extends Component {
+    /** "พบ N รายการ" next to the search box: the page's count, else its controller's loaded page meta. */
+    get searchResultCount() {
+        return this.args.searchResultCount ?? this.args.controller?.model?.meta?.total;
+    }
+
     @service filters;
 
     get resourceView() {
