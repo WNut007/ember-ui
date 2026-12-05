@@ -10,6 +10,18 @@ function buttonWithText(text) {
 module('Integration | Component | modal/default', function (hooks) {
     setupRenderingTest(hooks);
 
+    // These tests cover the modal's own (unthemed) rules. An earlier test in the full run can leave
+    // body[data-theme] set, and the themed rules (theme-overrides.css, covered in modal-test.js) then cap a tall
+    // dialog and scroll its body instead of the overlay. Run without a theme and put back whatever was there.
+    let previousTheme;
+    hooks.beforeEach(function () {
+        previousTheme = document.body.getAttribute('data-theme');
+        document.body.removeAttribute('data-theme');
+    });
+    hooks.afterEach(function () {
+        if (previousTheme !== null) document.body.setAttribute('data-theme', previousTheme);
+    });
+
     test('it renders the title, body and default footer buttons when opened', async function (assert) {
         this.set('options', { title: 'Delete order' });
 
