@@ -66,6 +66,7 @@
 @import 'components/skeleton.css';
 /** Ship Code theme rules - keep after every other import */
 @import 'layout/theme-overrides.css';
+@import 'layout/layout-c.css';
 @import 'components/sc-ui.css';
 @import 'components/sc-overview.css';
 

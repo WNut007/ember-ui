@@ -121,4 +121,40 @@ module('Integration | Utility | esc-layers', function (hooks) {
         await triggerKeyEvent('#name', 'keydown', 'S', { metaKey: true });
         assert.strictEqual(saves, 2, 'an invalid (disabled save) form is not submitted');
     });
+    test('↑/↓ move through an open menu, skip disabled items, wrap; Enter activates a non-native item', async function (assert) {
+        const picked = [];
+        this.set('pick', (name) => picked.push(name));
+        await render(hbs`
+            <div class="ember-basic-dropdown-content" style="width:200px;height:120px">
+                <div class="next-dd-menu">
+                    <a class="next-dd-item" id="one" {{on "click" (fn this.pick "one")}}>one</a>
+                    <a class="next-dd-item disabled" id="two">two</a>
+                    <a class="next-dd-item" id="three" {{on "click" (fn this.pick "three")}}>three</a>
+                </div>
+            </div>
+        `);
+        this.layers = new EscLayers({ document }).install();
+        await triggerKeyEvent(document.body, 'keydown', 'ArrowDown');
+        assert.strictEqual(document.activeElement.id, 'one', 'first item');
+        await triggerKeyEvent(document.activeElement, 'keydown', 'ArrowDown');
+        assert.strictEqual(document.activeElement.id, 'three', 'the disabled item is skipped');
+        await triggerKeyEvent(document.activeElement, 'keydown', 'ArrowDown');
+        assert.strictEqual(document.activeElement.id, 'one', 'wraps to the top');
+        await triggerKeyEvent(document.activeElement, 'keydown', 'ArrowUp');
+        assert.strictEqual(document.activeElement.id, 'three', 'and up wraps to the bottom');
+        await triggerKeyEvent(document.activeElement, 'keydown', 'Enter');
+        assert.deepEqual(picked, ['three'], 'Enter clicks the focused item');
+    });
+
+    test('arrow keys in a field inside a menu are left alone', async function (assert) {
+        await render(hbs`
+            <div class="ember-basic-dropdown-content" style="width:200px;height:120px">
+                <div class="next-dd-menu"><input id="q" /><a class="next-dd-item" id="one">one</a></div>
+            </div>
+        `);
+        this.layers = new EscLayers({ document }).install();
+        document.getElementById('q').focus();
+        await triggerKeyEvent('#q', 'keydown', 'ArrowDown');
+        assert.strictEqual(document.activeElement.id, 'q');
+    });
 });

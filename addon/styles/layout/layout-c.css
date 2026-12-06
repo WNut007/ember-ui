@@ -1,0 +1,433 @@
+/*
+ * Layout C (9b, docs/cc-9b-layout-c.md, mockup docs/ui-mockups/layout-c.png): Outlook-style floating cards.
+ * The app body (main.next-view-container, below the top nav) is the --bg page; the sidebar, the page toolbar and the
+ * page content are separate --surface cards with a 10px gap and 10px around. No full-width divider lines inside the
+ * body: a 1px --border only between table rows and between a card header and its scrolling body.
+ * Shared shell classes only (next-view-container / next-sidebar / next-view-section-*), so every engine follows.
+ * Opt out for a page: add `sc-layout-flush` to its section (full-bleed pages such as the public tracking page).
+ */
+
+:root {
+    --sc-card-gap: 10px;
+    --sc-card-radius: 6px;
+    --sc-card-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+    --accent-bg-subtle: var(--accent-bg);
+}
+
+html[data-theme='midnight'] {
+    --sc-card-shadow: none;
+}
+
+/* ── page background + gaps ─────────────────────────────────────────────────────────────────────────────────── */
+body[data-theme] main.next-view-container {
+    background-color: var(--bg);
+    padding: var(--sc-card-gap);
+    gap: var(--sc-card-gap);
+    box-sizing: border-box;
+}
+
+/* ── sidebar card ───────────────────────────────────────────────────────────────────────────────────────────── */
+body[data-theme] main.next-view-container > nav.next-sidebar {
+    height: auto;
+    align-self: stretch;
+    background-color: var(--surface);
+    border-radius: var(--sc-card-radius);
+    box-shadow: var(--sc-card-shadow);
+    border: 0;
+}
+
+body[data-theme] main.next-view-container > nav.next-sidebar::after {
+    display: none;
+}
+
+/* hidden sidebar: also give back the gap it used */
+body[data-theme] main.next-view-container > nav.next-sidebar.sidebar-hide,
+body[data-theme] main.next-view-container > nav.next-sidebar.sidebar-hidden {
+    margin-right: calc(-1 * var(--sidebar-transition-width) - var(--sc-card-gap));
+    box-shadow: none;
+}
+
+body[data-theme] main.next-view-container > nav.next-sidebar > .next-sidebar-content > .next-sidebar-footer {
+    border-top: 0;
+}
+
+/* active nav item: accent tint + accent text, 4px, no left bar */
+body[data-theme] .next-sidebar .next-nav-item.active,
+body[data-theme] .next-sidebar-navigator-item.is-active {
+    background-color: var(--accent-bg-subtle);
+    color: var(--accent);
+    border-radius: var(--radius);
+    box-shadow: none;
+}
+
+/* ── section = a column of cards ────────────────────────────────────────────────────────────────────────────── */
+body[data-theme] main.next-view-container > section.next-view-section {
+    background: transparent;
+    min-width: 0;
+    min-height: 0;
+}
+
+body[data-theme] main.next-view-container > section.next-view-section > .next-view-section-container {
+    gap: var(--sc-card-gap);
+    background: transparent;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* layout panes (fleetops keeps map/table/board mounted in display:contents panes) */
+body[data-theme] main.next-view-container .next-view-section-container > .fleetops-layout-pane:not(.is-hidden) {
+    display: contents;
+}
+
+/* toolbar card */
+body[data-theme] main.next-view-container .next-view-section-container .next-view-section-subheader,
+body[data-theme] main.next-view-container .next-view-section-container > .next-map-container-topbar {
+    background-color: var(--surface);
+    border: 0;
+    border-radius: var(--sc-card-radius);
+    box-shadow: var(--sc-card-shadow);
+    min-width: 0;
+    position: relative;
+    z-index: 3;
+}
+
+body[data-theme] main.next-view-container .next-view-section-container .next-view-section-subheader {
+    flex: 0 0 48px;
+    height: 48px;
+    min-height: 48px;
+    max-height: 48px;
+    padding: 0 8px 0 16px;
+}
+
+/* content card */
+body[data-theme] main.next-view-container .next-view-section-container .next-view-section-body,
+body[data-theme] main.next-view-container .next-view-section-container > .fleet-ops-control-hub {
+    background-color: var(--surface);
+    border-radius: var(--sc-card-radius);
+    box-shadow: var(--sc-card-shadow);
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 auto;
+}
+
+/* a body that holds its own dashboard grid of cards (engine dashboards, console home) stays on the page bg */
+body[data-theme] main.next-view-container .next-view-section-body:has(> .fleetbase-dashboard-grid),
+body[data-theme] main.next-view-container .next-view-section-body:has(> .x-fleetbase-spacer) {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+/* sticky dashboard header strip → its own toolbar card */
+body[data-theme] main.next-view-container .next-view-section-body > .fleetbase-dashboard-grid--sticky {
+    background-color: var(--surface);
+    border: 0;
+    border-radius: var(--sc-card-radius);
+    box-shadow: var(--sc-card-shadow);
+    margin-bottom: var(--sc-card-gap);
+    top: 0;
+}
+
+/* table footer bar (pagination) = the card's footer; round its bottom corners */
+body[data-theme] main.next-view-container .next-view-section-body .floating-pagination {
+    border-bottom-left-radius: var(--sc-card-radius);
+    border-bottom-right-radius: var(--sc-card-radius);
+}
+
+/* section footer card (forms with sticky save bars) */
+body[data-theme] main.next-view-container .next-view-section-container > .next-view-section-footer {
+    background-color: var(--surface);
+    border: 0;
+    border-radius: var(--sc-card-radius);
+    box-shadow: var(--sc-card-shadow);
+}
+
+/* opt-out */
+body[data-theme] main.next-view-container:has(> section.sc-layout-flush) {
+    padding: 0;
+    gap: 0;
+}
+
+/* ── toolbar card controls: ghost buttons 34px, one solid primary ──────────────────────────────────────────── */
+body[data-theme] main.next-view-container .next-view-section-subheader .btn:not(.btn-primary):not(.btn-danger):not(.btn-magic),
+body[data-theme] main.next-view-container .sc-ops-toolbar .btn:not(.btn-primary):not(.btn-danger) {
+    height: 34px;
+    min-height: 34px;
+    padding: 0 11px !important;
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--text-dim);
+    border-radius: var(--radius);
+}
+body[data-theme] main.next-view-container .next-view-section-subheader .btn:not(.btn-primary):not(.btn-danger):not(.btn-magic):hover:not(:disabled),
+body[data-theme] main.next-view-container .sc-ops-toolbar .btn:not(.btn-primary):not(.btn-danger):hover:not(:disabled) {
+    background-color: var(--surface-2);
+    border-color: transparent;
+    color: var(--text);
+}
+body[data-theme] main.next-view-container .next-view-section-subheader .btn.btn-primary,
+body[data-theme] main.next-view-container .next-view-section-subheader .btn.btn-magic {
+    height: 34px;
+    min-height: 34px;
+    padding: 0 12px !important;
+}
+body[data-theme] main.next-view-container .next-view-section-subheader .next-view-section-subheader-actions input.form-input {
+    height: 34px;
+}
+/* toolbar selects: borderless --surface-2, 34px, no clear ✕ (pick another value instead) */
+body[data-theme] main.next-view-container .next-view-section-subheader .ember-power-select-trigger,
+body[data-theme] main.next-view-container .next-view-section-subheader select.form-select {
+    height: 34px;
+    min-height: 34px;
+    background-color: var(--surface-2);
+    border-color: transparent;
+    box-shadow: none;
+    overflow: hidden;
+}
+body[data-theme] main.next-view-container .next-view-section-subheader .ember-power-select-trigger .ember-power-select-selected-item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-right: 8px;
+}
+body[data-theme] main.next-view-container .next-view-section-subheader .ember-power-select-clear-btn {
+    display: none;
+}
+
+/* ── Dropdown / overflow menus (every ⋯ menu, tab overflow, header menus) — 9b "Dropdown / overflow menus" ─────
+   Panel: 4px inner padding, 6px radius, 1px --border, shadow-md, min-width 180px, 4px below the trigger.
+   Items: 34px, 12px sides, 4px radius, inset 4px by the panel padding; hover/focus --surface-2; current = accent tint;
+   destructive items red after a divider (sc-dd-item-danger). Keyboard ↑/↓ Home End Enter Esc: utils/esc-layers. */
+body[data-theme] .next-dd-menu {
+    padding: 4px;
+    margin-top: 4px;
+    min-width: 180px;
+    border: 1px solid var(--border);
+    border-radius: var(--sc-card-radius);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-md);
+    color: var(--text);
+}
+
+body[data-theme] .next-dd-menu .next-dd-item {
+    min-height: 34px;
+    margin: 0;
+    padding: 0 12px;
+    gap: 8px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--text);
+    background-color: transparent;
+    cursor: pointer;
+}
+
+body[data-theme] .next-dd-menu .next-dd-item svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+}
+
+body[data-theme] .next-dd-menu .next-dd-item > .next-nav-item-icon-container {
+    width: 16px;
+    margin: 0;
+}
+
+body[data-theme] .next-dd-menu .next-dd-item:hover:not(.active):not(.disabled):not([disabled]),
+body[data-theme] .next-dd-menu .next-dd-item:focus-visible:not(.active),
+body[data-theme] .next-dd-menu .next-dd-item.ember-basic-dropdown-trigger:hover {
+    background-color: var(--surface-2);
+    color: var(--text);
+    outline: none;
+}
+
+body[data-theme] .next-dd-menu .next-dd-item.active,
+body[data-theme] .next-dd-menu .next-dd-item[aria-current='true'],
+body[data-theme] .next-dd-menu .next-dd-item.active.ember-basic-dropdown-trigger {
+    background-color: var(--accent-bg-subtle);
+    color: var(--accent);
+}
+
+body[data-theme] .next-dd-menu .next-dd-item.active svg {
+    color: var(--accent);
+}
+
+body[data-theme] .next-dd-menu .next-dd-item.sc-dd-item-danger,
+body[data-theme] .next-dd-menu .next-dd-item.sc-dd-item-danger svg {
+    color: var(--over);
+}
+
+body[data-theme] .next-dd-menu .next-dd-item.sc-dd-item-danger:hover {
+    background-color: color-mix(in srgb, var(--over) 10%, transparent);
+}
+
+body[data-theme] .next-dd-menu .next-dd-menu-separator,
+body[data-theme] .next-dd-menu .next-dd-menu-seperator {
+    height: 1px;
+    margin: 4px -4px;
+    background-color: var(--border);
+}
+
+body[data-theme] .next-dd-menu .next-dd-menu-label {
+    padding: 6px 12px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: none;
+}
+
+/* select popovers (power-select): same item rules */
+body[data-theme] .ember-power-select-dropdown {
+    border: 1px solid var(--border);
+    border-radius: var(--sc-card-radius);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-md);
+    padding: 4px;
+}
+
+body[data-theme] .ember-power-select-dropdown.ember-basic-dropdown-content--below {
+    margin-top: 4px;
+}
+
+body[data-theme] .ember-power-select-dropdown .ember-power-select-option {
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    border-radius: var(--radius);
+    color: var(--text);
+}
+
+body[data-theme] .ember-power-select-dropdown .ember-power-select-option[aria-current='true'] {
+    background-color: var(--surface-2);
+    color: var(--text);
+}
+
+body[data-theme] .ember-power-select-dropdown .ember-power-select-option[aria-selected='true'] {
+    background-color: var(--accent-bg-subtle);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ── Form controls + buttons (9b.3, mockup forms.png) ──────────────────────────────────────────────────────────
+   Inputs/selects 36px (34px for the small size, toolbars and sidebars), 1px --border-bright, 4px, a light inset
+   shadow; focus = --accent border + 3px --accent-bg ring; error = --over border + ring. */
+body[data-theme] input.form-input:not([type='checkbox']):not([type='radio']),
+body[data-theme] select.form-select,
+body[data-theme] select.form-input,
+body[data-theme] textarea.form-input,
+body[data-theme] .ember-power-select-trigger.form-input,
+body[data-theme] .ember-power-select-trigger.form-select {
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    color: var(--text);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+body[data-theme] input.form-input:not([type='checkbox']):not([type='radio']):not(.form-input-sm):not(.form-input-xs),
+body[data-theme] select.form-select:not(.form-input-sm),
+body[data-theme] .ember-power-select-trigger.form-select:not(.form-input-sm):not(.ember-power-select-multiple-trigger) {
+    min-height: 36px;
+}
+
+body[data-theme] input.form-input.form-input-sm,
+body[data-theme] select.form-input-sm,
+body[data-theme] .next-sidebar input.form-input,
+body[data-theme] .next-view-section-subheader input.form-input {
+    height: 34px;
+    min-height: 34px;
+    font-size: 14px;
+}
+
+body[data-theme] input.form-input::placeholder,
+body[data-theme] textarea.form-input::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+body[data-theme] input.form-input:not([type='checkbox']):not([type='radio']):focus,
+body[data-theme] select.form-select:focus,
+body[data-theme] select.form-input:focus,
+body[data-theme] textarea.form-input:focus,
+body[data-theme] .ember-power-select-trigger:focus,
+body[data-theme] .ember-power-select-trigger--active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-bg);
+    outline: none;
+}
+
+body[data-theme] .form-input.is-invalid,
+body[data-theme] .form-input[aria-invalid='true'],
+body[data-theme] .has-error .form-input,
+body[data-theme] .input-group.has-error .form-input {
+    border-color: var(--over);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--over) 14%, transparent);
+}
+
+/* Buttons: 36px; primary solid accent semibold + shadow + inner highlight; secondary --surface + --border-bright;
+   ghost/link --text-dim; danger solid --over; disabled 45%; icon + text 6px apart. */
+body[data-theme] .btn.btn-md,
+body[data-theme] .btn.btn-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-radius: var(--radius);
+}
+
+body[data-theme] .btn.btn-md svg + span,
+body[data-theme] .btn.btn-sm svg + span {
+    margin-left: 0;
+}
+
+body[data-theme] .btn.btn-primary,
+body[data-theme] .btn.fb-button-primary {
+    font-weight: 600;
+    box-shadow:
+        0 1px 2px rgba(16, 24, 40, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+body[data-theme] .btn.btn-default {
+    background-color: var(--surface);
+    border: 1px solid var(--border-bright);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+}
+
+body[data-theme] .btn.btn-default:hover:not(:disabled) {
+    background-color: var(--surface-2);
+    color: var(--text);
+}
+
+body[data-theme] .btn.btn-link,
+body[data-theme] .btn.btn-ghost {
+    color: var(--text-dim);
+    box-shadow: none;
+}
+
+body[data-theme] .btn.btn-danger {
+    background-color: var(--over);
+    border-color: var(--over);
+    color: #fff;
+}
+
+body[data-theme] .btn:disabled,
+body[data-theme] .btn.disabled,
+body[data-theme] .btn[aria-disabled='true'] {
+    opacity: 0.45;
+}
+
+/* Table column headers: sentence case as written, never uppercase; one line with ellipsis (9b round A leftover). */
+body[data-theme] .next-table-wrapper table thead th,
+body[data-theme] .next-table-wrapper table thead th .table-header-label,
+body[data-theme] table.table thead th {
+    text-transform: none;
+    letter-spacing: normal;
+    white-space: nowrap;
+}

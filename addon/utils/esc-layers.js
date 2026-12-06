@@ -15,6 +15,9 @@ const OPENER_SELECTOR = 'button, a, [role="button"], input, select, textarea, [t
 /** The primary save of a form layer: panel footer save, else a modal footer's primary button. */
 const SAVE_SELECTOR = '[data-test-panel-footer-save], .flb--modal-footer .btn-primary, .flb--modal-footer .btn-magic';
 const ENTER_INPUT_TYPES = ['text', 'number', 'email', 'tel', 'url', 'password', 'search', ''];
+/** Menu items reachable with ↑/↓ in an open dropdown menu (9b menus: ↑/↓, Home/End, Enter, Esc). */
+export const MENU_ITEM_SELECTOR = '.next-dd-menu .next-dd-item, [role="menu"] [role="menuitem"]';
+const MENU_ITEM_SKIP = '.disabled, [disabled], [aria-disabled="true"]';
 const NO_ENTER_SELECTOR = '.ember-basic-dropdown-content, .ember-power-select-search, .sc-lm-search, [data-no-enter-submit]';
 
 const visible = (el) => {
@@ -134,8 +137,43 @@ export default class EscLayers {
         this.remember(event.target);
     }
 
+    /** The visible, enabled items of the topmost open menu popover (empty when no menu is open). */
+    menuItems() {
+        const layer = topLayer(this.doc);
+        if (!layer || layer.kind !== 'popover') return [];
+        return [...layer.el.querySelectorAll(MENU_ITEM_SELECTOR)].filter((el) => !el.matches(MENU_ITEM_SKIP) && visible(el));
+    }
+
+    /** ↑/↓/Home/End move the focus through an open menu; Enter/Space activate an item that is not a native control. */
+    onMenuKeys(event) {
+        const keys = ['ArrowDown', 'ArrowUp', 'Home', 'End'];
+        const active = this.doc.activeElement;
+        if ((event.key === 'Enter' || event.key === ' ') && active?.matches?.(MENU_ITEM_SELECTOR) && !active.matches('a[href], button, input, select, textarea')) {
+            event.preventDefault();
+            active.click();
+            return true;
+        }
+        if (!keys.includes(event.key)) return false;
+        // inputs inside a menu (search fields, power-selects) keep their own arrow keys
+        if (active?.closest?.('input, textarea, select, .ember-power-select-trigger, .ember-power-select-dropdown')) return false;
+        const items = this.menuItems();
+        if (!items.length) return false;
+        const at = items.indexOf(active?.closest?.(MENU_ITEM_SELECTOR));
+        let next;
+        if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = items.length - 1;
+        else if (event.key === 'ArrowDown') next = at < 0 ? 0 : (at + 1) % items.length;
+        else next = at < 0 ? items.length - 1 : (at - 1 + items.length) % items.length;
+        const item = items[next];
+        if (!item.matches('a[href], button, input, select, textarea, [tabindex]')) item.setAttribute('tabindex', '-1');
+        item.focus({ preventScroll: false });
+        event.preventDefault();
+        return true;
+    }
+
     onKeyDown(event) {
         if (event.key !== 'Escape' && event.key !== 'Esc') {
+            if (!event.defaultPrevented && !event.isComposing && this.onMenuKeys(event)) return;
             if (event.key === 'Enter' || event.key === ' ') this.remember(event.target);
             return;
         }
