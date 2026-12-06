@@ -26,20 +26,28 @@ module('Integration | Component | toggle', function (hooks) {
 
             assert.dom(SWITCH).exists();
             assert.dom(SWITCH).hasAttribute('aria-checked', 'false');
-            assert.dom(track()).hasClass('bg-gray-200', 'the track is grey when off');
+            assert.dom(track()).hasClass('sc-toggle-track', 'the shared track');
+            assert.dom(track()).doesNotHaveClass('is-on', 'the track is neutral when off');
         });
 
         test('@isToggled turns it on and colours the track', async function (assert) {
             await render(hbs`<Toggle @isToggled={{true}} />`);
 
             assert.dom(SWITCH).hasAttribute('aria-checked', 'true');
-            assert.dom(track()).hasClass('bg-green-400', 'green is the default active colour');
+            assert.dom(track()).hasClass('is-on', 'the track takes the on style (--accent)');
+            assert.dom(track()).doesNotHaveClass('bg-green-400', '9b-2: no green on-toggle');
         });
 
-        test('the active colour is configurable', async function (assert) {
+        test('one toggle style everywhere: @activeColor no longer recolours it (9b-2)', async function (assert) {
             await render(hbs`<Toggle @isToggled={{true}} @activeColor="blue" />`);
 
-            assert.dom(track()).hasClass('bg-blue-400');
+            assert.dom(track()).hasClass('is-on');
+            assert.dom(track()).doesNotHaveClass('bg-blue-400');
+            const probe = document.createElement('div');
+            probe.style.backgroundColor = 'var(--accent)';
+            track().parentElement.appendChild(probe);
+            assert.strictEqual(getComputedStyle(track()).backgroundColor, getComputedStyle(probe).backgroundColor, 'on = the theme accent');
+            probe.remove();
         });
 
         test('a label is rendered beside the switch', async function (assert) {

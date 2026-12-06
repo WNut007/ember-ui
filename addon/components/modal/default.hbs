@@ -1,5 +1,6 @@
 <Modal
-    class="flb--default-modal {{@modalClass}} {{@options.modalClass}}"
+    class="flb--default-modal {{@modalClass}} {{@options.modalClass}} {{if this.isUnsaved 'is-unsaved'}}"
+    @beforeClose={{this.beforeClose}}
     @modalIsOpened={{@modalIsOpened}}
     @modalId={{@modalId}}
     @zIndex={{this.modalZIndex}}
@@ -24,7 +25,7 @@
             {{/unless}}
         {{/if}}
     </modal.header>
-    <modal.body class={{@options.modalBodyClass}}>
+    <modal.body class={{@options.modalBodyClass}} {{on "input" this.markTouched}} {{on "change" this.markTouched}}>
         {{#if @options.bodyComponent}}
             {{component (lazy-engine-component @options.bodyComponent) options=@options modal=modal}}
         {{else}}
@@ -35,7 +36,14 @@
         {{#if @options.footerComponent}}
             {{component (lazy-engine-component @options.footerComponent) options=@options confirm=modal.submit modal=modal}}
         {{else}}
-            {{#unless @options.hideFooterActions}}
+            {{#if this.confirmingDiscard}}
+                {{! unsaved-changes guard (same words as the side panels): ยกเลิกการแก้ไข? · ทิ้งการแก้ไข · แก้ไขต่อ }}
+                <div class="modal-footer-actions sc-modal-discard" role="alertdialog" aria-live="assertive" data-test-modal-discard>
+                    <span class="sc-modal-discard-text">{{t "common.discard-changes-title"}}</span>
+                    <Button @type="danger" @size={{or @options.buttonSize "md"}} @icon="trash" @text={{t "common.discard-changes"}} @onClick={{fn this.discard modal.close}} data-test-modal-discard-confirm />
+                    <Button @type="default" @size={{or @options.buttonSize "md"}} @text={{t "common.keep-editing"}} @onClick={{this.keepEditing}} data-test-modal-discard-keep />
+                </div>
+            {{else if (not @options.hideFooterActions)}}
                 <div class="modal-footer-actions space-x-2 {{@options.modalFooterActionsClass}}">
                     <Button
                         class="{{if @options.hideDeclineButton 'hidden'}}"
@@ -143,7 +151,7 @@
                         @disabled={{or @options.acceptButtonDisabled @options.isLoading}}
                     />
                 </div>
-            {{/unless}}
+            {{/if}}
         {{/if}}
     </modal.footer>
 </Modal>

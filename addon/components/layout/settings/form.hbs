@@ -1,6 +1,19 @@
-<div class="sc-settings-form {{if this.isDirty 'is-dirty'}}" {{did-insert this.takeBaseline}} {{did-update this.takeBaseline @ready}} ...attributes>
-    <div class="sc-settings-column">
-        {{yield (hash save=this.save reset=this.reset isDirty=this.isDirty dirtyCount=this.dirtyCount isSaving=this.isSaving)}}
+{{! Optional <:aside> block: a sticky right column (e.g. a live preview) next to the settings column. }}
+<div
+    class="sc-settings-form {{if this.isDirty 'is-dirty'}} {{if (has-block 'aside') 'has-aside'}}"
+    {{did-insert this.takeBaseline}}
+    {{did-update this.takeBaseline @ready}}
+    ...attributes
+>
+    <div class="sc-settings-layout">
+        <div class="sc-settings-column">
+            {{yield (hash save=this.save reset=this.reset isDirty=this.isDirty dirtyCount=this.dirtyCount isSaving=this.isSaving)}}
+        </div>
+        {{#if (has-block "aside")}}
+            <aside class="sc-settings-aside" data-test-settings-aside>
+                {{yield (hash isDirty=this.isDirty dirtyCount=this.dirtyCount) to="aside"}}
+            </aside>
+        {{/if}}
     </div>
     {{#if this.isDirty}}
         <div class="sc-settings-savebar" role="region" aria-live="polite" data-test-settings-savebar>

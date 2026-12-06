@@ -4,13 +4,15 @@
  */
 const cache = new Map();
 
-function formatterFor(locale) {
+function formatterFor(locale, dateOnly = false) {
     const lang = String(locale || 'en').toLowerCase();
     const tag = lang.startsWith('th') ? 'th-TH-u-ca-gregory-nu-latn' : 'en-GB';
-    if (!cache.has(tag)) {
-        cache.set(tag, new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }));
+    const key = `${tag}|${dateOnly ? 'date' : 'datetime'}`;
+    if (!cache.has(key)) {
+        const time = dateOnly ? {} : { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
+        cache.set(key, new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'short', year: 'numeric', ...time }));
     }
-    return cache.get(tag);
+    return cache.get(key);
 }
 
 export function toDate(value) {
@@ -22,10 +24,11 @@ export function toDate(value) {
     return null;
 }
 
-export default function formatTableDate(value, locale = 'en') {
+/** `{ dateOnly: true }` → "23 พ.ย. 2026" (no time; replaces the "23, พ.ย." short format). */
+export default function formatTableDate(value, locale = 'en', { dateOnly = false } = {}) {
     const date = toDate(value);
     if (!date) return null;
-    return formatterFor(locale)
+    return formatterFor(locale, dateOnly)
         .formatToParts(date)
         .map((part) => (part.type === 'literal' ? part.value.replace(',', '') : part.value))
         .join('')

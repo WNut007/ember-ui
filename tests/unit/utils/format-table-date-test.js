@@ -12,6 +12,12 @@ module('Unit | Utility | format-table-date', function () {
         assert.strictEqual(formatTableDate(date, 'en-us'), '24 Nov 2026 06:46');
     });
 
+    test('dateOnly: day, short month, year — no comma, no time (fleet created date 23 พ.ย. 2026)', function (assert) {
+        assert.strictEqual(formatTableDate(date, 'th-th', { dateOnly: true }), '24 พ.ย. 2026');
+        assert.strictEqual(formatTableDate(date, 'en-us', { dateOnly: true }), '24 Nov 2026');
+        assert.strictEqual(formatTableDate(date, 'th-th'), '24 พ.ย. 2026 06:46', 'the default still has the time');
+    });
+
     test('ISO and MySQL strings are read; other text is not a date', function (assert) {
         assert.strictEqual(formatTableDate('2026-11-24 06:46:00', 'en-us'), '24 Nov 2026 06:46');
         assert.ok(toDate('2026-11-24T06:46:00.000Z') instanceof Date);

@@ -404,6 +404,11 @@ export default class Modal extends Component {
      */
 
     @action close() {
+        // @beforeClose returning false keeps the modal open (Modal::Default's unsaved-changes guard)
+        if (typeof this.args.beforeClose === 'function' && this.args.beforeClose() === false) {
+            return;
+        }
+
         if (typeof this.args.onHide === 'function') {
             this.args.onHide();
         }

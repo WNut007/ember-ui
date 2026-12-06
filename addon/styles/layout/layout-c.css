@@ -666,6 +666,38 @@ body .sc-settings-savebar-cancel:hover:not(:disabled) {
     background-color: color-mix(in srgb, currentColor 12%, transparent);
 }
 
+/* with an aside (live preview): settings column + a sticky 340px column; one column below 1200px */
+body .sc-settings-form.has-aside .sc-settings-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 860px) 340px;
+    justify-content: center;
+    align-items: start;
+    gap: 20px;
+}
+
+body .sc-settings-form.has-aside .sc-settings-column {
+    max-width: none;
+    margin: 0;
+}
+
+body .sc-settings-aside {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+@media (max-width: 1200px) {
+    body .sc-settings-form.has-aside .sc-settings-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body .sc-settings-aside {
+        position: static;
+    }
+}
+
 /* settings pages: the content card has room around the column */
 body[data-theme] main.next-view-container .next-view-section-body:has(> .sc-settings-form) {
     padding: 16px 16px 0;
@@ -800,4 +832,40 @@ html[data-theme='midnight'] .sc-seg.sc-seg--track .sc-seg-btn[aria-pressed='true
     margin: 0 4px;
     background: var(--border);
     flex-shrink: 0;
+}
+
+/* ── Toggle (9b-2): one style everywhere — on = --accent, off = a neutral track; no per-page colours ─────────── */
+body .sc-toggle-track {
+    background-color: var(--border-bright);
+}
+
+body .sc-toggle-track.is-on {
+    background-color: var(--accent);
+}
+
+body .sc-toggle-knob {
+    background-color: #ffffff;
+    border-color: var(--border-bright);
+}
+
+body [role='checkbox']:focus-visible .sc-toggle-knob {
+    box-shadow: 0 0 0 3px var(--accent-bg);
+    border-color: var(--accent);
+}
+
+/* ── Modal unsaved-changes guard (9b): the footer asks inline — ยกเลิกการแก้ไข? · ทิ้งการแก้ไข · แก้ไขต่อ ─────────── */
+body .sc-modal-discard {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    width: 100%;
+}
+
+body .sc-modal-discard-text {
+    margin-right: auto;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
 }

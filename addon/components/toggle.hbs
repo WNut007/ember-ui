@@ -11,12 +11,12 @@
         >
             <span
                 aria-hidden="true"
-                class="{{if this.isOn this.activeColorClass ' bg-gray-200'}} absolute h-4 w-9 mx-auto rounded transition-colors ease-in-out duration-200"
+                class="sc-toggle-track {{if this.isOn 'is-on'}} absolute h-4 w-9 mx-auto rounded transition-colors ease-in-out duration-200"
             ></span>
             <span
                 aria-hidden="true"
                 class="{{if this.isOn ' translate-x-5' 'translate-x-0'}}
-                    absolute left-0 inline-block h-5 w-5 border border-gray-200 rounded-full bg-white shadow transform group-focus:shadow-outline group-focus:border-blue-300 transition-transform ease-in-out duration-200"
+                    sc-toggle-knob absolute left-0 inline-block h-5 w-5 border rounded-full shadow transform transition-transform ease-in-out duration-200"
             ></span>
         </span>
         <div class="flex items-center">

@@ -199,6 +199,13 @@ export default class EscLayers {
         if (kind === 'modal') {
             const manager = typeof this.modalsManager === 'function' ? this.modalsManager() : this.modalsManager;
             const top = manager?.getTopModal?.();
+            // a form modal with unsaved input: go through its close button so the "discard changes?" guard runs
+            const guarded = el.matches?.('.is-unsaved') || el.querySelector?.('.is-unsaved');
+            const guardedClose = guarded ? el.querySelector('.flb--modal-header .close, [data-test-modal-close]') : null;
+            if (guardedClose) {
+                guardedClose.click();
+                return true;
+            }
             if (top) {
                 if (top.options?.keyboard === false) return false;
                 manager.done(top.id);
