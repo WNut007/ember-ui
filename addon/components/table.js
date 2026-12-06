@@ -6,6 +6,8 @@ import { isArray } from '@ember/array';
 import { later } from '@ember/runloop';
 import { registerDestructor } from '@ember/destroyable';
 import { filter, alias } from '@ember/object/computed';
+import { getOwner } from '@ember/application';
+import { primaryRowAction, openRowKeys, rowKey, closeOpenEditForm, neighbourRow } from '../utils/row-drawer';
 
 // Removes every occurrence of the given items from `list`, in place.
 // Native equivalent of Ember's `removeObject(s)` array prototype extension,
@@ -34,10 +36,93 @@ export default class TableComponent extends Component {
     @filter('args.columns.@each.hidden', (column) => !column.hidden) visibleColumns;
     @filter('args.rows.@each.checked', (row) => row.checked) selectedRows;
 
+    /** The current URL, kept in step with route changes so the open-drawer row style follows it. */
+    @tracked currentUrl = typeof window !== 'undefined' ? window.location.pathname : '';
+
     constructor() {
         super(...arguments);
         // Initialize sort columns from args if provided
         this.initializeSortColumns();
+        this.setupRowDrawer();
+    }
+
+    /* ── List ↔ drawer (9b): row click opens / swaps the drawer, open row styled, ↑/↓ move it (utils/row-drawer) ── */
+
+    lookupService(name) {
+        try {
+            return getOwner(this)?.lookup(`service:${name}`) ?? null;
+        } catch {
+            return null;
+        }
+    }
+
+    setupRowDrawer() {
+        if (typeof document === 'undefined') return;
+        const router = this.lookupService('host-router') ?? this.lookupService('router');
+        const onRoute = () => {
+            if (!this.isDestroying && !this.isDestroyed) this.currentUrl = window.location.pathname;
+        };
+        router?.on?.('routeDidChange', onRoute);
+        this.onRowDrawerKey = this.onRowDrawerKey.bind(this);
+        document.addEventListener('keydown', this.onRowDrawerKey);
+        registerDestructor(this, () => {
+            router?.off?.('routeDidChange', onRoute);
+            document.removeEventListener('keydown', this.onRowDrawerKey);
+        });
+    }
+
+    /** The action that opens a row's drawer; none when the caller handles row clicks itself (`@onRowClick`). */
+    get primaryRowAction() {
+        if (typeof this.args.onRowClick === 'function' || this.args.openRowOnClick === false) return null;
+        return primaryRowAction(this.visibleColumns);
+    }
+
+    get openKeys() {
+        const panel = this.lookupService('resource-context-panel');
+        return openRowKeys({ overlays: panel?.overlays ?? [], url: this.currentUrl }, this.rows);
+    }
+
+    isRowOpen = (row) => {
+        if (!this.primaryRowAction) return false;
+        const key = rowKey(row);
+        return key !== null && this.openKeys.has(String(key));
+    };
+
+    get openRow() {
+        const keys = this.openKeys;
+        if (!keys.size) return null;
+        return this.rows.find((row) => keys.has(String(rowKey(row)))) ?? null;
+    }
+
+    @action async openRowDrawer(row) {
+        const open = this.primaryRowAction;
+        if (!open || !row) return;
+        if (this.isRowOpen(row)) return;
+        // an edit form open on another row closes through its own Cancel first (its unsaved-changes guard asks)
+        if (this.openRow && !(await closeOpenEditForm(document))) return;
+        // a context-panel drawer of another row of this list is swapped, not stacked
+        const panel = this.lookupService('resource-context-panel');
+        const rowKeys = new Set(this.rows.map((item) => String(rowKey(item))));
+        for (const overlay of [...(panel?.overlays ?? [])]) {
+            const key = rowKey(overlay?.resource ?? overlay?.model);
+            if (key !== null && rowKeys.has(String(key))) await panel.close(overlay.id);
+        }
+        open(row);
+    }
+
+    onRowDrawerKey(event) {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const active = document.activeElement;
+        if (active?.closest?.('input, textarea, select, [contenteditable="true"], .ember-basic-dropdown-content, .ember-power-select-dropdown, .next-dd-menu')) return;
+        if (document.querySelector('.flb--modal.show, .ember-basic-dropdown-content')) return;
+        const current = this.openRow;
+        if (!current) return;
+        const next = neighbourRow(this.rows, current, event.key === 'ArrowDown' ? 1 : -1);
+        if (!next) return;
+        event.preventDefault();
+        this.openRowDrawer(next);
+        later(this, () => this.tableNode?.querySelector('tr.is-open')?.scrollIntoView?.({ block: 'nearest' }), 150);
     }
 
     /**

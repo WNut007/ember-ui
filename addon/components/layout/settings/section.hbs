@@ -1,0 +1,17 @@
+{{! A settings section card: 18px Phosphor icon + title (15.5px/600) + one muted description line, then its rows. }}
+<section class="sc-settings-section" ...attributes>
+    <header class="sc-settings-section-head">
+        {{#if @icon}}
+            <span class="sc-settings-section-icon"><PhIcon @name={{@icon}} @size="18" /></span>
+        {{/if}}
+        <div class="sc-settings-section-titles">
+            <h3 class="sc-settings-section-title">{{@title}}</h3>
+            {{#if @description}}
+                <p class="sc-settings-section-desc">{{@description}}</p>
+            {{/if}}
+        </div>
+    </header>
+    <div class="sc-settings-section-body {{if @icon 'has-icon'}}">
+        {{yield}}
+    </div>
+</section>

@@ -1,1 +1,1 @@
-<tr ...attributes {{on "click" this.onClick}}>{{yield}}</tr>
+<tr class="{{if @onOpen 'sc-row-openable'}} {{if @isOpen 'is-open'}}" aria-current={{if @isOpen "true"}} ...attributes {{on "click" this.onClick}}>{{yield}}</tr>

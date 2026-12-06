@@ -417,10 +417,28 @@ body[data-theme] .btn.btn-danger {
     color: #fff;
 }
 
+/* disabled (9b "Section spacing rule"): --surface-2 + --text-muted, never a washed-out primary */
 body[data-theme] .btn:disabled,
 body[data-theme] .btn.disabled,
 body[data-theme] .btn[aria-disabled='true'] {
-    opacity: 0.45;
+    opacity: 1;
+    background-color: var(--surface-2);
+    border-color: var(--border);
+    color: var(--text-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+body[data-theme] .btn:disabled svg,
+body[data-theme] .btn.disabled svg {
+    color: var(--text-muted);
+}
+
+/* toolbar ghost buttons stay ghost when disabled */
+body[data-theme] main.next-view-container .next-view-section-subheader .btn:not(.btn-primary):disabled,
+body[data-theme] main.next-view-container .sc-ops-toolbar .btn:not(.btn-primary):disabled {
+    background-color: transparent;
+    border-color: transparent;
 }
 
 /* Table column headers: sentence case as written, never uppercase; one line with ellipsis (9b round A leftover). */
@@ -430,4 +448,294 @@ body[data-theme] table.table thead th {
     text-transform: none;
     letter-spacing: normal;
     white-space: nowrap;
+}
+
+/* List ↔ drawer (9b): rows that open a drawer show the pointer; the row whose drawer is open = accent tint + 3px
+   accent bar on the left; hover stays --surface-2. */
+body[data-theme] .next-table-wrapper table tbody tr.sc-row-openable,
+body[data-theme] .next-table-wrapper table tbody tr.sc-row-openable > td {
+    cursor: pointer;
+}
+
+body[data-theme] .next-table-wrapper table tbody tr.sc-row-openable > td[data-no-row-click] {
+    cursor: default;
+}
+
+body[data-theme] .next-table-wrapper table tbody tr.is-open > td,
+body[data-theme] .next-table-wrapper table tbody tr.is-open:hover > td,
+body[data-theme] .table-wrapper.table-fluid table tbody tr.is-open > td {
+    background-color: var(--accent-bg-subtle) !important;
+}
+
+body[data-theme] .next-table-wrapper table tbody tr.is-open > td:first-child {
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* ── Shared settings form (9b, settingsform.png): Layout::Settings::Form / Section / Row / UnitInput ─────────── */
+body .sc-settings-form {
+    position: relative;
+    min-height: 100%;
+    padding: 0 0 24px;
+}
+
+body .sc-settings-column {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sc-card-gap, 10px);
+}
+
+body .sc-settings-section {
+    background-color: var(--surface);
+    border-radius: var(--sc-card-radius, 6px);
+    box-shadow: var(--sc-card-shadow);
+    border: 1px solid var(--border);
+}
+
+/* inside a content card the section keeps its border, without a second shadow */
+body .next-view-section-body .sc-settings-section {
+    box-shadow: none;
+}
+
+body .sc-settings-section-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+body .sc-settings-section-icon {
+    display: inline-flex;
+    width: 18px;
+    padding-top: 2px;
+    color: var(--text-dim);
+}
+
+body .sc-settings-section-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+}
+
+body .sc-settings-section-desc {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+body .sc-settings-section-body > .sc-settings-row + .sc-settings-row {
+    border-top: 1px solid var(--border);
+}
+
+body .sc-settings-section-body.has-icon > :not(.sc-settings-row) {
+    margin-left: 50px;
+    margin-right: 20px;
+}
+
+body .sc-settings-section-body > :not(.sc-settings-row):last-child {
+    margin-bottom: 16px;
+}
+
+body .sc-settings-section-body > :not(.sc-settings-row):first-child {
+    margin-top: 14px;
+}
+
+body .sc-settings-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px 14px 50px;
+    min-height: 60px;
+}
+
+body .sc-settings-section-body:not(.has-icon) .sc-settings-row {
+    padding-left: 20px;
+}
+
+body .sc-settings-row.is-wide {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+body .sc-settings-row-title {
+    display: block;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--text);
+}
+
+body .sc-settings-row-help {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+body .sc-settings-row-control {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-width: 0;
+}
+
+body .sc-settings-row.is-wide .sc-settings-row-control {
+    justify-content: flex-start;
+}
+
+body .sc-settings-row-control > select,
+body .sc-settings-row-control > .ember-basic-dropdown,
+body .sc-settings-row-control > .ember-power-select-trigger,
+body .sc-settings-row-control > .fleetbase-select,
+body .sc-settings-row-control > .sc-settings-select {
+    width: 300px;
+    max-width: 100%;
+}
+
+body .sc-unit-input {
+    display: inline-flex;
+    align-items: stretch;
+}
+
+body .sc-unit-input .sc-unit-input-field {
+    min-width: 72px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+body .sc-unit-input-addon {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+    border: 1px solid var(--border-bright);
+    border-left: 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background-color: var(--surface-2);
+    color: var(--text-dim);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* sticky "unsaved changes" bar at the bottom of the content column */
+body .sc-settings-savebar {
+    position: sticky;
+    bottom: 12px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 860px;
+    margin: 12px auto 0;
+    padding: 10px 12px 10px 16px;
+    border-radius: var(--sc-card-radius, 6px);
+    background-color: var(--text);
+    color: var(--surface);
+    box-shadow: var(--shadow-lg);
+    font-size: 14px;
+}
+
+html[data-theme='midnight'] body .sc-settings-savebar {
+    background-color: var(--surface-3);
+    color: var(--text);
+    border: 1px solid var(--border-bright);
+}
+
+body .sc-settings-savebar-spacer {
+    flex: 1;
+}
+
+body .sc-settings-savebar-cancel {
+    height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: inherit;
+    opacity: 0.85;
+    cursor: pointer;
+}
+
+body .sc-settings-savebar-cancel:hover:not(:disabled) {
+    opacity: 1;
+    background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+/* settings pages: the content card has room around the column */
+body[data-theme] main.next-view-container .next-view-section-body:has(> .sc-settings-form) {
+    padding: 16px 16px 0;
+    overflow-y: auto;
+}
+
+@media (max-width: 760px) {
+    body .sc-settings-row {
+        grid-template-columns: minmax(0, 1fr);
+        padding-left: 20px;
+    }
+    body .sc-settings-row-control {
+        justify-content: flex-start;
+    }
+}
+
+/* ── Section spacing rule (all drawers/pages, 9b): a section body starts 16px below its header bar, 16px sides and
+   bottom; nothing touches the header. Bodies that start with a table keep it edge to edge. A tab holding only one
+   section drops the section bar (the tab name is the title), unless that bar carries actions. */
+body[data-theme] .next-content-panel-container.is-open .next-content-panel > .next-content-panel-body > .next-content-panel-body-wrapper:not(:has(> .next-table-wrapper:first-child, > table:first-child)) {
+    padding-top: 16px;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 16px;
+}
+
+body[data-theme] .next-content-overlay-panel .next-content-panel-wrapper:only-child > .next-content-panel-container > .next-content-panel > .next-content-panel-header:not(:has(button, .btn, .ember-basic-dropdown-trigger, input)) {
+    display: none;
+}
+
+/* Drawers with a single tab: no tab bar (the drawer title says it all). */
+body[data-theme] .next-content-overlay-panel .tab-navigation:not(:has(.tab-item + .tab-item, .ember-basic-dropdown-trigger, button)) > .tab-list:not(:has(.tab-navigation-title)) {
+    display: none;
+}
+
+/* Header icon actions sit 4px apart */
+body[data-theme] .sc-header-btn + .sc-header-btn,
+body[data-theme] .sc-header-dd-trigger + .sc-header-btn,
+body[data-theme] .sc-header-btn + .sc-header-dd-trigger {
+    margin-left: 4px;
+}
+
+/* ── Drawer detail layout (9b): label column 140px, the value takes the rest; IDs/titles/dates never wrap word by
+   word (they break only when a single token is too long); narrow drawers fall back to label above value. */
+body .sc-detail-list,
+body [data-sc-detail-fields] {
+    container-type: inline-size;
+}
+
+body .sc-detail-row,
+body [data-sc-detail-fields] .field-info-container:not(.field-vertical-container) {
+    grid-template-columns: 140px minmax(0, 1fr);
+}
+
+body .sc-detail-value,
+body [data-sc-detail-fields] .field-info-container > :not(.field-name) {
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+body .sc-detail-value .status-badge,
+body .sc-detail-value .sc-status-tag {
+    justify-self: start;
+}
+
+@container (max-width: 360px) {
+    body .sc-detail-row,
+    body [data-sc-detail-fields] .field-info-container:not(.field-vertical-container) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+    }
 }

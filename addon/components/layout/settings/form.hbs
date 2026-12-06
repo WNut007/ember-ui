@@ -1,0 +1,14 @@
+<div class="sc-settings-form {{if this.isDirty 'is-dirty'}}" {{did-insert this.takeBaseline}} {{did-update this.takeBaseline @ready}} ...attributes>
+    <div class="sc-settings-column">
+        {{yield (hash save=this.save reset=this.reset isDirty=this.isDirty dirtyCount=this.dirtyCount isSaving=this.isSaving)}}
+    </div>
+    {{#if this.isDirty}}
+        <div class="sc-settings-savebar" role="region" aria-live="polite" data-test-settings-savebar>
+            <PhIcon @name="info" @size="16" />
+            <span class="sc-settings-savebar-text" data-test-settings-dirty-count>{{t "common.unsaved-changes-count" count=this.dirtyCount}}</span>
+            <span class="sc-settings-savebar-spacer"></span>
+            <button type="button" class="sc-settings-savebar-cancel" disabled={{this.isSaving}} {{on "click" this.reset}} data-test-settings-cancel>{{t "common.cancel"}}</button>
+            <Button @type="primary" @icon="floppy-disk" @text={{t "common.save"}} @isLoading={{this.isSaving}} @onClick={{this.save}} data-test-settings-save />
+        </div>
+    {{/if}}
+</div>

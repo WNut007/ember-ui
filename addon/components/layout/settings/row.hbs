@@ -1,0 +1,13 @@
+{{! One setting: label (14px/600) + one muted helper line on the left, the control in a 300px right column.
+    @wide: the control spans the full row below the label (long text, chip groups). }}
+<div class="sc-settings-row {{if @wide 'is-wide'}}" ...attributes>
+    <div class="sc-settings-row-label">
+        <label class="sc-settings-row-title" for={{@for}}>{{@label}}</label>
+        {{#if @help}}
+            <p class="sc-settings-row-help">{{@help}}</p>
+        {{/if}}
+    </div>
+    <div class="sc-settings-row-control">
+        {{yield}}
+    </div>
+</div>

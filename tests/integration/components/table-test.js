@@ -878,4 +878,30 @@ module('Integration | Component | table imperative api', function (hooks) {
 
         assert.deepEqual(table.sortColumns, [], 'only a string sort specification is understood');
     });
+    test('9b row → drawer: click a row opens it, another row swaps, the checkbox and links do not open, open row styled', async function (assert) {
+        const opened = [];
+        this.set('rows', rows());
+        this.set('columns', [{ label: 'Name', valuePath: 'name', cellComponent: 'table/cell/anchor', action: (row) => opened.push(row.id) }, ...COLUMNS.slice(1)]);
+        await render(hbs`<Table @rows={{this.rows}} @columns={{this.columns}} @selectable={{true}} />`);
+        const trs = bodyRows();
+        assert.dom(trs[0]).hasClass('sc-row-openable', 'rows that open a drawer are marked (pointer)');
+        await click(trs[0].querySelectorAll('td')[2]);
+        assert.deepEqual(opened, ['row-0'], 'click on a cell opens row A');
+        await click(trs[1].querySelectorAll('td')[2]);
+        assert.deepEqual(opened, ['row-0', 'row-1'], 'click on row B opens B');
+        await click(trs[2].querySelector('td[data-no-row-click] input, td[data-no-row-click] label, td[data-no-row-click]'));
+        assert.deepEqual(opened, ['row-0', 'row-1'], 'a checkbox click does not open');
+        await click(trs[2].querySelector('a'));
+        assert.deepEqual(opened, ['row-0', 'row-1', 'row-2'], 'the name link opens once (its own action), not twice');
+    });
+
+    test('9b row → drawer: no row opening without a column action, or when the caller handles @onRowClick', async function (assert) {
+        const clicked = [];
+        this.set('rows', rows(1));
+        this.set('onRowClick', (row) => clicked.push(row.id));
+        await render(hbs`<Table @rows={{this.rows}} @columns={{this.columns}} @onRowClick={{this.onRowClick}} />`);
+        assert.dom('tbody tr').doesNotHaveClass('sc-row-openable');
+        await click('tbody tr td');
+        assert.deepEqual(clicked, ['row-0'], '@onRowClick still runs');
+    });
 });

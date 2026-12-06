@@ -51,9 +51,9 @@
             {{#if this.hasRows}}
                 <Table::Body @selectable={{@selectable}} @rows={{this.rows}} @columns={{this.visibleColumns}} @canExpand={{@canExpand}} @onRowClick={{@onRowClick}}>
                     {{#each this.rows as |row|}}
-                        <Table::Row @selected={{get row "checked"}} @onRowClick={{@onRowClick}} @row={{row}}>
+                        <Table::Row @selected={{get row "checked"}} @onRowClick={{@onRowClick}} @onOpen={{if this.primaryRowAction this.openRowDrawer}} @isOpen={{this.isRowOpen row}} @row={{row}}>
                             {{#if @selectable}}
-                                <Table::Td @sticky={{@checkboxSticky}}>
+                                <Table::Td @sticky={{@checkboxSticky}} data-no-row-click>
                                     <Table::Cell::Checkbox @row={{row}} @value={{get row "checked"}} />
                                 </Table::Td>
                             {{/if}}

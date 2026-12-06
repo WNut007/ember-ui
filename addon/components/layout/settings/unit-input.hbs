@@ -1,0 +1,16 @@
+<div class="sc-unit-input" ...attributes>
+    <input
+        type="number"
+        class="form-input sc-unit-input-field"
+        id={{@id}}
+        value={{this.shown}}
+        min={{@min}}
+        max={{@max}}
+        step={{or @step "1"}}
+        placeholder={{@placeholder}}
+        style={{this.width}}
+        aria-label={{@ariaLabel}}
+        {{on "input" this.onInput}}
+    />
+    {{#if @unit}}<span class="sc-unit-input-addon">{{@unit}}</span>{{/if}}
+</div>

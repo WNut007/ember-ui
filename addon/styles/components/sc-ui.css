@@ -138,8 +138,8 @@ body[data-theme] .sc-kpi-card {
     height: 34px;
     padding: 0;
     border-radius: var(--radius); /* 4px corners everywhere */
-    border: 1px solid var(--border);
-    background: var(--surface);
+    border: 1px solid transparent;
+    background: transparent;
     color: var(--text-dim);
     font-size: 16px;
     line-height: 1;
@@ -150,7 +150,7 @@ body[data-theme] .sc-kpi-card {
 .sc-header-btn:hover:not(:disabled),
 .sc-header-btn:focus-visible,
 .sc-header-btn.is-open {
-    background: var(--surface-3);
+    background: var(--surface-2);
     color: var(--text);
 }
 
@@ -192,14 +192,14 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     height: 34px;
     margin-left: 0;
     border-radius: var(--radius);
-    border: 1px solid var(--border);
-    background: var(--surface);
+    border: 1px solid transparent;
+    background: transparent;
     color: var(--text-dim);
 }
 
 body[data-theme] .next-content-overlay .next-content-overlay-panel-container .next-content-overlay-panel .sc-header-btn:hover:not(:disabled),
 .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel .sc-header-btn:hover:not(:disabled) {
-    background: var(--surface-3);
+    background: var(--surface-2);
     color: var(--text);
 }
 
