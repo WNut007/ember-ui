@@ -1,9 +1,18 @@
-import { helper } from '@ember/component/helper';
+import Helper from '@ember/component/helper';
+import { inject as service } from '@ember/service';
 import { parse, parseISO, format, isValid } from 'date-fns';
+import th from 'date-fns/locale/th';
 
-/* istanbul ignore next -- Glimmer always passes both the positional and named arguments to a
-   helper, so this parameter default can never be reached from a template. */
-export default helper(function formatDateFns([input, fmt], hash = {}) {
+/** date-fns locale for the UI language when the template passes none (cc-review-1 audit: "Dec 6" -> "6 ธ.ค.") */
+export function uiDateLocale(primaryLocale) {
+    return String(primaryLocale ?? '')
+        .toLowerCase()
+        .startsWith('th')
+        ? th
+        : undefined;
+}
+
+export function formatDateFns([input, fmt], hash = {}) {
     const formatString = typeof fmt === 'string' && fmt.length ? fmt : 'yyyy-MM-dd HH:mm';
     const {
         inputFormat, // e.g. "yyyy-MM-dd HH:mm"
@@ -62,4 +71,17 @@ export default helper(function formatDateFns([input, fmt], hash = {}) {
         // Bad format token? Return fallback to avoid throwing in templates
         return fallback;
     }
-});
+}
+
+/**
+ * {{format-date-fns value "d MMM yyyy"}}: month and day names follow the UI language (Thai names for th-th) unless a
+ * locale is passed. Numeric formats ("yyyy-MM-dd", used for input values) are unchanged.
+ */
+export default class FormatDateFnsHelper extends Helper {
+    @service intl;
+
+    compute(params, hash = {}) {
+        if (hash.locale) return formatDateFns(params, hash);
+        return formatDateFns(params, { ...hash, locale: uiDateLocale(this.intl?.primaryLocale) });
+    }
+}

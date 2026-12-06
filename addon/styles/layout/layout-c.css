@@ -966,3 +966,36 @@ body[data-theme] .btn.sc-ghost[aria-pressed="true"] {
     background-color: var(--accent-bg);
     color: var(--accent);
 }
+
+/* cc-review-1 §1 + audit: an icon-only default Button (eye, ⋯, edit…) is a ghost button everywhere: no border, no
+   shadow, hover = --surface-2. Buttons with text keep their outline. */
+body[data-theme] .btn.btn-default:has(> .btn-icon-wrapper):not(:has(> :not(.btn-icon-wrapper))) {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--text-dim);
+}
+body[data-theme] .btn.btn-default:has(> .btn-icon-wrapper):not(:has(> :not(.btn-icon-wrapper))):hover:not(:disabled) {
+    background-color: var(--surface-2);
+    color: var(--text);
+}
+body[data-theme] .btn-wrapper:has(> .btn.btn-default > .btn-icon-wrapper):not(:has(> .btn > :not(.btn-icon-wrapper))) {
+    box-shadow: none;
+}
+
+/* native <select> (shared <Select>, kept native by decision): one caret in theme colours, drawn with two gradients
+   instead of the forms plugin's fixed grey SVG, so the closed control reads like the shared PowerSelect trigger */
+body[data-theme] select.form-select,
+body[data-theme] select.form-input {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+        linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+    background-position:
+        calc(100% - 16px) 50%,
+        calc(100% - 11px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 32px;
+}

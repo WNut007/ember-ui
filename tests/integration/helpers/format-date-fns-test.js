@@ -148,4 +148,13 @@ module('Integration | Helper | format-date-fns', function (hooks) {
 
         assert.dom(this.element).hasText('N/A', 'date-fns throws on unescaped unknown tokens and the helper swallows it');
     });
+
+    test('month names follow the UI language; numeric formats do not change', async function (assert) {
+        this.owner.lookup('service:intl').setLocale(['th-th']);
+        await render(hbs`<span id="d">{{format-date-fns this.date "d MMM yyyy"}}</span><span id="iso">{{format-date-fns this.date "yyyy-MM-dd"}}</span>`);
+
+        assert.dom('#d').hasText('15 ม.ค. 2021');
+        assert.dom('#iso').hasText('2021-01-15');
+        this.owner.lookup('service:intl').setLocale(['en-us']);
+    });
 });

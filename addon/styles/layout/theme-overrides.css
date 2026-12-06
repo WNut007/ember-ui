@@ -188,6 +188,38 @@ body[data-theme] .table-wrapper table thead tr th .sort-icon-wrapper > .sort-pri
     line-height: 14px;
 }
 
+/* Pagination (cc-review-1 audit): theme tokens instead of white / gray-300; the ‹ › arrows are ghost icon buttons */
+body[data-theme] .fleetbase-pagination .page-item,
+body[data-theme] .fleetbase-pagination .direction-button {
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--text-dim);
+    box-shadow: none;
+}
+body[data-theme] .fleetbase-pagination .page-item-arrow {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--text-dim);
+    border-radius: var(--radius, 4px);
+    box-shadow: none;
+}
+body[data-theme] .fleetbase-pagination .page-item:hover,
+body[data-theme] .fleetbase-pagination .page-item-arrow:hover:not(.disabled),
+body[data-theme] .fleetbase-pagination .direction-button:hover {
+    background-color: var(--surface-2);
+    color: var(--text);
+}
+body[data-theme] .fleetbase-pagination .page-item-arrow.disabled {
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+body[data-theme] .fleetbase-pagination .page-item:focus-visible,
+body[data-theme] .fleetbase-pagination .page-item-arrow:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--border);
+}
+
 /* Pagination: the current page is solid accent */
 body[data-theme] .fleetbase-pagination .page-item.active {
     background-color: var(--accent);
@@ -1483,4 +1515,10 @@ body .sc-link {
     padding: 0;
     font: inherit;
     cursor: pointer;
+}
+
+/* confirm / bulk modals: the warning icon tile in theme tokens (was red-100 / red-600, light in every theme) */
+body .sc-confirm-icon {
+    background-color: color-mix(in srgb, var(--over) 14%, transparent);
+    color: var(--over);
 }

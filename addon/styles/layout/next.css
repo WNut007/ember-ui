@@ -348,7 +348,8 @@ body[data-theme='dark'] .fleetbase-next-container {
 }
 
 .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel .next-content-overlay-panel-header .next-content-overlay-panel-title {
-    @apply text-base truncate;
+    /* cc-review-1 audit: every drawer title semibold (some forms passed no title class and rendered at 400) */
+    @apply text-base truncate font-semibold;
 }
 
 .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel .next-content-overlay-panel-header .next-view-header-left {

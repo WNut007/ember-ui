@@ -48,7 +48,7 @@ module('Integration | Component | modal/layouts/confirm', function (hooks) {
 
         await render(hbs`<Modal::Layouts::Confirm @options={{this.options}} />`);
 
-        assert.dom('svg.text-red-600').exists('the built-in warning triangle is used');
+        assert.dom('.sc-confirm-icon > svg.w-6').exists('the built-in warning triangle is used');
     });
 
     test('a configured icon replaces the default glyph', async function (assert) {
@@ -57,7 +57,7 @@ module('Integration | Component | modal/layouts/confirm', function (hooks) {
         await render(hbs`<Modal::Layouts::Confirm @options={{this.options}} />`);
 
         assert.dom('.fa-trash').exists('the configured icon is rendered');
-        assert.dom('svg.text-red-600').doesNotExist('the default glyph is replaced, not added to');
+        assert.dom('.sc-confirm-icon > svg.w-6').doesNotExist('the default glyph is replaced, not added to');
         assert.dom('.fa-trash').hasClass('text-red-500');
     });
 
