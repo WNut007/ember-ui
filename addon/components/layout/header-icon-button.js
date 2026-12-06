@@ -58,13 +58,14 @@ export default class LayoutHeaderIconButtonComponent extends Component {
         return (this.args.buttonComponentArgs?.size ?? this.args.size) === 'sm';
     }
 
+    /** Hidden when @visible is false or the user lacks @permission (Part 10, 7 Dec: hide, do not disable). */
     get visible() {
-        return this.args.visible !== false;
+        if (this.args.visible === false) return false;
+        return !(this.args.permission && this.abilities.cannot(this.args.permission));
     }
 
     get isDisabled() {
-        if (this.args.disabled) return true;
-        return Boolean(this.args.permission && this.abilities.cannot(this.args.permission));
+        return Boolean(this.args.disabled);
     }
 
     @action click(event) {

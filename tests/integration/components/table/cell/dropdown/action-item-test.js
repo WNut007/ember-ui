@@ -177,13 +177,22 @@ module('Integration | Component | table/cell/dropdown/action-item', function (ho
     });
 
     module('permissions and disabling', function () {
-        test('an action the user lacks permission for is disabled', async function (assert) {
+        test('an action the user lacks permission for is not shown (Part 10: hide, do not disable)', async function (assert) {
             deniedAbilities.add('fleet-ops update order');
             this.set('columnAction', { label: 'Edit', permission: 'fleet-ops update order' });
 
             await render(TEMPLATE);
 
+            assert.dom('.next-dd-item').doesNotExist();
+        });
+
+        test('a permitted but disabled action explains why with disabledReason', async function (assert) {
+            this.set('columnAction', { label: 'Edit', disabled: true, disabledReason: 'ออร์เดอร์ปิดแล้ว' });
+
+            await render(TEMPLATE);
+
             assert.dom(item()).hasClass('disabled');
+            assert.dom('.ember-attacher').includesText('ออร์เดอร์ปิดแล้ว');
         });
 
         test('a permitted action is not disabled', async function (assert) {
@@ -200,7 +209,7 @@ module('Integration | Component | table/cell/dropdown/action-item', function (ho
 
             await render(TEMPLATE);
 
-            assert.dom(item()).hasClass('disabled');
+            assert.dom('.next-dd-item').doesNotExist();
         });
 
         test('an explicitly disabled action stays disabled', async function (assert) {

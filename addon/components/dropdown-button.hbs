@@ -1,4 +1,4 @@
-{{#if this.visible}}
+{{#if this.shown}}
     <BasicDropdown
         id={{@dropdownId}}
         class={{@wrapperClass}}
@@ -17,7 +17,7 @@
         {{did-insert this.onInsert}}
         as |dd|
     >
-        <dd.Trigger class={{@triggerClass}} {{did-insert this.onTriggerInsert}} {{did-update this.onArgsChanged @disabled @visible @permission @buttonComponentArgs}}>
+        <dd.Trigger class={{@triggerClass}} {{did-insert this.onTriggerInsert}} {{did-update this.onArgsChanged @disabled @buttonComponentArgs}}>
             {{#if @buttonComponent}}
                 {{component
                     @buttonComponent
@@ -56,7 +56,11 @@
                     {{#if @img}}
                         <img src={{@img}} class={{@imgClass}} alt={{or @alt "image"}} />
                     {{/if}}
-                    {{#if (and (not this.doesntHavePermissions) @helpText)}}
+                    {{#if (and this.disabled @disabledReason)}}
+                        <Attach::Tooltip @class="clean" @animation="scale" @placement={{or @tooltipPlacement "top"}}>
+                            <InputInfo @text={{@disabledReason}} />
+                        </Attach::Tooltip>
+                    {{else if @helpText}}
                         <Attach::Tooltip @class="clean" @animation="scale" @placement={{or @tooltipPlacement "top"}}>
                             <InputInfo @text={{@helpText}} />
                         </Attach::Tooltip>
@@ -66,18 +70,13 @@
                     </div>
                 </Button>
             {{/if}}
-            {{#if this.doesntHavePermissions}}
-                <Attach::Tooltip @class="clean" @animation="scale" @placement={{or @tooltipPlacement "top"}}>
-                    <InputInfo @text={{t "common.unauthorized"}} />
-                </Attach::Tooltip>
-            {{/if}}
         </dd.Trigger>
         <dd.Content class={{@contentClass}} @overlay={{@overlay}}>
             {{#if (has-block)}}
                 {{yield dd}}
             {{else}}
                 <div class="next-dd-menu mt-1 mx-0 {{@dropdownMenuClass}}">
-                    {{#each @items as |item|}}
+                    {{#each this.permittedItems as |item|}}
                         {{#if item.separator}}
                             <div class="next-dd-menu-seperator {{item.seperatorClass}}"></div>
                         {{else}}

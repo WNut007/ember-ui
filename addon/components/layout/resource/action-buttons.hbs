@@ -35,6 +35,11 @@
                                     </div>
                                 {{/if}}
                                 <span>{{or item.text item.label}}</span>
+                                {{#if (and item.disabled item.disabledReason)}}
+                                    <Attach::Tooltip @class="clean" @animation="scale" @placement="left">
+                                        <InputInfo @text={{item.disabledReason}} />
+                                    </Attach::Tooltip>
+                                {{/if}}
                             </a>
                         </div>
                     {{/if}}
@@ -74,6 +79,7 @@
             @size={{actionButton.size}}
             @buttonType={{actionButton.buttonType}}
             @disabled={{actionButton.disabled}}
+            @disabledReason={{actionButton.disabledReason}}
             @exampleText={{actionButton.exampleText}}
             @helpText={{actionButton.helpText}}
             @icon={{actionButton.icon}}

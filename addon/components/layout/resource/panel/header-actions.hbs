@@ -11,14 +11,18 @@
                 @isLoading={{@saveTask.isRunning}}
             />
         {{else}}
-            <Button
-                @type="primary"
-                @icon={{if @resource.isNew "check" "save"}}
-                @text={{if @resource.isNew (t "ember-ui.components.layout.resource.panel.header-actions.create-model" model=this.modelName) (t "ember-ui.components.layout.resource.panel.header-actions.save-changes")}}
-                @onClick={{perform @saveTask @resource @saveOptions}}
-                @disabled={{or @saveDisabled (cannot-write @resource schema=@authSchema)}}
-                @isLoading={{@saveTask.isRunning}}
-            />
+            {{! Write permission known and not held: no save button (Part 10, 7 Dec: hide, do not disable).
+                Permission not resolvable for this resource: shown but disabled, as before. }}
+            {{#unless (cannot-write @resource schema=@authSchema defaultWhenUnknown=true)}}
+                <Button
+                    @type="primary"
+                    @icon={{if @resource.isNew "check" "save"}}
+                    @text={{if @resource.isNew (t "ember-ui.components.layout.resource.panel.header-actions.create-model" model=this.modelName) (t "ember-ui.components.layout.resource.panel.header-actions.save-changes")}}
+                    @onClick={{perform @saveTask @resource @saveOptions}}
+                    @disabled={{or @saveDisabled (cannot-write @resource schema=@authSchema)}}
+                    @isLoading={{@saveTask.isRunning}}
+                />
+            {{/unless}}
         {{/if}}
     {{/if}}
     {{#if this.otherButtons.length}}
@@ -57,6 +61,11 @@
                                         </div>
                                     {{/if}}
                                     <span>{{or item.text item.label}}</span>
+                                    {{#if (and item.disabled item.disabledReason)}}
+                                        <Attach::Tooltip @class="clean" @animation="scale" @placement="left">
+                                            <InputInfo @text={{item.disabledReason}} />
+                                        </Attach::Tooltip>
+                                    {{/if}}
                                 </a>
                             </div>
                         {{/if}}

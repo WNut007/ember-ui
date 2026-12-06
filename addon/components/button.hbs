@@ -1,8 +1,7 @@
-{{#if this.visible}}
+{{#if this.shown}}
     <span
         class="btn-wrapper {{@wrapperClass}} inline-flex rounded-md {{if this.isNotSecondary 'shadow-sm'}} {{if @isLoading 'is-loading'}}"
         {{did-insert this.setupComponent}}
-        {{did-update this.onArgsChanged @disabled @visible @permission}}
     >
         <button
             class="btn {{if @isLoading 'btn-is-loading'}} {{if @outline 'btn-outline'}} btn-{{or @type 'default'}} btn-{{or @size 'sm'}}"
@@ -36,13 +35,9 @@
             {{/if}}
             {{yield}}
         </button>
-        {{#if this.disabledByPermission}}
+        {{#if this.tooltipText}}
             <Attach::Tooltip @class="clean" @animation="scale" @placement={{or @tooltipPlacement "top"}}>
-                <InputInfo @text={{t "common.unauthorized"}} />
-            </Attach::Tooltip>
-        {{else if @helpText}}
-            <Attach::Tooltip @class="clean" @animation="scale" @placement={{or @tooltipPlacement "top"}}>
-                <InputInfo @text={{@helpText}} @exampleText={{@exampleText}} />
+                <InputInfo @text={{this.tooltipText}} @exampleText={{@exampleText}} />
             </Attach::Tooltip>
         {{/if}}
     </span>

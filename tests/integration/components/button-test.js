@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { render, click, find } from '@ember/test-helpers';
+import { render, click, find, settled } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import Service from '@ember/service';
 
@@ -214,12 +214,26 @@ module('Integration | Component | button', function (hooks) {
             );
         });
 
-        test('a forbidden permission disables the button and explains why', async function (assert) {
+        test('a forbidden permission hides the button (Part 10: hide, do not disable)', async function (assert) {
             await render(hbs`<Button @text="Save" @permission="forbidden" @onClick={{this.onClick}} />`);
 
+            assert.dom(BUTTON).doesNotExist();
+            assert.dom('.btn-wrapper').doesNotExist();
+        });
+
+        test('a permitted but disabled button explains why with @disabledReason', async function (assert) {
+            await render(hbs`<Button @text="Delete" @permission="allowed" @disabled={{true}} @disabledReason="เลือกรายการก่อน" @helpText="help" />`);
+
             assert.dom(BUTTON).isDisabled();
-            assert.dom('.ember-attacher').exists('an unauthorized tooltip is attached');
-            assert.deepEqual(clicks, []);
+            assert.dom('.ember-attacher').exists('a tooltip is attached');
+            assert.dom('.ember-attacher').includesText('เลือกรายการก่อน', 'the reason wins over the help text while disabled');
+        });
+
+        test('@disabledReason is not shown while the button is enabled', async function (assert) {
+            await render(hbs`<Button @text="Delete" @disabledReason="เลือกรายการก่อน" />`);
+
+            assert.dom(BUTTON).isNotDisabled();
+            assert.dom('.ember-attacher').doesNotExist();
         });
 
         test('an allowed permission leaves the button usable', async function (assert) {
@@ -230,24 +244,36 @@ module('Integration | Component | button', function (hooks) {
             assert.strictEqual(clicks.length, 1);
         });
 
-        test('an explicitly disabled button skips the permission check', async function (assert) {
+        test('an explicitly disabled button without the permission is hidden too', async function (assert) {
             await render(hbs`<Button @text="Save" @disabled={{true}} @permission="forbidden" />`);
 
-            assert.dom(BUTTON).isDisabled();
-            assert.dom('.ember-attacher').doesNotExist('the permission branch never ran');
+            assert.dom(BUTTON).doesNotExist();
         });
 
-        test('gaining a permission after render re-enables the button', async function (assert) {
+        test('gaining a permission after render shows the button', async function (assert) {
             this.setProperties({ permission: 'forbidden', disabled: false, visible: true });
 
             await render(hbs`<Button @text="Save" @permission={{this.permission}} @disabled={{this.disabled}} @visible={{this.visible}} @onClick={{this.onClick}} />`);
-            assert.dom(BUTTON).isDisabled();
+            assert.dom(BUTTON).doesNotExist();
 
             this.setProperties({ permission: 'allowed', disabled: false, visible: true });
+            await settled();
             await click(BUTTON);
 
             assert.dom(BUTTON).isNotDisabled();
-            assert.strictEqual(clicks.length, 1, 'the did-update pass re-ran the permission check');
+            assert.strictEqual(clicks.length, 1, 'the permission is re-checked from the argument');
+        });
+
+        test('becoming visible again after render brings the button back', async function (assert) {
+            this.setProperties({ visible: false });
+
+            await render(hbs`<Button @text="Save" @visible={{this.visible}} />`);
+            assert.dom(BUTTON).doesNotExist();
+
+            this.set('visible', true);
+            await settled();
+
+            assert.dom(BUTTON).exists();
         });
 
         test('becoming hidden after render removes the button', async function (assert) {

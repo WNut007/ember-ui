@@ -164,6 +164,45 @@ module('Integration | Component | layout/resource/tabular-actions', function (ho
             assert.deepEqual(ran, ['delete']);
         });
 
+        test('bulk actions without the permission are left out (Part 10: hide, do not disable)', async function (assert) {
+            this.owner.lookup('service:abilities').can = (permission) => permission !== 'ledger delete invoice';
+            this.set('table', { selectedRows: [{ id: 'inv_1' }] });
+            this.set('bulkActions', [{ text: 'Export', fn: () => {} }, { separator: true }, { text: 'Delete', permission: 'ledger delete invoice', fn: () => {} }]);
+
+            await render(TEMPLATE);
+            await click(buttonWithIcon('layer-group'));
+
+            assert.deepEqual(
+                menuItems().map((item) => item.textContent.trim()),
+                ['Export']
+            );
+            assert.strictEqual(findAll('.next-dd-menu-seperator').length, 0, 'no separator left hanging');
+        });
+
+        test('no bulk menu at all when every bulk action is forbidden', async function (assert) {
+            this.owner.lookup('service:abilities').can = () => false;
+            this.set('table', { selectedRows: [{ id: 'inv_1' }] });
+            this.set('bulkActions', [{ text: 'Delete', permission: 'ledger delete invoice', fn: () => {} }]);
+
+            await render(TEMPLATE);
+
+            assert.notOk(buttonWithIcon('layer-group'), 'the bulk menu is hidden');
+        });
+
+        test('a forbidden action button (New) is not shown; a permitted one is', async function (assert) {
+            this.owner.lookup('service:abilities').can = (permission) => permission !== 'ledger create invoice';
+            this.set('actionButtons', [
+                { id: 'create', text: 'New', type: 'primary', permission: 'ledger create invoice', fn: () => {} },
+                { id: 'export', text: 'Export', permission: 'ledger export invoice', fn: () => {} },
+            ]);
+
+            await render(TEMPLATE);
+
+            const texts = findAll('button.btn').map((b) => b.textContent.trim());
+            assert.notOk(texts.includes('New'), 'no New button');
+            assert.ok(texts.includes('Export'), 'Export stays');
+        });
+
         test('a bulk action can be labelled instead of texted', async function (assert) {
             this.set('table', { selectedRows: [{ id: 'veh_1' }] });
             this.set('bulkActions', [{ label: 'Export selection', fn: () => {} }]);

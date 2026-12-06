@@ -124,6 +124,24 @@ module('Integration | Component | layout/resource/panel/header-actions', functio
 
             assert.dom('button.btn').containsText('Save Changes', 'the save button still renders');
         });
+
+        test('a record the user may not write gets no save button at all (Part 10)', async function (assert) {
+            const abilities = this.owner.lookup('service:abilities');
+            abilities.can = (permission) => permission !== 'fleet-ops update vehicle';
+            class Vehicle {
+                static modelName = 'vehicle';
+                isNew = false;
+            }
+            this.set('vehicle', new Vehicle());
+            this.set(
+                'host',
+                saveTaskHost(() => {})
+            );
+
+            await render(hbs`<Layout::Resource::Panel::HeaderActions @resource={{this.vehicle}} @saveTask={{this.host.save}} />`);
+
+            assert.dom('button.btn').doesNotExist();
+        });
     });
 
     module('action buttons', function () {
@@ -281,14 +299,42 @@ module('Integration | Component | layout/resource/panel/header-actions', functio
             assert.dom('[data-test-header-icon-button="trash"]').doesNotExist();
         });
 
-        test('a button without permission is disabled', async function (assert) {
-            this.owner.lookup('service:abilities').cannot = () => true;
+        test('a button without permission is not shown (Part 10: hide, do not disable)', async function (assert) {
+            const abilities = this.owner.lookup('service:abilities');
+            abilities.can = () => false;
+            abilities.cannot = () => true;
             this.set('actionButtons', [{ icon: 'pencil', permission: 'fleet-ops update vehicle', fn: () => pressed.push('edit') }]);
 
             await render(hbs`<Layout::Resource::Panel::HeaderActions @resource={{this.resource}} @actionButtons={{this.actionButtons}} />`);
 
-            assert.dom('.sc-header-btn').isDisabled();
+            assert.dom('.sc-header-btn').doesNotExist();
             assert.dom('.sc-header-divider').doesNotExist('no close button, no divider');
+        });
+
+        test('⋯ menu items without permission are left out; a disabled one explains why', async function (assert) {
+            this.owner.lookup('service:abilities').can = (permission) => permission !== 'fleet-ops delete order';
+            this.set('actionButtons', [
+                {
+                    id: 'more',
+                    icon: 'ellipsis-h',
+                    items: [
+                        { text: 'Edit details', disabled: true, disabledReason: 'ออร์เดอร์ปิดแล้ว', permission: 'fleet-ops update order', fn: () => {} },
+                        { separator: true },
+                        { text: 'Delete order', permission: 'fleet-ops delete order', fn: () => {} },
+                    ],
+                },
+            ]);
+
+            await render(hbs`<Layout::Resource::Panel::HeaderActions @resource={{this.resource}} @actionButtons={{this.actionButtons}} />`);
+            await click('[data-test-header-icon-button="dots-three-bold"]');
+
+            assert.deepEqual(
+                findAll('.next-dd-menu .next-dd-item').map((el) => el.textContent.trim()),
+                ['Edit details']
+            );
+            assert.dom('.next-dd-menu .next-dd-menu-seperator').doesNotExist('no separator left hanging');
+            assert.dom('.next-dd-menu .next-dd-item').hasClass('disabled');
+            assert.dom('.ember-attacher').includesText('ออร์เดอร์ปิดแล้ว');
         });
     });
 

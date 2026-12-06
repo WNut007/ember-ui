@@ -1,4 +1,4 @@
-{{#if this.visible}}
+{{#if (and this.visible (not this.doesntHavePermissions))}}
     {{#if this.isVisible}}
         {{#if @columnAction.separator}}
             <div class="next-dd-menu-seperator"></div>
@@ -17,9 +17,9 @@
                         </div>
                     {{/if}}
                     {{@columnAction.label}}
-                    {{#if this.doesntHavePermissions}}
+                    {{#if (and this.disabled @columnAction.disabledReason)}}
                         <Attach::Tooltip @class="clean" @animation="scale" @placement={{or @columnAction.tooltipPlacement "right"}}>
-                            <InputInfo @text={{t "common.unauthorized"}} />
+                            <InputInfo @text={{@columnAction.disabledReason}} />
                         </Attach::Tooltip>
                     {{else if @columnAction.helpText}}
                         <Attach::Tooltip @class="clean" @animation="scale" @placement={{or @columnAction.tooltipPlacement "right"}}>

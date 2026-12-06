@@ -1,5 +1,4 @@
 import Component from '@glimmer/component';
-import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { getOwner } from '@ember/application';
 import { computed, action } from '@ember/object';
@@ -28,10 +27,46 @@ export default class ButtonComponent extends Component {
      *
      * @var {Boolean}
      */
-    @computed('args.{disabled,disabledByPermission,isLoading}', 'disabledByPermission') get isDisabled() {
+    @computed('args.{disabled,isLoading}') get isDisabled() {
         const { isLoading, disabled } = this.args;
 
-        return this.disabledByPermission || disabled || isLoading;
+        return Boolean(disabled || isLoading);
+    }
+
+    /**
+     * A button whose permission the user lacks is not rendered at all (Part 10 decision, 7 Dec): read-only roles
+     * do not see create / delete / import. "Disabled" is kept for actions the user may do but not right now; pass
+     * `@disabledReason` to explain why in a tooltip.
+     *
+     * @var {Boolean}
+     */
+    get hiddenByPermission() {
+        const { permission } = this.args;
+
+        return Boolean(permission) && this.abilities.cannot(permission);
+    }
+
+    /**
+     * Rendered when `@visible` is not false and the permission (if any) is held.
+     *
+     * @var {Boolean}
+     */
+    get shown() {
+        return this.args.visible !== false && !this.hiddenByPermission;
+    }
+
+    /**
+     * Tooltip text: the reason a permitted action is disabled right now, else the help text.
+     *
+     * @var {String|null}
+     */
+    get tooltipText() {
+        const { disabledReason, helpText } = this.args;
+        if (disabledReason && this.isDisabled) {
+            return disabledReason;
+        }
+
+        return helpText ?? null;
     }
 
     /**
@@ -57,43 +92,6 @@ export default class ButtonComponent extends Component {
         const { icon, isLoading } = this.args;
 
         return icon && !isLoading;
-    }
-
-    /**
-     * The permission required.
-     *
-     * @memberof ButtonComponent
-     */
-    @tracked permissionRequired;
-
-    /**
-     * If the button is disabled by permissions.
-     *
-     * @memberof ButtonComponent
-     */
-    @tracked disabledByPermission = false;
-
-    /**
-     * Determines the visibility of the button
-     *
-     * @memberof ButtonComponent
-     */
-    /* istanbul ignore next -- the constructor assigns this before anything reads it */
-    @tracked visible = true;
-
-    /**
-     * Creates an instance of ButtonComponent.
-     * @param {*} owner
-     * @param {*} { permission = null }
-     * @memberof ButtonComponent
-     */
-    constructor(owner, { permission = null, disabled = false, visible = true }) {
-        super(...arguments);
-        this.permissionRequired = permission;
-        this.visible = visible;
-        if (!disabled && permission) {
-            this.disabledByPermission = permission && this.abilities.cannot(permission);
-        }
     }
 
     /**
@@ -132,14 +130,6 @@ export default class ButtonComponent extends Component {
 
         if (typeof onClick === 'function') {
             onClick(...arguments);
-        }
-    }
-
-    @action onArgsChanged(el, [disabled = false, visible = true, permission = null]) {
-        this.permissionRequired = permission;
-        this.visible = visible;
-        if (!disabled && permission) {
-            this.disabledByPermission = permission && this.abilities.cannot(permission);
         }
     }
 }

@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
 import titleize from 'ember-cli-string-helpers/utils/titleize';
 import { headerIconFor } from '../../header-icon-button';
+import permittedActions from '../../../../utils/permitted-actions';
 
 /**
  * Header actions of a resource drawer: text buttons (Save, Create ...) as before, then the icon-only buttons
@@ -40,8 +41,9 @@ export default class LayoutResourcePanelHeaderActionsComponent extends Component
         return Boolean(button && !button.component && !(button.text ?? button.label) && (headerIconFor(button.icon) || (button.items && !button.icon)));
     }
 
+    /** Action buttons and their menu items the user has the permission for; the rest are not shown (Part 10). */
     get buttons() {
-        return (this.args.actionButtons ?? []).filter(Boolean);
+        return permittedActions(this.args.actionButtons, this.abilities);
     }
 
     get headerButtons() {

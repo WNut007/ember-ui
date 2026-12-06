@@ -1,4 +1,6 @@
 import Component from '@glimmer/component';
+import { inject as service } from '@ember/service';
+import permittedActions from '../../../utils/permitted-actions';
 
 const PRIMARY_TYPES = ['primary', 'magic'];
 const SECONDARY_IDS = ['import', 'export'];
@@ -21,7 +23,10 @@ export function onePrimary(buttons = []) {
 }
 
 export default class LayoutResourceActionButtonsComponent extends Component {
+    @service abilities;
+
+    /** Buttons (and dropdown items) the user has the permission for; the rest are not shown (Part 10, 7 Dec). */
     get buttons() {
-        return onePrimary(this.args.buttons);
+        return onePrimary(permittedActions(this.args.buttons, this.abilities));
     }
 }

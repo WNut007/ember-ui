@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { render, click, find, findAll } from '@ember/test-helpers';
+import { render, click, find, findAll, settled } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import Service from '@ember/service';
 
@@ -224,16 +224,30 @@ module('Integration | Component | dropdown-button', function (hooks) {
             assert.ok(find('.next-dd-menu'), 'the menu opens');
         });
 
-        test('a forbidden dropdown is disabled and explains itself', async function (assert) {
+        test('a forbidden dropdown is not rendered (Part 10: hide, do not disable)', async function (assert) {
             registerAbilities(this.owner, { permitted: false });
             this.setProperties({ text: 'Actions', permission: 'manage orders' });
 
             await render(TEMPLATE);
 
-            assert.dom(`${TRIGGER} button`).isDisabled();
+            assert.strictEqual(find(TRIGGER), null, 'no trigger');
+            assert.strictEqual(find('.next-dd-menu'), null, 'no menu');
+        });
 
+        test('items without the permission are left out, with their stray separators', async function (assert) {
+            const stub = this.owner.lookup('service:abilities');
+            stub.can = (permission) => permission !== 'ledger delete invoice';
+            this.set('items', [{ text: 'Open', fn() {} }, { separator: true }, { text: 'Delete', permission: 'ledger delete invoice', fn() {} }]);
+
+            await render(hbs`<DropdownButton @text="Actions" @items={{this.items}} @renderInPlace={{true}} />`);
             await click(TRIGGER);
-            assert.strictEqual(find('.next-dd-menu'), null, 'the menu cannot be opened');
+
+            assert.deepEqual(
+                menuItems().map((el) => el.textContent.trim()),
+                ['Open']
+            );
+            assert.dom('.next-dd-menu-seperator').doesNotExist('the separator before the hidden item goes too');
+            delete stub.can;
         });
 
         test('help text is offered when permitted', async function (assert) {
@@ -257,17 +271,25 @@ module('Integration | Component | dropdown-button', function (hooks) {
             assert.strictEqual(find(TRIGGER), null, 'and to being hidden');
         });
 
-        test('a permission granted later re-enables the dropdown', async function (assert) {
+        test('a permission granted later shows the dropdown', async function (assert) {
             registerAbilities(this.owner, { permitted: false });
             this.setProperties({ text: 'Actions', permission: 'manage orders' });
 
             await render(TEMPLATE);
-            assert.dom(`${TRIGGER} button`).isDisabled();
+            assert.strictEqual(find(TRIGGER), null);
 
             permissions.permitted = true;
             this.set('permission', 'manage orders now');
+            await settled();
 
             assert.dom(`${TRIGGER} button`).isNotDisabled('the permission is re-checked');
+        });
+
+        test('a disabled dropdown explains why with @disabledReason', async function (assert) {
+            await render(hbs`<DropdownButton @text="Actions" @disabled={{true}} @disabledReason="ออร์เดอร์ปิดแล้ว" @helpText="help" />`);
+
+            assert.dom(`${TRIGGER} button`).isDisabled();
+            assert.dom('.ember-attacher').includesText('ออร์เดอร์ปิดแล้ว');
         });
     });
 

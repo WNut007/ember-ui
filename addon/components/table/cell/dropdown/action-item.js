@@ -41,13 +41,10 @@ export default class TableCellDropdownActionItemComponent extends Component {
     // The only caller is the constructor, which has already defaulted `disabled` while
     // destructuring.
     disabledCheck(columnAction, permission, /* istanbul ignore next */ defaultValue = false) {
-        let disabled = columnAction.disabled ?? defaultValue;
-        if (!disabled) {
-            disabled = permission && this.abilities.cannot(permission);
-            this.doesntHavePermissions = disabled;
-        }
+        // Without the permission the item is hidden (action-item.hbs), not disabled (Part 10, 7 Dec).
+        this.doesntHavePermissions = Boolean(permission) && this.abilities.cannot(permission);
 
-        return disabled;
+        return Boolean(columnAction.disabled ?? defaultValue);
     }
 
     visibilityCheck(columnAction, context) {

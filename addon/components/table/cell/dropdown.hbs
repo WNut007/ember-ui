@@ -23,7 +23,7 @@
                     </div>
                     <div class="next-dd-menu-seperator"></div>
                 {{/if}}
-                {{#each @column.actions as |columnAction|}}
+                {{#each this.permittedColumnActions as |columnAction|}}
                     <Table::Cell::Dropdown::ActionItem @columnAction={{columnAction}} @row={{@row}} @column={{@column}} @dd={{dd}} />
                 {{/each}}
             </div>

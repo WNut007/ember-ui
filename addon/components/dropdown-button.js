@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { getOwner } from '@ember/application';
 import { action } from '@ember/object';
+import permittedActions from '../utils/permitted-actions';
 
 export default class DropdownButtonComponent extends Component {
     @service abilities;
@@ -20,11 +21,6 @@ export default class DropdownButtonComponent extends Component {
     @tracked _onInsertFired = false;
     /* istanbul ignore next -- the constructor assigns this before anything reads it. */
     @tracked disabled = false;
-    /* istanbul ignore next -- the constructor assigns this before anything reads it. */
-    @tracked visible = true;
-    /* istanbul ignore next -- the constructor assigns this before anything reads it. */
-    @tracked permissionRequired = false;
-    @tracked doesntHavePermissions = false;
 
     /**
      * Creates an instance of DropdownButtonComponent.
@@ -32,19 +28,31 @@ export default class DropdownButtonComponent extends Component {
      * @param {Object} { type = 'default', size = 'md', buttonComponentArgs = {}}
      * @memberof DropdownButtonComponent
      */
-    constructor(owner, { type = 'default', size = 'md', buttonComponentArgs = {}, permission = null, disabled = false, visible = true }) {
+    constructor(owner, { type = 'default', size = 'md', buttonComponentArgs = {}, disabled = false }) {
         super(...arguments);
 
         this.type = type;
         this.buttonSize = size;
         this.buttonComponentArgs = buttonComponentArgs;
-        this.permissionRequired = permission;
         this.disabled = disabled;
-        this.visible = visible;
-        // If no permissions disable
-        if (!disabled && permission) {
-            this.disabled = this.doesntHavePermissions = permission && this.abilities.cannot(permission);
-        }
+    }
+
+    /**
+     * Without the permission the dropdown is not rendered (Part 10 decision, 7 Dec: hide, do not disable).
+     */
+    get hiddenByPermission() {
+        const { permission } = this.args;
+
+        return Boolean(permission) && this.abilities.cannot(permission);
+    }
+
+    get shown() {
+        return this.args.visible !== false && !this.hiddenByPermission;
+    }
+
+    /** `@items` without the ones whose permission the user lacks. */
+    get permittedItems() {
+        return permittedActions(this.args.items, this.abilities);
     }
 
     @action onRegisterAPI(dropdown) {
@@ -98,12 +106,8 @@ export default class DropdownButtonComponent extends Component {
         this._onInsertFired = true;
     }
 
-    @action onArgsChanged(el, [disabled = false, visible = true, permission = null, buttonComponentArgs = {}]) {
+    @action onArgsChanged(el, [disabled = false, buttonComponentArgs = {}]) {
         this.buttonComponentArgs = buttonComponentArgs;
-        this.visible = visible;
         this.disabled = disabled;
-        if (!disabled && permission) {
-            this.disabled = this.doesntHavePermissions = permission && this.abilities.cannot(permission);
-        }
     }
 }
