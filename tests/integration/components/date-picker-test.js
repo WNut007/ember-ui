@@ -87,18 +87,18 @@ module('Integration | Component | date-picker', function (hooks) {
 
             await render(TEMPLATE);
 
-            assert.dom(INPUT).hasValue('2026-03-12');
+            assert.dom(INPUT).hasValue('12 Mar 2026');
 
             await click(INPUT);
             assert.dom('.air-datepicker-cell.-selected-').exists('the day is marked in the calendar');
         });
 
-        test('a Date value is shown in the picker format, not as a datetime string', async function (assert) {
+        test('a Date value is shown as a readable date, not as a datetime string', async function (assert) {
             this.set('value', new Date(2026, 2, 12, 15, 45));
 
             await render(TEMPLATE);
 
-            assert.dom(INPUT).hasValue('2026-03-12');
+            assert.dom(INPUT).hasValue('12 Mar 2026');
         });
 
         // A picker that is not a range (or multi-date) picker keeps only one selected day,
@@ -213,7 +213,7 @@ module('Integration | Component | date-picker', function (hooks) {
             await fillIn(INPUT, '2026-13-45');
 
             assert.deepEqual(changes, []);
-            assert.dom(INPUT).hasValue('2026-03-12');
+            assert.dom(INPUT).hasValue('12 Mar 2026');
         });
 
         test('emptying the field clears the selection and reports it', async function (assert) {
@@ -257,7 +257,7 @@ module('Integration | Component | date-picker', function (hooks) {
             await click(days()[9]);
 
             assert.true(this.value instanceof Date, 'the consumer holds a Date');
-            assert.true(/^\d{4}-\d{2}-10$/.test(find(INPUT).value), `shown as yyyy-MM-dd, got "${find(INPUT).value}"`);
+            assert.true(/^10 [A-Z][a-z]{2} \d{4}$/.test(find(INPUT).value), `shown as "10 Mon yyyy", got "${find(INPUT).value}"`);
         });
     });
 
@@ -269,7 +269,7 @@ module('Integration | Component | date-picker', function (hooks) {
             this.set('value', '2026-03-20');
             await settled();
 
-            assert.dom(INPUT).hasValue('2026-03-20');
+            assert.dom(INPUT).hasValue('20 Mar 2026');
             assert.deepEqual(changes, [], 'a change made by the consumer is not echoed back');
 
             await click(INPUT);
@@ -283,7 +283,7 @@ module('Integration | Component | date-picker', function (hooks) {
             this.set('value', new Date(2026, 2, 20));
             await settled();
 
-            assert.dom(INPUT).hasValue('2026-03-20');
+            assert.dom(INPUT).hasValue('20 Mar 2026');
         });
 
         test('clearing the value clears the field', async function (assert) {
@@ -306,7 +306,7 @@ module('Integration | Component | date-picker', function (hooks) {
             this.set('value', new Date(2026, 2, 12));
             await settled();
 
-            assert.dom(INPUT).hasValue('2026-03-12');
+            assert.dom(INPUT).hasValue('12 Mar 2026');
             assert.deepEqual(changes, []);
         });
 
@@ -317,7 +317,7 @@ module('Integration | Component | date-picker', function (hooks) {
             this.set('value', new Date(2026, 2, 20).getTime());
             await settled();
 
-            assert.dom(INPUT).hasValue('2026-03-20');
+            assert.dom(INPUT).hasValue('20 Mar 2026');
         });
 
         test('an ISO string is accepted', async function (assert) {
@@ -327,7 +327,7 @@ module('Integration | Component | date-picker', function (hooks) {
             this.set('value', new Date(2026, 2, 20, 9, 30).toISOString());
             await settled();
 
-            assert.dom(INPUT).hasValue('2026-03-20');
+            assert.dom(INPUT).hasValue('20 Mar 2026');
         });
 
         test('an invalid Date, a blank string and unparseable text all clear the field', async function (assert) {
@@ -353,8 +353,41 @@ module('Integration | Component | date-picker', function (hooks) {
         const title = find('.air-datepicker-nav--title').textContent;
         assert.ok(title.includes('พฤศจิกายน'), `Thai month name (${title})`);
         assert.ok(title.includes('2026'), 'C.E. year, not B.E.');
-        assert.dom(INPUT).hasValue('2026-11-24', 'field format unchanged');
+        assert.dom(INPUT).hasValue('24 พ.ย. 2026', 'readable Thai date, C.E. year');
 
         this.owner.lookup('service:intl').setLocale(['en-us']);
+    });
+
+    module('readable dates (cc-review-1 §1)', function () {
+        test('the field shows "11 ก.ค. 2030" in Thai, with the C.E. year', async function (assert) {
+            this.owner.lookup('service:intl').setLocale(['th-th']);
+            this.set('value', '2030-07-11');
+            await render(hbs`<DatePicker @value={{this.value}} />`);
+
+            assert.dom(INPUT).hasValue('11 ก.ค. 2030');
+        });
+
+        test('a readable date can be typed, and the consumer still gets yyyy-MM-dd', async function (assert) {
+            const changes = [];
+            this.set('onDateChanged', (formatted) => changes.push(formatted));
+            await render(hbs`<DatePicker @onDateChanged={{this.onDateChanged}} />`);
+
+            await fillIn(INPUT, '28 Dec 1990');
+            await triggerEvent(INPUT, 'change');
+
+            assert.deepEqual(changes, ['1990-12-28']);
+            assert.dom(INPUT).hasValue('28 Dec 1990');
+        });
+
+        test('ISO text typed into the field is accepted too', async function (assert) {
+            const changes = [];
+            this.set('onDateChanged', (formatted) => changes.push(formatted));
+            await render(hbs`<DatePicker @onDateChanged={{this.onDateChanged}} />`);
+
+            await fillIn(INPUT, '1990-12-28');
+            await triggerEvent(INPUT, 'change');
+
+            assert.deepEqual(changes, ['1990-12-28']);
+        });
     });
 });

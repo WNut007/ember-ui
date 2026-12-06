@@ -3046,3 +3046,16 @@ body[data-theme='dark'] .app-version-in-nav {
     margin-top: calc(1rem * (1 - var(--tw-space-y-reverse)));
     margin-bottom: calc(1rem * var(--tw-space-y-reverse));
 }
+
+/* cc-review-1 §1: a map's own layers and controls (Leaflet panes 400, controls 800-1000, the attribution chip) stay
+   inside that map — every map is its own stacking context — so a panel / modal footer or a sticky save bar drawn over a
+   scrolled map is never covered by "Leaflet | © OpenStreetMap" or the zoom buttons. */
+.leaflet-container {
+    isolation: isolate;
+}
+.sc-panel-footer,
+.flb--modal-footer,
+.next-content-overlay-panel-footer {
+    position: relative;
+    z-index: 2;
+}

@@ -11,15 +11,15 @@ module('Integration | Component | country-name', function (hooks) {
         clearCountryNameCache();
     });
 
-    test('it looks up and renders the country name for a 2-letter code', async function (assert) {
+    test('a code the runtime has no name for is looked up', async function (assert) {
         const fetch = this.owner.lookup('service:fetch');
-        fetch.responses['lookup/country/US'] = { name: 'United States' };
+        fetch.responses['lookup/country/XQ'] = { name: 'Test Land' };
 
-        await render(hbs`<CountryName @country="US" />`);
+        await render(hbs`<CountryName @country="XQ" />`);
 
-        assert.dom(this.element).hasText('United States');
+        assert.dom(this.element).hasText('Test Land');
 
-        const lookupCall = fetch.calls.find((call) => call.args[0] === 'lookup/country/US');
+        const lookupCall = fetch.calls.find((call) => call.args[0] === 'lookup/country/XQ');
         assert.ok(lookupCall, 'country lookup was requested');
     });
 
@@ -46,12 +46,12 @@ module('Integration | Component | country-name', function (hooks) {
 
     test('one lookup per country however many cells show it', async function (assert) {
         const fetch = this.owner.lookup('service:fetch');
-        fetch.responses['lookup/country/TH'] = { name: 'Thailand' };
+        fetch.responses['lookup/country/XR'] = { name: 'Test Land' };
 
-        await render(hbs`<CountryName @country="TH" /> <CountryName @country="TH" /> <CountryName @country="th" />`);
+        await render(hbs`<CountryName @country="XR" /> <CountryName @country="XR" /> <CountryName @country="xr" />`);
 
-        assert.dom(this.element).hasText('Thailand Thailand Thailand');
-        assert.strictEqual(fetch.calls.filter((call) => /lookup\/country\/th/i.test(call.args[0])).length, 1, 'asked once');
+        assert.dom(this.element).hasText('Test Land Test Land Test Land');
+        assert.strictEqual(fetch.calls.filter((call) => /lookup\/country\/xr/i.test(call.args[0])).length, 1, 'asked once');
     });
 
     test('a failed lookup is retried by the next cell', async function (assert) {
@@ -66,12 +66,22 @@ module('Integration | Component | country-name', function (hooks) {
             }
             return originalGet.apply(this, args);
         };
-        fetch.responses['lookup/country/JP'] = { name: 'Japan' };
+        fetch.responses['lookup/country/XS'] = { name: 'Test Land' };
 
-        await render(hbs`<CountryName @country="JP" />`);
-        await render(hbs`<CountryName @country="JP" />`);
+        await render(hbs`<CountryName @country="XS" />`);
+        await render(hbs`<CountryName @country="XS" />`);
 
-        assert.dom(this.element).hasText('Japan');
-        assert.strictEqual(fetch.calls.filter((call) => call.args[0] === 'lookup/country/JP').length, 2, 'asked again after the failure');
+        assert.dom(this.element).hasText('Test Land');
+        assert.strictEqual(fetch.calls.filter((call) => call.args[0] === 'lookup/country/XS').length, 2, 'asked again after the failure');
+    });
+
+    test('a known code is named in the UI language without a request (cc-review-1 §1)', async function (assert) {
+        this.owner.lookup('service:intl').setLocale(['th-th']);
+        const fetch = this.owner.lookup('service:fetch');
+
+        await render(hbs`<CountryName @country="TH" /> <CountryName @country="us" />`);
+
+        assert.dom(this.element).hasText('ไทย สหรัฐอเมริกา');
+        assert.strictEqual(fetch.calls.length, 0, 'no lookup');
     });
 });

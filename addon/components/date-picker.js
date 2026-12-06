@@ -10,6 +10,8 @@ import { parse, format, isValid } from 'date-fns';
 
 // Calendar texts per app language (air-datepicker keeps Gregorian/C.E. years). The field's own
 // dateFormat still comes from the component, not from the locale.
+const VALUE_FORMAT = 'yyyy-MM-dd';
+const READABLE_FORMAT = 'd MMM yyyy'; // air-datepicker tokens
 const LOCALES = { th: localeTh, en: localeEn };
 
 export default class DatePickerComponent extends Component {
@@ -20,11 +22,30 @@ export default class DatePickerComponent extends Component {
     defaultOptions = {
         inline: false,
         locale: localeEn,
-        dateFormat: 'yyyy-MM-dd',
+        dateFormat: VALUE_FORMAT,
     };
 
+    /**
+     * The format of the values handed to the consumer (`formattedDate`, `@onDateChanged`): `@dateFormat` or
+     * yyyy-MM-dd, as before. Without `@dateFormat` the FIELD shows the date for people instead — "11 ก.ค. 2030" /
+     * "11 Jul 2030" (day, short month of the picker's language, C.E. year; cc-review-1 §1) — and typing accepts that,
+     * ISO and yyyy-MM-dd.
+     */
     get dateFormat() {
-        return this.args.dateFormat || this.defaultOptions.dateFormat;
+        return this.args.dateFormat || VALUE_FORMAT;
+    }
+
+    get readable() {
+        return !this.args.dateFormat;
+    }
+
+    /** The text the field shows for a date. */
+    displayText(date) {
+        if (!this.readable) {
+            return format(date, this.dateFormat);
+        }
+        const months = this.calendarLocale.monthsShort ?? localeEn.monthsShort;
+        return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
     }
 
     /**
@@ -35,7 +56,7 @@ export default class DatePickerComponent extends Component {
     get displayValue() {
         const separator = this.airDatePickerRef?.opts.multipleDatesSeparator ?? ', ';
         return this.toDates(this.args.value)
-            .map((date) => format(date, this.dateFormat))
+            .map((date) => this.displayText(date))
             .join(separator);
     }
 
@@ -119,7 +140,9 @@ export default class DatePickerComponent extends Component {
     }
 
     getOptions() {
-        const options = { ...this.defaultOptions, locale: this.calendarLocale };
+        // the calendar's own tokens give the same "11 ก.ค. 2030" text as displayText (MMM = the locale's short month);
+        // a format function would make range pickers write only the first date into the field
+        const options = { ...this.defaultOptions, locale: this.calendarLocale, dateFormat: this.readable ? READABLE_FORMAT : this.dateFormat };
         const { value, dateFormat, inline } = this.args;
 
         if (inline) {
@@ -157,6 +180,12 @@ export default class DatePickerComponent extends Component {
 
     /** Reports a selection through every handler the consumer gave, as the calendar does. */
     report(selection, ...rest) {
+        // the consumer keeps getting values in the value format, whatever the field shows
+        if (this.readable && selection && selection.date !== undefined) {
+            const toValue = (date) => (date instanceof Date ? format(date, VALUE_FORMAT) : date);
+            selection = { ...selection, formattedDate: isArray(selection.date) ? selection.date.map(toValue) : toValue(selection.date) };
+        }
+
         if (typeof this.args.onSelect === 'function') {
             this.args.onSelect(selection, ...rest);
         }
@@ -212,8 +241,31 @@ export default class DatePickerComponent extends Component {
 
     /** Text in the picker's format -> Date, or null when it is not a complete valid date. */
     parseText(text) {
+        if (this.readable) {
+            const readable = this.parseReadable(text);
+            if (readable) {
+                return readable;
+            }
+        }
         const date = parse(text, this.dateFormat, new Date());
         return isValid(date) ? date : null;
+    }
+
+    /** "11 ก.ค. 2030" / "11 กรกฎาคม 2030" / "11 Jul 2030" in the picker's language (or English). */
+    parseReadable(text) {
+        const match = /^(\d{1,2})\s+(.+?)\s+(\d{4})$/.exec(String(text).trim());
+        if (!match) {
+            return null;
+        }
+        const name = match[2].toLowerCase();
+        for (const locale of [this.calendarLocale, localeEn]) {
+            const index = [locale.monthsShort, locale.months].map((list) => (list ?? []).findIndex((month) => month.toLowerCase() === name)).find((i) => i >= 0);
+            if (index !== undefined && index >= 0) {
+                const date = new Date(Number(match[3]), index, Number(match[1]));
+                return date.getMonth() === index ? date : null;
+            }
+        }
+        return null;
     }
 
     /** The selection as the picker writes it into the field. */
@@ -222,6 +274,6 @@ export default class DatePickerComponent extends Component {
     }
 
     format(date) {
-        return this.airDatePickerRef.formatDate(date, this.dateFormat);
+        return this.displayText(date);
     }
 }

@@ -955,4 +955,22 @@ module('Integration | Component | tab-navigation', function (hooks) {
             assert.dom('.tab-overflow-measurer').doesNotExist();
         });
     });
+
+    module('page toolbar (cc-review-1 §2)', function () {
+        test('@pageToolbar adds a named controls slot on the right of the tab bar', async function (assert) {
+            this.tabs = [tab('orders'), tab('fleet')];
+            await render(hbs`<TabNavigation @tabs={{this.tabs}} @pageToolbar="page-tools" />`);
+
+            assert.dom('.tab-navigation').hasClass('tab-navigation--page-toolbar');
+            assert.dom('.tab-list #page-tools[data-tab-navigation-page-actions]').exists();
+        });
+
+        test('without @pageToolbar there is no slot', async function (assert) {
+            this.tabs = [tab('orders')];
+            await render(hbs`<TabNavigation @tabs={{this.tabs}} />`);
+
+            assert.dom('[data-tab-navigation-page-actions]').doesNotExist();
+            assert.dom('.tab-navigation').doesNotHaveClass('tab-navigation--page-toolbar');
+        });
+    });
 });

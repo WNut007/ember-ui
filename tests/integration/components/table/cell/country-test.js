@@ -23,7 +23,7 @@ module('Integration | Component | table/cell/country', function (hooks) {
                     requested.push(path);
 
                     const code = path.split('/').pop();
-                    const names = { US: 'United States', NL: 'Netherlands' };
+                    const names = { XQ: 'United States', XR: 'Netherlands' };
 
                     return Promise.resolve(names[code] ? { name: names[code] } : {});
                 }
@@ -38,17 +38,17 @@ module('Integration | Component | table/cell/country', function (hooks) {
     }
 
     test('it looks up the country named at the column value path', async function (assert) {
-        this.set('row', { country: 'US' });
+        this.set('row', { country: 'XQ' });
         this.set('column', { valuePath: 'country' });
 
         await render(hbs`<Table::Cell::Country @row={{this.row}} @column={{this.column}} />`);
 
         assert.strictEqual(await renderedText(this), 'United States', 'the ISO code is expanded to the country name');
-        assert.deepEqual(requested, ['lookup/country/US'], 'exactly one lookup is issued');
+        assert.deepEqual(requested, ['lookup/country/XQ'], 'exactly one lookup is issued');
     });
 
     test('it resolves a nested value path', async function (assert) {
-        this.set('row', { address: { country: 'NL' } });
+        this.set('row', { address: { country: 'XR' } });
         this.set('column', { valuePath: 'address.country' });
 
         await render(hbs`<Table::Cell::Country @row={{this.row}} @column={{this.column}} />`);
@@ -97,15 +97,15 @@ module('Integration | Component | table/cell/country', function (hooks) {
         // this is masked because rows are re-created rather than mutated. Pinned
         // so the behaviour cannot change unnoticed.
         this.set('column', { valuePath: 'country' });
-        this.set('row', { country: 'US' });
+        this.set('row', { country: 'XQ' });
 
         await render(hbs`<Table::Cell::Country @row={{this.row}} @column={{this.column}} />`);
         assert.strictEqual(await renderedText(this), 'United States');
 
-        this.set('row', { country: 'NL' });
+        this.set('row', { country: 'XR' });
         await settled();
 
         assert.strictEqual(this.element.textContent.trim(), 'United States', 'the originally resolved name is retained');
-        assert.deepEqual(requested, ['lookup/country/US'], 'no second lookup is issued');
+        assert.deepEqual(requested, ['lookup/country/XQ'], 'no second lookup is issued');
     });
 });

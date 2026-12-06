@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { later } from '@ember/runloop';
 import getWithDefault from '@fleetbase/ember-core/utils/get-with-default';
+import regionName from '../utils/region-name';
 
 /**
  * Represents the `CountryName` component which fetches and sets the name of a country.
@@ -36,6 +37,7 @@ export default class CountryNameComponent extends Component {
      * @memberof CountryNameComponent
      */
     @service fetch;
+    @service intl;
 
     /**
      * The country name property.
@@ -68,6 +70,12 @@ export default class CountryNameComponent extends Component {
         later(
             this,
             () => {
+                // the UI language's own name first ("ไทย"), without a request (cc-review-1 §1)
+                const local = regionName(country, this.intl?.primaryLocale);
+                if (local) {
+                    this.countryName = local;
+                    return;
+                }
                 if (typeof country === 'string' && country.length === 2) {
                     const code = country.toUpperCase();
                     if (!countryNameRequests.has(code)) {

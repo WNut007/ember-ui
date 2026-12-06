@@ -186,4 +186,21 @@ module('Integration | Component | layout/section/header', function (hooks) {
             assert.dom(HEADER).hasClass('is-mobile');
         });
     });
+
+    module('inside a tabbed page (cc-review-1 §2)', function () {
+        test('@tabToolbar renders only the controls, into the tab bar, with no second header card or title', async function (assert) {
+            this.tabs = [{ id: 'orders', label: 'Orders' }];
+            await render(hbs`
+                <TabNavigation @tabs={{this.tabs}} @pageToolbar="page-tools">
+                    <Layout::Section::Header @title="Orders" @tabToolbar="page-tools">
+                        <button type="button" data-test-control>Today</button>
+                    </Layout::Section::Header>
+                </TabNavigation>
+            `);
+
+            assert.dom(HEADER).doesNotExist('no second header card');
+            assert.dom('#next-view-section-subheader-title').doesNotExist('the active tab is the title');
+            assert.dom('.tab-list [data-tab-navigation-page-actions] [data-test-control]').exists('the control sits in the tab bar');
+        });
+    });
 });
