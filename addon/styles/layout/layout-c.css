@@ -11,7 +11,6 @@
     --sc-card-gap: 10px;
     --sc-card-radius: 6px;
     --sc-card-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
-    --accent-bg-subtle: var(--accent-bg);
 }
 
 html[data-theme='midnight'] {
@@ -54,7 +53,7 @@ body[data-theme] main.next-view-container > nav.next-sidebar > .next-sidebar-con
 /* active nav item: accent tint + accent text, 4px, no left bar */
 body[data-theme] .next-sidebar .next-nav-item.active,
 body[data-theme] .next-sidebar-navigator-item.is-active {
-    background-color: var(--accent-bg-subtle);
+    background-color: var(--accent-bg);
     color: var(--accent);
     border-radius: var(--radius);
     box-shadow: none;
@@ -245,7 +244,7 @@ body[data-theme] .next-dd-menu .next-dd-item.ember-basic-dropdown-trigger:hover 
 body[data-theme] .next-dd-menu .next-dd-item.active,
 body[data-theme] .next-dd-menu .next-dd-item[aria-current='true'],
 body[data-theme] .next-dd-menu .next-dd-item.active.ember-basic-dropdown-trigger {
-    background-color: var(--accent-bg-subtle);
+    background-color: var(--accent-bg);
     color: var(--accent);
 }
 
@@ -305,7 +304,7 @@ body[data-theme] .ember-power-select-dropdown .ember-power-select-option[aria-cu
 }
 
 body[data-theme] .ember-power-select-dropdown .ember-power-select-option[aria-selected='true'] {
-    background-color: var(--accent-bg-subtle);
+    background-color: var(--accent-bg);
     color: var(--accent);
     font-weight: 600;
 }
@@ -738,4 +737,67 @@ body .sc-detail-value .sc-status-tag {
         grid-template-columns: minmax(0, 1fr);
         gap: 2px;
     }
+}
+
+/* ── Segmented control, track style (9b-2: mode switches — grey track, white active, never a solid fill) ── */
+.sc-seg.sc-seg--track {
+    gap: 2px;
+    padding: 2px;
+    height: 34px;
+    border-radius: var(--radius);
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+}
+
+.sc-seg.sc-seg--track .sc-seg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px;
+    font-size: 13px;
+    border-radius: calc(var(--radius) - 1px);
+    color: var(--text-dim);
+}
+
+.sc-seg.sc-seg--track .sc-seg-btn:hover {
+    background: transparent;
+    color: var(--text);
+}
+
+.sc-seg.sc-seg--track .sc-seg-btn.is-selected,
+.sc-seg.sc-seg--track .sc-seg-btn[aria-pressed='true'] {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+.sc-seg.sc-seg--track.sc-seg--fill {
+    display: flex;
+    width: 100%;
+}
+
+.sc-seg.sc-seg--track.sc-seg--fill .sc-seg-btn {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+html[data-theme='midnight'] .sc-seg.sc-seg--track {
+    background: var(--bg);
+}
+
+html[data-theme='midnight'] .sc-seg.sc-seg--track .sc-seg-btn.is-selected,
+html[data-theme='midnight'] .sc-seg.sc-seg--track .sc-seg-btn[aria-pressed='true'] {
+    background: var(--surface-3);
+}
+
+/* Thin vertical separator between toolbar groups */
+.sc-toolbar-sep {
+    width: 1px;
+    height: 22px;
+    margin: 0 4px;
+    background: var(--border);
+    flex-shrink: 0;
 }

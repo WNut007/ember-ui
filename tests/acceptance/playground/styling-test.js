@@ -26,7 +26,14 @@ module('Acceptance | playground | styling', function (hooks) {
             // stylesheet were missing, these would be the user agent's defaults instead.
             assert.strictEqual(styles.borderTopWidth, '1px', '.btn-default border width applied');
             assert.strictEqual(styles.backgroundColor, 'rgb(255, 255, 255)', '.btn-default background applied');
-            assert.strictEqual(styles.borderTopLeftRadius, '6px', '.btn-sm radius applied');
+            // Layout C (9b): controls use the theme radius token (cards are 6px, controls var(--radius))
+            const probe = document.createElement('div');
+            probe.style.borderTopLeftRadius = 'var(--radius)';
+            button.parentElement.appendChild(probe);
+            const radius = getComputedStyle(probe).borderTopLeftRadius;
+            probe.remove();
+            assert.notStrictEqual(styles.borderTopLeftRadius, '0px', '.btn-sm radius applied');
+            assert.strictEqual(styles.borderTopLeftRadius, radius, '.btn-sm radius = the theme --radius');
         });
 
         test('the base layer normalises the button, so it does not keep the user agent text colour', async function (assert) {
