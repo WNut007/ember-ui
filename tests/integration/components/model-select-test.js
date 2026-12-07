@@ -609,4 +609,24 @@ module('Integration | Component | model-select', function (hooks) {
             assert.deepEqual(changedIds, [null], 'the cleared selection reports null rather than undefined');
         });
     });
+    // cc-review-1 §8: inside modals, drawers and panels the list must not be clipped, so it opens in the top-level
+    // dropdown layer even when a caller still passes @renderInPlace={{true}}; "force" keeps it in place.
+    module('where the list opens', function () {
+        test('@renderInPlace={{true}} still opens in the top-level layer, outside a clipping parent', async function (assert) {
+            await render(hbs`<div class="clipping-parent" style="height: 40px; overflow: hidden;"><ModelSelect @modelName="driver" @optionLabel="name" @renderInPlace={{true}} /></div>`);
+            await click(TRIGGER);
+
+            const list = find('.ember-power-select-dropdown');
+            assert.ok(list, 'the list is open');
+            assert.notOk(list.closest('.clipping-parent'), 'not inside the clipping parent');
+            assert.notOk(list.closest('.fleetbase-model-select'), 'not rendered in place');
+        });
+
+        test('@renderInPlace="force" keeps the list in place', async function (assert) {
+            await render(hbs`<div class="parent"><ModelSelect @modelName="driver" @optionLabel="name" @renderInPlace="force" /></div>`);
+            await click(TRIGGER);
+
+            assert.ok(find('.parent .ember-power-select-dropdown'), 'inside its parent');
+        });
+    });
 });

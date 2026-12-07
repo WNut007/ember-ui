@@ -2,6 +2,7 @@ import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
 import { render, click, find, findAll, fillIn, settled, triggerEvent } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
+import { placeNextToField } from '@fleetbase/ember-ui/components/date-picker';
 
 const INPUT = '.fleetbase-date-picker';
 const DAY = '.air-datepicker-cell.-day-:not(.-other-month-)';
@@ -73,11 +74,68 @@ module('Integration | Component | date-picker', function (hooks) {
             assert.true(days().length >= 28);
         });
 
-        test('the calendar is rendered inside the component, not the page body', async function (assert) {
-            await render(TEMPLATE);
+        // cc-review-1 §8: modal bodies and panels must not clip the calendar
+        test('the calendar opens in the top layer, fixed next to the field, not inside the component', async function (assert) {
+            await render(hbs`<div style="height: 80px; overflow: hidden;" class="clipping-parent"><DatePicker /></div>`);
             await click(INPUT);
 
-            assert.ok(find('.date-picker-container .air-datepicker'), 'the calendar is contained by the picker');
+            const calendar = find('.air-datepicker.-active-');
+            assert.ok(calendar, 'the calendar is open');
+            assert.notOk(calendar.closest('.date-picker-container'), 'not inside the component');
+            assert.notOk(calendar.closest('.clipping-parent'), 'not inside a clipping parent');
+            assert.strictEqual(calendar.style.position, 'fixed');
+        });
+
+        test('inside a dropdown the calendar stays in the dropdown (a click in it is not an outside click)', async function (assert) {
+            await render(hbs`<div class="ember-basic-dropdown-content"><DatePicker /></div>`);
+            await click(INPUT);
+
+            assert.ok(find('.ember-basic-dropdown-content .date-picker-container .air-datepicker'), 'contained by the picker');
+        });
+
+        test('scrolling the page or a modal body closes an open calendar', async function (assert) {
+            await render(hbs`<div class="scroller" style="height: 60px; overflow: auto;"><div style="height: 400px;"><DatePicker /></div></div>`);
+            await click(INPUT);
+            assert.ok(find('.air-datepicker.-active-'), 'open');
+
+            await triggerEvent('.scroller', 'scroll');
+
+            assert.notOk(find('.air-datepicker.-active-'), 'closed after the scroll');
+        });
+    });
+
+    module('placing the calendar (placeNextToField)', function () {
+        const box = (r) => ({ getBoundingClientRect: () => ({ ...r, right: r.left + (r.width ?? 200), bottom: r.top + (r.height ?? 36) }) });
+        const calendar = () => {
+            const el = document.createElement('div');
+            Object.defineProperty(el, 'offsetWidth', { value: 250 });
+            Object.defineProperty(el, 'offsetHeight', { value: 300 });
+            return el;
+        };
+
+        test('below the field when there is room', function (assert) {
+            const $datepicker = calendar();
+            placeNextToField({ $datepicker, $target: box({ top: 100, left: 40 }) });
+
+            assert.strictEqual($datepicker.style.top, `${100 + 36 + 4}px`);
+            assert.strictEqual($datepicker.style.left, '40px');
+            assert.false($datepicker.classList.contains('sc-adp-above'));
+        });
+
+        test('above the field when there is no room below', function (assert) {
+            const $datepicker = calendar();
+            const top = window.innerHeight - 60;
+            placeNextToField({ $datepicker, $target: box({ top, left: 40 }) });
+
+            assert.strictEqual($datepicker.style.top, `${Math.max(8, top - 300 - 4)}px`);
+            assert.true($datepicker.classList.contains('sc-adp-above'));
+        });
+
+        test('kept inside the viewport horizontally', function (assert) {
+            const $datepicker = calendar();
+            placeNextToField({ $datepicker, $target: box({ top: 100, left: window.innerWidth - 50 }) });
+
+            assert.strictEqual($datepicker.style.left, `${window.innerWidth - 250 - 8}px`);
         });
     });
 

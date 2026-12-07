@@ -399,12 +399,24 @@ body[data-theme] .fleet-ops-kpi-tile-pop:hover {
     flex: 1 1 50%;
 }
 
-.sc-theme-swatch-light > span:first-child { background: #f6f5f1; }
-.sc-theme-swatch-light > span:last-child { background: #1f4d2b; }
-.sc-theme-swatch-slate > span:first-child { background: #eef1f4; }
-.sc-theme-swatch-slate > span:last-child { background: #2e4d6b; }
-.sc-theme-swatch-midnight > span:first-child { background: #0e1116; }
-.sc-theme-swatch-midnight > span:last-child { background: #5fd49a; }
+.sc-theme-swatch-light > span:first-child {
+    background: #f6f5f1;
+}
+.sc-theme-swatch-light > span:last-child {
+    background: #1f4d2b;
+}
+.sc-theme-swatch-slate > span:first-child {
+    background: #eef1f4;
+}
+.sc-theme-swatch-slate > span:last-child {
+    background: #2e4d6b;
+}
+.sc-theme-swatch-midnight > span:first-child {
+    background: #0e1116;
+}
+.sc-theme-swatch-midnight > span:last-child {
+    background: #5fd49a;
+}
 
 /* Top navigation (header) items: accent tint when active or open, neutral tint on hover */
 .next-view-header-item.active,
@@ -1362,6 +1374,17 @@ body .next-table-wrapper.has-floating-pagination:has(.next-table-empty-state-row
    cell clips them: above cards (<= 600), below the modal backdrop / modal (1000 / 1055). */
 #ember-basic-dropdown-wormhole .ember-basic-dropdown-content.sc-ov-menu {
     z-index: 950;
+}
+
+/* cc-review-1 §8: selects, dropdowns and date pickers opened inside a modal, drawer or side panel render in the
+   top-level layer ABOVE it. Order: drawers/panels 800 < modal backdrop / modal 1000 / 1055 < dropdown layer 1070 <
+   toasts 99999. ember-basic-dropdown positions against the trigger and flips above when there is no room below. */
+#ember-basic-dropdown-wormhole > .ember-basic-dropdown-content:not(.sc-ov-menu) {
+    z-index: 1070;
+}
+
+.fleetbase-console .air-datepicker:not(.-inline-) {
+    --adp-z-index: 1070;
 }
 
 /* ── Selection (review fix 7.3): one subtle rule for selected rows/cards in every theme ───────────────────────────

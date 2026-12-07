@@ -14,8 +14,10 @@ export default class CountrySelectComponent extends Component {
     @tracked disabled = false;
     @tracked value;
 
+    // cc-review-1 §8: form selects open in the top-level dropdown layer (above modals and drawers) so no modal body or
+    // panel clips them; only an explicit @renderInPlace="force" keeps the list inside its container.
     get renderInPlace() {
-        return this.args.renderInPlace ?? true;
+        return this.args.renderInPlace === 'force';
     }
 
     constructor(owner, { value = null, disabled = false }) {

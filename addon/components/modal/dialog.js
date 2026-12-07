@@ -18,6 +18,16 @@ import { guidFor } from '@ember/object/internals';
 @deprecateSubclassing
 export default class ModalDialog extends Component {
     /**
+     * cc-review-1 §8: selects and date pickers inside a modal open their list in the shared top layer (the dropdown
+     * wormhole), outside the dialog; the focus trap includes it so typing in a list's search keeps focus. Only an
+     * element that exists is passed (focus-trap throws on a selector that matches nothing).
+     */
+    get focusTrapExtras() {
+        const wormhole = typeof document !== 'undefined' ? document.getElementById('ember-basic-dropdown-wormhole') : null;
+        return wormhole ? [wormhole] : [];
+    }
+
+    /**
      * @property id
      * @type null | HTMLElement
      */

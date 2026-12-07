@@ -5,6 +5,7 @@ import localeTh from 'air-datepicker/locale/th';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import { getOwner } from '@ember/application';
 import { isArray } from '@ember/array';
 import { parse, format, isValid } from 'date-fns';
 
@@ -13,6 +14,28 @@ import { parse, format, isValid } from 'date-fns';
 const VALUE_FORMAT = 'yyyy-MM-dd';
 const READABLE_FORMAT = 'd MMM yyyy'; // air-datepicker tokens
 const LOCALES = { th: localeTh, en: localeEn };
+const GAP = 4;
+const EDGE = 8;
+
+/**
+ * air-datepicker `position` function: below the field, or above it when there is no room below (and more above);
+ * kept inside the viewport horizontally. Fixed positioning, so page and modal scroll offsets do not matter.
+ */
+export function placeNextToField({ $datepicker, $target, $pointer }) {
+    const field = $target.getBoundingClientRect();
+    const width = $datepicker.offsetWidth;
+    const height = $datepicker.offsetHeight;
+    const below = window.innerHeight - field.bottom;
+    const above = field.top;
+    const up = below < height + GAP + EDGE && above > below;
+    const top = up ? field.top - height - GAP : field.bottom + GAP;
+    const left = Math.max(EDGE, Math.min(field.left, window.innerWidth - width - EDGE));
+    $datepicker.style.position = 'fixed';
+    $datepicker.style.top = `${Math.max(EDGE, Math.min(top, window.innerHeight - height - EDGE))}px`;
+    $datepicker.style.left = `${left}px`;
+    $datepicker.classList.toggle('sc-adp-above', up);
+    if ($pointer) $pointer.style.display = 'none';
+}
 
 export default class DatePickerComponent extends Component {
     @service intl;
@@ -58,6 +81,33 @@ export default class DatePickerComponent extends Component {
         return this.toDates(this.args.value)
             .map((date) => this.displayText(date))
             .join(separator);
+    }
+
+    /** The app's root element (document.body in the console, #ember-testing in tests): the calendar's top layer. */
+    get topLayer() {
+        const root = getOwner(this)?.rootElement;
+        return (typeof root === 'string' ? document.querySelector(root) : root) || document.body;
+    }
+
+    /** While the calendar is open in the top layer, scrolling the page or a modal body closes it (it does not follow). */
+    watchScroll(on) {
+        if (on && !this.onScroll) {
+            this.onScroll = (event) => {
+                const picker = this.airDatePickerRef;
+                if (picker?.visible && !picker.$datepicker.contains(event.target)) picker.hide();
+            };
+            document.addEventListener('scroll', this.onScroll, true);
+        } else if (!on && this.onScroll) {
+            document.removeEventListener('scroll', this.onScroll, true);
+            this.onScroll = null;
+        }
+    }
+
+    willDestroy() {
+        super.willDestroy(...arguments);
+        this.watchScroll(false);
+        // a calendar in document.body would outlive the field
+        this.airDatePickerRef?.destroy?.();
     }
 
     @action setupComponent(node) {
@@ -157,11 +207,12 @@ export default class DatePickerComponent extends Component {
             options.selectedDates = this.toDates(value);
         }
 
-        /* istanbul ignore next -- `nodeRef` is assigned by the insert hook before the picker is
-           ever configured. */
-        if (this.nodeRef) {
-            options.container = this.nodeRef.parentNode;
-        }
+        // cc-review-1 §8: the calendar opens in the top layer (the app root = document.body in the console; fixed,
+        // z-index above modals) so no modal body, drawer or panel clips it, and flips above the field when there is no
+        // room below. Inline calendars and calendars inside a dropdown (e.g. a table filter) stay in their parent: a
+        // calendar outside that dropdown would count as an outside click and close it.
+        const inDropdown = !!this.nodeRef?.closest('.ember-basic-dropdown-content');
+        options.container = inDropdown || inline ? this.nodeRef?.parentNode : this.topLayer;
 
         Object.keys(this.args).forEach((key) => {
             if (key === 'value' || key === 'onSelect') {
@@ -174,6 +225,19 @@ export default class DatePickerComponent extends Component {
         });
 
         options.onSelect = (selection) => this.report(selection);
+
+        if (!options.inline && !inDropdown && typeof options.position !== 'function') {
+            options.position = (args) => placeNextToField(args);
+            const { onShow, onHide } = options;
+            options.onShow = (done) => {
+                if (!done) this.watchScroll(true);
+                if (typeof onShow === 'function') onShow(done);
+            };
+            options.onHide = (done) => {
+                if (!done) this.watchScroll(false);
+                if (typeof onHide === 'function') onHide(done);
+            };
+        }
 
         return options;
     }
