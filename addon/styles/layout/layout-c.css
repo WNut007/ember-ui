@@ -1023,3 +1023,113 @@ body[data-theme] select.form-input {
     background-repeat: no-repeat;
     padding-right: 32px;
 }
+
+/* ── cc-review-1 §9 recipients (notify.png): chips with initials, ghost "+ เพิ่ม" ── */
+body .sc-recipients {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+body .sc-recipient-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 4px 0 2px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    max-width: 100%;
+}
+
+body .sc-recipient-initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--accent-bg-subtle);
+    color: var(--accent);
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+body .sc-recipient-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body .sc-recipient-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    color: var(--text-dim);
+}
+
+body .sc-recipient-remove:hover {
+    background: var(--surface-3);
+    color: var(--text);
+}
+
+body .sc-recipients .sc-recipient-add-trigger.ember-power-select-trigger {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    min-height: 28px;
+    padding: 0 10px;
+    border: 1px dashed var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 13px;
+}
+
+body .sc-recipients .sc-recipient-add-trigger .ember-power-select-status-icon {
+    display: none;
+}
+
+body .sc-recipient-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+body .sc-recipient-hint {
+    margin-left: auto;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+body .sc-recipient-dropdown {
+    min-width: 260px;
+}
+
+/* ── cc-review-1 §9: a section after the form whose buttons act at once (not dirty-tracked), and a muted note ── */
+body .sc-settings-after-form {
+    max-width: 860px;
+    margin: var(--sc-card-gap, 10px) auto 0;
+}
+
+body .sc-settings-section .sc-settings-note {
+    margin: 0;
+    padding: 12px 20px 0;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+body .sc-settings-section-body > .flex.justify-end {
+    padding: 0 20px 16px;
+}

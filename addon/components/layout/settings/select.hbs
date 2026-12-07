@@ -1,0 +1,20 @@
+{{! cc-review-1 §9: the settings-page select. Same arguments as <Select> (@value, @options, @optionLabel, @optionValue,
+    @onSelect, @placeholder) but the shared PowerSelect (no native <select>): opens in the top layer, searchable when
+    there are more than 8 options. }}
+<PowerSelect
+    class="sc-settings-select"
+    @triggerClass="sc-settings-select-trigger"
+    @options={{this.options}}
+    @selected={{this.selected}}
+    @onChange={{this.choose}}
+    @placeholder={{@placeholder}}
+    @searchEnabled={{this.searchEnabled}}
+    @searchField="label"
+    @allowClear={{@allowClear}}
+    @disabled={{@disabled}}
+    @ariaLabel={{@ariaLabel}}
+    data-test-settings-select={{@name}}
+    as |option|
+>
+    {{option.label}}
+</PowerSelect>

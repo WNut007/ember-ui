@@ -10,6 +10,7 @@
         placeholder={{@placeholder}}
         style={{this.width}}
         aria-label={{@ariaLabel}}
+        disabled={{@disabled}}
         {{on "input" this.onInput}}
     />
     {{#if @unit}}<span class="sc-unit-input-addon">{{@unit}}</span>{{/if}}

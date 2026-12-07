@@ -1,0 +1,39 @@
+{{! cc-review-1 §9 (docs/ui-mockups/notify.png): recipients as chips — initials + name + ✕ — and a ghost "+ เพิ่ม" that opens
+    a searchable list of the recipients not chosen yet (shared top layer). No "User:" / "Driver:" prefixes: the type is
+    a muted hint in the list. }}
+<div class="sc-recipients" data-test-recipient-select={{@name}} ...attributes>
+    {{#each this.chosen as |item|}}
+        <span class="sc-recipient-chip" title={{item.hint}} data-test-recipient-chip={{item.value}}>
+            <span class="sc-recipient-initials" aria-hidden="true">{{item.initials}}</span>
+            <span class="sc-recipient-name">{{item.label}}</span>
+            {{#unless @disabled}}
+                <button type="button" class="sc-recipient-remove" aria-label={{concat @removeLabel " " item.label}} {{on "click" (fn this.remove item)}} data-test-recipient-remove>
+                    <PhIcon @name="x" @size="12" />
+                </button>
+            {{/unless}}
+        </span>
+    {{/each}}
+    {{#unless @disabled}}
+        <PowerSelect
+            class="sc-recipient-add"
+            @triggerClass="sc-recipient-add-trigger"
+            @options={{this.available}}
+            @selected={{null}}
+            @onChange={{this.add}}
+            @searchEnabled={{true}}
+            @searchField="search"
+            @searchPlaceholder={{@searchPlaceholder}}
+            @noMatchesMessage={{@noMatchesMessage}}
+            @placeholder={{@addLabel}}
+            @ariaLabel={{@addLabel}}
+            @dropdownClass="sc-recipient-dropdown"
+            as |item|
+        >
+            <span class="sc-recipient-option">
+                <span class="sc-recipient-initials" aria-hidden="true">{{item.initials}}</span>
+                <span class="sc-recipient-name">{{item.label}}</span>
+                {{#if item.hint}}<span class="sc-recipient-hint">{{item.hint}}</span>{{/if}}
+            </span>
+        </PowerSelect>
+    {{/unless}}
+</div>
