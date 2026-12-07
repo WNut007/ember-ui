@@ -130,10 +130,7 @@
             </button>
         {{/if}}
         {{#if @onPressCancel}}
-            {{! Shared 34x34 header button (Layout::HeaderIconButton), thin divider before it when there are actions. }}
-            {{#if (or (has-block "actions") @actionButtons.length @overlay.onMaximize @overlay.onMinimize)}}
-                <span class="sc-header-divider" aria-hidden="true"></span>
-            {{/if}}
+            {{! Shared 34x34 header button (Layout::HeaderIconButton). cc-review-1 §6: no vertical separator before it. }}
             <Layout::HeaderIconButton @icon="x" @onClick={{this.cancel}} class="next-content-overlay-panel-cancel-button {{@cancelButtonClass}}" data-test-header-close />
         {{/if}}
     </div>

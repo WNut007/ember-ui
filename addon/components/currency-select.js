@@ -6,6 +6,7 @@ import getCurrency from '../utils/get-currency';
 
 export default class CurrencySelectComponent extends Component {
     @service currentUser;
+    @service intl;
     @tracked currencies = getCurrency();
     @tracked currency;
     @tracked currencyData;
@@ -38,6 +39,19 @@ export default class CurrencySelectComponent extends Component {
         }
     }
 
+    /**
+     * cc-review-1 §5: the currency's name in the UI language ("บาทไทย", "Thai Baht"), from Intl.DisplayNames (no request);
+     * falls back to the bundled English name.
+     */
+    @action localName(currency) {
+        try {
+            const locale = String(this.intl?.primaryLocale ?? 'en').split('-')[0];
+            return new Intl.DisplayNames([locale], { type: 'currency' }).of(currency.code) || currency.name || currency.title;
+        } catch {
+            return currency.name || currency.title;
+        }
+    }
+
     @action searchCurrencies(currency, term) {
         /* istanbul ignore if -- power-select only calls a @matcher with the string the user has
            typed, and only once there is something to match */
@@ -45,7 +59,7 @@ export default class CurrencySelectComponent extends Component {
             return -1;
         }
 
-        let name = `${currency.title} ${currency.code} ${currency.iso2}`.toLowerCase();
+        let name = `${currency.title} ${currency.code} ${currency.iso2} ${this.localName(currency)}`.toLowerCase();
 
         return name.indexOf(term.toLowerCase());
     }

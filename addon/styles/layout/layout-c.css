@@ -723,14 +723,23 @@ body[data-theme] main.next-view-container .next-view-section-body:has(> .sc-sett
 /* ── Section spacing rule (all drawers/pages, 9b): a section body starts 16px below its header bar, 16px sides and
    bottom; nothing touches the header. Bodies that start with a table keep it edge to edge. A tab holding only one
    section drops the section bar (the tab name is the title), unless that bar carries actions. */
-body[data-theme] .next-content-panel-container.is-open .next-content-panel > .next-content-panel-body > .next-content-panel-body-wrapper:not(:has(> .next-table-wrapper:first-child, > table:first-child)) {
+body[data-theme]
+    .next-content-panel-container.is-open
+    .next-content-panel
+    > .next-content-panel-body
+    > .next-content-panel-body-wrapper:not(:has(> .next-table-wrapper:first-child, > table:first-child)) {
     padding-top: 16px;
     padding-left: 16px;
     padding-right: 16px;
     padding-bottom: 16px;
 }
 
-body[data-theme] .next-content-overlay-panel .next-content-panel-wrapper:only-child > .next-content-panel-container > .next-content-panel > .next-content-panel-header:not(:has(button, .btn, .ember-basic-dropdown-trigger, input)) {
+body[data-theme]
+    .next-content-overlay-panel
+    .next-content-panel-wrapper:only-child
+    > .next-content-panel-container
+    > .next-content-panel
+    > .next-content-panel-header:not(:has(button, .btn, .ember-basic-dropdown-trigger, input)) {
     display: none;
 }
 
@@ -774,6 +783,23 @@ body .sc-detail-value .sc-status-tag {
     body [data-sc-detail-fields] .field-info-container:not(.field-vertical-container) {
         grid-template-columns: minmax(0, 1fr);
         gap: 2px;
+    }
+}
+
+/* cc-review-1 §5: detail grids inside drawers (e.g. maintenance schedule "grid lg:grid-cols-2" of field rows) are one
+   column, two only when the drawer is wide enough for two 140px-label rows; section titles (col-span-2) always span
+   the whole row instead of creating an implicit extra column (labels and values landed in the wrong cells). */
+body [data-sc-detail-fields] .grid:has(> .field-info-container) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+body [data-sc-detail-fields] .grid:has(> .field-info-container) > .col-span-2 {
+    grid-column: 1 / -1;
+}
+
+@container (min-width: 760px) {
+    body [data-sc-detail-fields] .grid.lg\:grid-cols-2:has(> .field-info-container) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -960,9 +986,9 @@ body[data-theme] .ui-input-info-block .ui-input-info-block-yield-container .btn-
 }
 
 /* ghost toggle (Phase, ฟิลด์บนการ์ด, ตัวกรองขั้นสูง…): pressed = accent text on a light accent tint, never a solid primary */
-body[data-theme] main.next-view-container .next-view-section-subheader .btn[aria-pressed="true"],
-body[data-theme] main.next-view-container .tab-navigation-page-actions .btn[aria-pressed="true"],
-body[data-theme] .btn.sc-ghost[aria-pressed="true"] {
+body[data-theme] main.next-view-container .next-view-section-subheader .btn[aria-pressed='true'],
+body[data-theme] main.next-view-container .tab-navigation-page-actions .btn[aria-pressed='true'],
+body[data-theme] .btn.sc-ghost[aria-pressed='true'] {
     background-color: var(--accent-bg);
     color: var(--accent);
 }
@@ -989,9 +1015,7 @@ body[data-theme] select.form-select,
 body[data-theme] select.form-input {
     -webkit-appearance: none;
     appearance: none;
-    background-image:
-        linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
-        linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+    background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
     background-position:
         calc(100% - 16px) 50%,
         calc(100% - 11px) 50%;

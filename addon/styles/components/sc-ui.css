@@ -144,7 +144,9 @@ body[data-theme] .sc-kpi-card {
     font-size: 16px;
     line-height: 1;
     cursor: pointer;
-    transition: background-color 0.12s ease, color 0.12s ease;
+    transition:
+        background-color 0.12s ease,
+        color 0.12s ease;
 }
 
 .sc-header-btn:hover:not(:disabled),
@@ -215,15 +217,33 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
 }
 
 /* Token text colours for numbers and small status text */
-.sc-text { color: var(--text); }
-.sc-text-dim { color: var(--text-dim); }
-.sc-text-muted { color: var(--text-muted); }
-.sc-text-accent { color: var(--accent); }
-.sc-text-pending { color: var(--pending); }
-.sc-text-progress { color: var(--progress); }
-.sc-text-complete { color: var(--complete); }
-.sc-text-closed { color: var(--closed); }
-.sc-text-over { color: var(--over); }
+.sc-text {
+    color: var(--text);
+}
+.sc-text-dim {
+    color: var(--text-dim);
+}
+.sc-text-muted {
+    color: var(--text-muted);
+}
+.sc-text-accent {
+    color: var(--accent);
+}
+.sc-text-pending {
+    color: var(--pending);
+}
+.sc-text-progress {
+    color: var(--progress);
+}
+.sc-text-complete {
+    color: var(--complete);
+}
+.sc-text-closed {
+    color: var(--closed);
+}
+.sc-text-over {
+    color: var(--over);
+}
 
 /* Widget frame (header bar + body) in theme tokens */
 .sc-widget-head {
@@ -260,10 +280,26 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     line-height: 1.6;
     white-space: nowrap;
 }
-.sc-status-pill--pending { border-color: var(--pending-border, var(--border)); background: var(--pending-bg); color: var(--pending); }
-.sc-status-pill--progress { border-color: var(--progress-border, var(--border)); background: var(--progress-bg); color: var(--progress); }
-.sc-status-pill--complete { border-color: var(--complete-border, var(--border)); background: var(--complete-bg); color: var(--complete); }
-.sc-status-pill--over { border-color: color-mix(in srgb, var(--over) 35%, transparent); background: color-mix(in srgb, var(--over) 12%, transparent); color: var(--over); }
+.sc-status-pill--pending {
+    border-color: var(--pending-border, var(--border));
+    background: var(--pending-bg);
+    color: var(--pending);
+}
+.sc-status-pill--progress {
+    border-color: var(--progress-border, var(--border));
+    background: var(--progress-bg);
+    color: var(--progress);
+}
+.sc-status-pill--complete {
+    border-color: var(--complete-border, var(--border));
+    background: var(--complete-bg);
+    color: var(--complete);
+}
+.sc-status-pill--over {
+    border-color: color-mix(in srgb, var(--over) 35%, transparent);
+    background: color-mix(in srgb, var(--over) 12%, transparent);
+    color: var(--over);
+}
 
 /* ── filter pills (selected = accent tint) ─────────────────────────────────────────────────────────────── */
 .sc-pills {
@@ -286,7 +322,10 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     white-space: nowrap;
     cursor: pointer;
 }
-.sc-pill:hover { background: var(--surface-3); color: var(--text); }
+.sc-pill:hover {
+    background: var(--surface-3);
+    color: var(--text);
+}
 .sc-pill.is-selected,
 .sc-pill[aria-pressed='true'] {
     border-color: transparent;
@@ -294,7 +333,10 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     color: var(--accent);
     font-weight: 600;
 }
-.sc-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sc-pill:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
 
 /* ── buttons (primary = accent, secondary = surface + border) ──────────────────────────────────────────── */
 .sc-btn {
@@ -314,13 +356,54 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     white-space: nowrap;
     cursor: pointer;
 }
-.sc-btn:hover { background: var(--surface-3); color: var(--text); }
-.sc-btn:disabled { opacity: 0.6; cursor: default; }
-.sc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.sc-btn svg, .sc-btn .ph-icon { width: 16px; height: 16px; flex-shrink: 0; }
-.sc-btn--primary { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); font-weight: 600; }
-.sc-btn--primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); color: var(--accent-fg); }
-.sc-btn--34 { height: 34px; }
+.sc-btn:hover {
+    background: var(--surface-3);
+    color: var(--text);
+}
+.sc-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+.sc-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+.sc-btn svg,
+.sc-btn .ph-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+.sc-btn--primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-weight: 600;
+}
+.sc-btn--primary:hover {
+    border-color: var(--accent-hover);
+    background: var(--accent-hover);
+    color: var(--accent-fg);
+}
+.sc-btn--34 {
+    height: 34px;
+}
+/* cc-review-1 §6: panel / drawer header actions next to ✕ are ghost (icon + text, no border, no fill) */
+.sc-btn--ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--text-dim);
+}
+.sc-btn--ghost:hover {
+    border-color: transparent;
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+/* cc-review-1 §6: header actions and ✕ sit 4px apart in every panel / drawer header */
+.next-content-overlay-panel-header .next-view-header-right {
+    gap: 4px;
+}
 
 /* ── IconButton: the one icon-only button (square, 4px corners) ─────────────────────────────────────
    sm 28 (row actions, chips) · md 34 (headers, toolbars, search bars) · lg 40 (map control stack).
@@ -339,7 +422,10 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     color: var(--text-dim);
     line-height: 1;
     cursor: pointer;
-    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    transition:
+        background-color 0.12s ease,
+        color 0.12s ease,
+        border-color 0.12s ease;
 }
 
 .sc-icon-btn--sm {

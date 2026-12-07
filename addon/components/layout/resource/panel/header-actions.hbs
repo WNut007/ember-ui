@@ -5,7 +5,11 @@
             <Button
                 @type="primary"
                 @icon={{if @resource.isNew "check" "save"}}
-                @text={{if @resource.isNew (t "ember-ui.components.layout.resource.panel.header-actions.create-model" model=this.modelName) (t "ember-ui.components.layout.resource.panel.header-actions.save-changes")}}
+                @text={{if
+                    @resource.isNew
+                    (t "ember-ui.components.layout.resource.panel.header-actions.create-model" model=this.modelName)
+                    (t "ember-ui.components.layout.resource.panel.header-actions.save-changes")
+                }}
                 @onClick={{perform @saveTask @resource @saveOptions}}
                 @disabled={{@saveDisabled}}
                 @isLoading={{@saveTask.isRunning}}
@@ -17,7 +21,11 @@
                 <Button
                     @type="primary"
                     @icon={{if @resource.isNew "check" "save"}}
-                    @text={{if @resource.isNew (t "ember-ui.components.layout.resource.panel.header-actions.create-model" model=this.modelName) (t "ember-ui.components.layout.resource.panel.header-actions.save-changes")}}
+                    @text={{if
+                        @resource.isNew
+                        (t "ember-ui.components.layout.resource.panel.header-actions.create-model" model=this.modelName)
+                        (t "ember-ui.components.layout.resource.panel.header-actions.save-changes")
+                    }}
                     @onClick={{perform @saveTask @resource @saveOptions}}
                     @disabled={{or @saveDisabled (cannot-write @resource schema=@authSchema)}}
                     @isLoading={{@saveTask.isRunning}}
@@ -26,7 +34,7 @@
         {{/if}}
     {{/if}}
     {{#if this.otherButtons.length}}
-        <Layout::Resource::ActionButtons @buttons={{this.otherButtons}} @dropdownIcon="ellipsis" @dropdownSize="sm" @renderInPlace={{true}} />
+        <Layout::Resource::ActionButtons @buttons={{this.otherButtons}} @dropdownIcon="ellipsis" @dropdownSize="sm" />
     {{/if}}
     {{#each this.iconButtons as |button|}}
         {{#if button.items}}
@@ -34,7 +42,7 @@
                 @buttonComponent={{component "layout/header-icon-button"}}
                 @buttonComponentArgs={{hash icon=button.icon}}
                 @helpText={{button.helpText}}
-                @renderInPlace={{or button.renderInPlace true}}
+                @renderInPlace={{eq button.renderInPlace "force"}}
                 @horizontalPosition="right"
                 @disabled={{button.disabled}}
                 @permission={{button.permission}}
@@ -84,9 +92,7 @@
         {{/if}}
     {{/each}}
     {{#if @onPressCancel}}
-        {{#if this.hasActionsBeforeClose}}
-            <span class="sc-header-divider" aria-hidden="true"></span>
-        {{/if}}
+        {{! cc-review-1 §6: no vertical separators inside panel / drawer headers (only page toolbars use them) }}
         <Layout::HeaderIconButton @icon="x" @onClick={{@onPressCancel}} class="next-content-overlay-panel-cancel-button {{@cancelButtonClass}}" data-test-header-close />
     {{/if}}
     {{yield to="end"}}

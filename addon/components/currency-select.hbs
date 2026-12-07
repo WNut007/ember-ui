@@ -6,7 +6,7 @@
     @searchEnabled={{true}}
     @searchField="code"
     @searchPlaceholder={{t "ember-ui.components.currency-select.search-by-currency-code"}}
-    @renderInPlace={{true}}
+    @renderInPlace={{eq @renderInPlace "force"}}
     @options={{this.currencies}}
     @selected={{this.currencyData}}
     @onChange={{this.onChange}}
@@ -16,13 +16,11 @@
     {{#if (has-block)}}
         <div class="truncate flex items-center">{{yield currency}}</div>
     {{else}}
+        {{! cc-review-1 §5: "THB · บาทไทย" — code + name in the UI language; no flag emoji (Windows draws it as "TH") }}
         <div class="truncate flex items-center">
-            <div class="w-16">
-                <span>{{currency.emoji}}</span>
-                <strong>{{currency.code}}</strong>
-            </div>
-            <span class="w-4">-</span>
-            <span>{{currency.name}}</span>
+            <strong>{{currency.code}}</strong>
+            <span class="mx-1 text-gray-400" aria-hidden="true">·</span>
+            <span class="truncate">{{this.localName currency}}</span>
         </div>
     {{/if}}
 </PowerSelect>

@@ -74,4 +74,17 @@ module('Integration | Component | currency-select', function (hooks) {
 
         assert.dom('.ember-power-select-option [data-test-currency-code]').exists();
     });
+
+    // cc-review-1 §5: "THB · บาทไทย" — code and the name in the UI language, no flag emoji (shown as "TH" on Windows)
+    test('the selection shows code · name in the UI language, without a flag', async function (assert) {
+        const intl = this.owner.lookup('service:intl');
+        intl.setLocale(['th-th']);
+
+        await render(hbs`<CurrencySelect @value="THB" />`);
+
+        assert.dom('.ember-power-select-trigger').containsText('THB');
+        assert.dom('.ember-power-select-trigger').containsText('·');
+        assert.dom('.ember-power-select-trigger').containsText('บาท');
+        assert.dom('.ember-power-select-trigger').doesNotContainText('🇹🇭');
+    });
 });

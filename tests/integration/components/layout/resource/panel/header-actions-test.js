@@ -237,8 +237,8 @@ module('Integration | Component | layout/resource/panel/header-actions', functio
                     ['x', 'Close'],
                 ]
             );
-            assert.dom('.sc-header-divider').exists({ count: 1 });
-            assert.true(buttons[2].previousElementSibling.classList.contains('sc-header-divider'), 'divider sits right before close');
+            // cc-review-1 §6: no vertical separators inside panel / drawer headers
+            assert.dom('.sc-header-divider').doesNotExist('no separator before close');
             assert.dom('button.btn').doesNotExist('no old-style buttons left');
 
             await click(buttons[0]);
@@ -246,6 +246,18 @@ module('Integration | Component | layout/resource/panel/header-actions', functio
             await click(findAll('.next-dd-item')[0]);
             await click('[data-test-header-close]');
             assert.deepEqual(pressed, ['edit', 'delete', 'cancel']);
+        });
+
+        // cc-review-1 §5: e.g. the maintenance schedule's ▷ "run now" was a bordered button next to the ghost ones
+        test('an icon-only action such as play is a ghost header button labelled by its help text', async function (assert) {
+            this.set('actionButtons', [{ icon: 'play', helpText: 'Run now', fn: () => pressed.push('run') }]);
+
+            await render(hbs`<Layout::Resource::Panel::HeaderActions @resource={{this.resource}} @actionButtons={{this.actionButtons}} />`);
+
+            assert.dom('button.btn').doesNotExist('no bordered button');
+            assert.dom('[data-test-header-icon-button="play"]').hasClass('sc-header-btn').hasAttribute('aria-label', 'Run now');
+            await click('[data-test-header-icon-button="play"]');
+            assert.deepEqual(pressed, ['run']);
         });
 
         test('a danger delete button moves into the ⋯ menu as the last red item after a divider', async function (assert) {

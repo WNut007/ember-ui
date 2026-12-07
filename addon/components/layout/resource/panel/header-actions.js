@@ -87,15 +87,11 @@ export default class LayoutResourcePanelHeaderActionsComponent extends Component
 
         const menuIndex = icons.findIndex((button) => Array.isArray(button.items));
         if (menuIndex === -1) {
-            return [...icons, { id: 'more', icon: 'ellipsis-h', helpText: this.intl.t('common.more-actions'), renderInPlace: true, items: danger }];
+            return [...icons, { id: 'more', icon: 'ellipsis-h', helpText: this.intl.t('common.more-actions'), items: danger }];
         }
         const menu = icons[menuIndex];
         const items = (menu.items ?? []).filter(Boolean);
         const merged = { ...menu, items: items.length ? [...items, { separator: true }, ...danger] : danger };
         return icons.map((button, index) => (index === menuIndex ? merged : button));
-    }
-
-    get hasActionsBeforeClose() {
-        return Boolean(this.args.saveTask) || this.buttons.length > 0 || Boolean(this.args.hasLeadingActions);
     }
 }

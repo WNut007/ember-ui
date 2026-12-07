@@ -19,6 +19,16 @@ export const HEADER_ICONS = {
     times: { icon: 'x', label: 'close' },
     xmark: { icon: 'x', label: 'close' },
     x: { icon: 'x', label: 'close' },
+    // cc-review-1 §5: other icon-only header actions are ghost header buttons too (Font Awesome → Phosphor); their label
+    // is the action's helpText
+    play: { icon: 'play' },
+    sync: { icon: 'arrows-clockwise' },
+    refresh: { icon: 'arrows-clockwise' },
+    download: { icon: 'download-simple' },
+    print: { icon: 'printer' },
+    copy: { icon: 'copy' },
+    'external-link': { icon: 'arrow-square-out' },
+    'external-link-alt': { icon: 'arrow-square-out' },
 };
 
 export function headerIconFor(name) {
@@ -45,7 +55,7 @@ export default class LayoutHeaderIconButtonComponent extends Component {
 
     get label() {
         if (this.args.label) return this.args.label;
-        if (this.known) {
+        if (this.known?.label) {
             // the console translates these (th: แก้ไข / เพิ่มเติม / ปิด); English when an app has no translation
             const key = `ember-ui.components.layout.resource.panel.header-actions.${this.known.label}`;
             return this.intl.exists?.(key) ? this.intl.t(key) : FALLBACK_LABELS[this.known.label];

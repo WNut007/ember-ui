@@ -1,1 +1,2 @@
-<span class="currency-flag {{@triggerClass}}" ...attributes>{{@currency.emoji}}</span>
+{{! cc-review-1 §5: the currency symbol ("฿"), not the flag emoji (Windows draws flags as letters: "TH") }}
+<span class="currency-flag currency-symbol {{@triggerClass}}" ...attributes>{{or @currency.symbol @currency.code}}</span>
