@@ -1133,3 +1133,48 @@ body .sc-settings-section .sc-settings-note {
 body .sc-settings-section-body > .flex.justify-end {
     padding: 0 20px 16px;
 }
+
+/* action-only settings pages (บัญชีของฉัน → ความปลอดภัย): the column without the form, padded blocks inside sections */
+body[data-theme] main.next-view-container .next-view-section-body:has(> .sc-settings-column) {
+    padding: 16px 16px 0;
+    overflow-y: auto;
+}
+
+body .sc-settings-section-body > .sc-settings-pad {
+    padding: 12px 20px;
+}
+
+body .sc-settings-section-body > form > .flex.justify-end {
+    padding: 0 20px 16px;
+}
+
+/* cc-review-1 §9 toolbar card: title + one muted line under it (Layout::Section::Header @subtitleClass="sc-page-subtitle") */
+body .next-view-section-subheader-left:has(.sc-page-subtitle) {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+}
+
+body .next-view-section-subheader-left-inner-wrapper:has(> .sc-page-subtitle) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    min-width: 0;
+}
+
+body .next-view-section-subheader-left-inner-wrapper:has(> .sc-page-subtitle) .next-view-section-subheader-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+body .sc-page-subtitle {
+    color: var(--text-muted);
+    font-size: 12.5px;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
