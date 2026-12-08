@@ -30,6 +30,9 @@ function room(id, extra = {}) {
 class DriverChatStub extends Service {
     @tracked rooms = [];
     @tracked recipientRooms = [];
+    @tracked staffRooms = [];
+    @tracked staffLoaded = true;
+    @tracked staffError = false;
     @tracked unreadRooms = 0;
     @tracked onlineDrivers = 0;
     @tracked listLoaded = true;
@@ -44,6 +47,7 @@ class DriverChatStub extends Service {
     }
     loadList() {}
     loadRecipientRooms() {}
+    loadStaffRooms() {}
     openRoom(id) {
         this.openRoomId = id;
     }
@@ -51,7 +55,7 @@ class DriverChatStub extends Service {
         this.openRoomId = null;
     }
     roomById(id) {
-        return this.rooms.find((item) => item.id === id) ?? null;
+        return [...this.rooms, ...this.staffRooms].find((item) => item.id === id) ?? null;
     }
 }
 
@@ -113,6 +117,21 @@ module('Integration | Component | driver-chat/tray', function (hooks) {
         await triggerKeyEvent(document, 'keydown', 'Escape');
         assert.notOk(document.body.querySelector('[data-test-driver-chat-panel]'));
         assert.strictEqual(this.chat.openRoomId, null);
+    });
+
+    test('the ทีมงาน tab lists staff rooms; unread staff rooms also need a reply under ทั้งหมด', async function (assert) {
+        this.chat.staffRooms = [
+            { id: 'staff_a', kind: 'staff', title: 'Dispatch', members: ['Ann'], unread: 1, last_message: null, last_activity_at: NOW },
+            { id: 'staff_b', kind: 'staff', title: 'Billing', members: ['Bee'], unread: 0, last_message: null, last_activity_at: NOW },
+        ];
+        await render(hbs`<DriverChat::Tray />`);
+        await click('[data-test-driver-chat-trigger]');
+        const rows = () => [...document.body.querySelectorAll('[data-test-driver-chat-row]')].map((row) => row.dataset.testDriverChatRow);
+        assert.deepEqual(rows(), ['unread', 'staff_a', 'active', 'other', 'staff_b']);
+        await click(document.body.querySelector('[data-test-driver-chat-tab="staff"]'));
+        assert.deepEqual(rows().sort(), ['staff_a', 'staff_b']);
+        await click(document.body.querySelector('[data-test-driver-chat-tab="active"]'));
+        assert.deepEqual(rows(), ['active'], 'staff rooms are not on a job');
     });
 
     test('no rooms: the empty state', async function (assert) {

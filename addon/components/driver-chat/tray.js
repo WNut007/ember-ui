@@ -70,6 +70,7 @@ export default class DriverChatTrayComponent extends Component {
             { id: 'unread', label: this.intl.t('ember-ui.components.driver-chat.tabs.unread'), count: this.driverChat.unreadRooms },
             { id: 'active', label: this.intl.t('ember-ui.components.driver-chat.tabs.active') },
             { id: 'recipient', label: this.intl.t('ember-ui.components.driver-chat.tabs.recipient') },
+            { id: 'staff', label: this.intl.t('ember-ui.components.driver-chat.tabs.staff'), count: this.driverChat.staffRooms.filter((room) => room.unread > 0).length },
         ];
     }
 
@@ -77,17 +78,36 @@ export default class DriverChatTrayComponent extends Component {
         return this.tab === 'recipient';
     }
 
+    get isStaffTab() {
+        return this.tab === 'staff';
+    }
+
     get loading() {
-        return this.isRecipientTab ? !this.driverChat.recipientLoaded : !this.driverChat.listLoaded;
+        if (this.isRecipientTab) return !this.driverChat.recipientLoaded;
+        if (this.isStaffTab) return !this.driverChat.staffLoaded;
+        return !this.driverChat.listLoaded;
     }
 
     get failed() {
-        return this.isRecipientTab ? this.driverChat.recipientError && !this.driverChat.recipientRooms.length : this.driverChat.listError && !this.driverChat.rooms.length;
+        if (this.isRecipientTab) return this.driverChat.recipientError && !this.driverChat.recipientRooms.length;
+        if (this.isStaffTab) return this.driverChat.staffError && !this.driverChat.staffRooms.length;
+        return this.driverChat.listError && !this.driverChat.rooms.length;
+    }
+
+    /** Rooms of the current tab: ทั้งหมด / ยังไม่อ่าน = driver + staff rooms; ผู้รับ; ทีมงาน. */
+    get sourceRooms() {
+        if (this.isRecipientTab) return this.driverChat.recipientRooms;
+        if (this.isStaffTab) return this.driverChat.staffRooms;
+        if (this.tab === 'active') return this.driverChat.rooms;
+        return [...this.driverChat.rooms, ...this.driverChat.staffRooms];
     }
 
     matches(room, query) {
         if (!query) return true;
-        const haystack = [room.title, room.driver?.name, room.vehicle?.plate, room.order?.id, room.order?.tracking, room.stop?.name].filter(Boolean).join(' ').toLowerCase();
+        const haystack = [room.title, room.driver?.name, room.vehicle?.plate, room.order?.id, room.order?.tracking, room.stop?.name, ...(room.members ?? [])]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
         return haystack.includes(query);
     }
 
@@ -97,8 +117,7 @@ export default class DriverChatTrayComponent extends Component {
 
     get visibleRooms() {
         const query = this.query.trim().toLowerCase();
-        const source = this.isRecipientTab ? this.driverChat.recipientRooms : this.driverChat.rooms;
-        return source.filter((room) => {
+        return this.sourceRooms.filter((room) => {
             if (this.tab === 'unread' && !(room.unread > 0)) return false;
             if (this.tab === 'active' && !room.order) return false;
             return this.matches(room, query);
@@ -108,16 +127,18 @@ export default class DriverChatTrayComponent extends Component {
     /** ต้องตอบ (unread) → กำลังวิ่งงาน (active order) → อื่นๆ; newest first inside each. */
     get groups() {
         const rooms = this.visibleRooms.map((room) => this.row(room));
-        if (this.isRecipientTab) {
-            return rooms.length ? [{ id: 'recipient', label: null, rooms: this.sortNewest(rooms) }] : [];
+        if (this.isRecipientTab || this.isStaffTab) {
+            return rooms.length ? [{ id: this.tab, label: null, rooms: this.sortNewest(rooms) }] : [];
         }
         const reply = rooms.filter((room) => room.unread > 0);
         const active = rooms.filter((room) => !(room.unread > 0) && room.order);
-        const other = rooms.filter((room) => !(room.unread > 0) && !room.order);
+        const other = rooms.filter((room) => !(room.unread > 0) && !room.order && room.kind !== 'staff');
+        const staff = rooms.filter((room) => !(room.unread > 0) && room.kind === 'staff');
         return [
             { id: 'reply', label: this.intl.t('ember-ui.components.driver-chat.groups.reply'), rooms: this.sortNewest(reply) },
             { id: 'active', label: this.intl.t('ember-ui.components.driver-chat.groups.active'), rooms: this.sortNewest(active) },
             { id: 'other', label: this.intl.t('ember-ui.components.driver-chat.groups.other'), rooms: this.sortNewest(other) },
+            { id: 'staff', label: this.intl.t('ember-ui.components.driver-chat.groups.staff'), rooms: this.sortNewest(staff) },
         ].filter((group) => group.rooms.length);
     }
 
@@ -126,8 +147,7 @@ export default class DriverChatTrayComponent extends Component {
     }
 
     get emptyText() {
-        const source = this.isRecipientTab ? this.driverChat.recipientRooms : this.driverChat.rooms;
-        return this.intl.t(source.length ? 'ember-ui.components.driver-chat.empty-filtered' : 'ember-ui.components.driver-chat.empty');
+        return this.intl.t(this.sourceRooms.length ? 'ember-ui.components.driver-chat.empty-filtered' : 'ember-ui.components.driver-chat.empty');
     }
 
     /** A list row's display values. */
@@ -137,13 +157,18 @@ export default class DriverChatTrayComponent extends Component {
             initials: initials(room.driver?.name ?? room.title),
             time: formatListTime(room.last_message?.created_at ?? room.last_activity_at, this.locale),
             highlight: room.unread > 0 || Boolean(room.order),
-            preview: this.preview(room.last_message),
+            staff: room.kind === 'staff',
+            membersText:
+                room.kind === 'staff'
+                    ? [this.intl.t('ember-ui.components.driver-chat.members', { count: (room.members?.length ?? 0) + 1 }), (room.members ?? []).join(', ')].filter(Boolean).join(' · ')
+                    : null,
+            preview: this.preview(room.last_message, room.kind),
             selected: room.id === this.selectedId,
         };
     }
 
     /** "ส่งรูป 1 รูป", "แชร์ตำแหน่ง", "กำลังแชร์ตำแหน่งสด · ถึงในอีก N นาที", "ออฟฟิศ: …" */
-    preview(message) {
+    preview(message, kind) {
         if (!message) return this.intl.t('ember-ui.components.driver-chat.preview.none');
         const t = (key, options) => this.intl.t(`ember-ui.components.driver-chat.preview.${key}`, options);
         let text;
@@ -166,6 +191,11 @@ export default class DriverChatTrayComponent extends Component {
             default:
                 text = message.text ?? '';
         }
+        if (kind === 'staff') {
+            if (message.sender_type === 'office') return `${t('you-prefix')} ${text}`;
+            const first = String(message.sender_name ?? '').split(/s+/)[0];
+            return first ? `${first}: ${text}` : text;
+        }
         if (message.sender_type === 'office') return `${t('office-prefix')} ${text}`;
         return text;
     }
@@ -186,6 +216,7 @@ export default class DriverChatTrayComponent extends Component {
         this.listen();
         this.driverChat.loadList();
         if (this.isRecipientTab) this.driverChat.loadRecipientRooms();
+        this.driverChat.loadStaffRooms();
     }
 
     @action close() {
@@ -198,6 +229,7 @@ export default class DriverChatTrayComponent extends Component {
     @action setTab(tab) {
         this.tab = tab;
         if (tab === 'recipient') this.driverChat.loadRecipientRooms();
+        if (tab === 'staff') this.driverChat.loadStaffRooms();
     }
 
     @action setQuery(event) {
@@ -213,7 +245,9 @@ export default class DriverChatTrayComponent extends Component {
     }
 
     @action retryList() {
-        this.isRecipientTab ? this.driverChat.loadRecipientRooms() : this.driverChat.loadList();
+        if (this.isRecipientTab) this.driverChat.loadRecipientRooms();
+        else if (this.isStaffTab) this.driverChat.loadStaffRooms();
+        else this.driverChat.loadList();
     }
 
     /** Narrow layout, and the panel's top = under the top bar (whatever height the layout gives it). */

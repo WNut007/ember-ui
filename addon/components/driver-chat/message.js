@@ -38,10 +38,12 @@ export default class DriverChatMessageComponent extends Component {
 
     /** "ออฟฟิศ · คุณแอน · 10:02" under the office's bubble. */
     get officeLine() {
+        if (this.args.room?.kind === 'staff') return [this.message.sender_name, this.time].filter(Boolean).join(' · ');
         return [this.intl.t('ember-ui.components.driver-chat.office'), this.message.sender_name, this.time].filter(Boolean).join(' · ');
     }
 
     get photoCaption() {
+        if (this.args.room?.kind === 'staff') return null;
         const stop = this.message.stop;
         const parts = [this.intl.t('ember-ui.components.driver-chat.photo-proof')];
         if (stop) parts.push(this.intl.t('ember-ui.components.driver-chat.stop-item', { number: stop.number ?? '-', name: stop.name ?? '' }).trim());

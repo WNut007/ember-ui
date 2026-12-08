@@ -21,6 +21,18 @@ class FetchStub extends Service {
     post(path, data = {}) {
         this.calls.push(['POST', path, data]);
         if (this.failPost && path.endsWith('/messages')) return Promise.reject(new Error('offline'));
+        if (path === 'chat-messages') {
+            return Promise.resolve({
+                chat_message: {
+                    id: 's_new',
+                    content: data.chat_message.content,
+                    sender_uuid: data.chat_message.sender_uuid,
+                    sender: { id: 'p_me', user_uuid: 'user_me', name: 'Me' },
+                    receipts: [],
+                    created_at: '2026-12-09T03:05:00Z',
+                },
+            });
+        }
         if (path.endsWith('/messages')) return Promise.resolve({ message: message('chat_message_new', 'office', { text: data.text }) });
         return Promise.resolve({ status: 'ok' });
     }
@@ -47,7 +59,36 @@ module('Unit | Service | driver-chat', function (hooks) {
             read_only: false,
             has_more: false,
         };
+        this.fetch.routes['chat-channels'] = {
+            chat_channels: [
+                {
+                    id: 'staff_1',
+                    name: 'Dispatch',
+                    unread_count: 3,
+                    participants: [
+                        { id: 'p_me', user_uuid: 'user_me', name: 'Me' },
+                        { id: 'p_ann', user_uuid: 'user_ann', name: 'Ann', is_online: true },
+                    ],
+                    meta: {},
+                },
+                { id: 'driver_room', name: 'Driver', unread_count: 5, participants: [], meta: { driver_chat: 'office' } },
+            ],
+        };
+        this.fetch.routes['chat-messages'] = {
+            chat_messages: [
+                { id: 's2', content: 'second', sender_uuid: 'p_ann', sender: { id: 'p_ann', user_uuid: 'user_ann', name: 'Ann' }, receipts: [], created_at: '2026-12-09T03:02:00Z' },
+                {
+                    id: 's1',
+                    content: 'first',
+                    sender_uuid: 'p_me',
+                    sender: { id: 'p_me', user_uuid: 'user_me', name: 'Me' },
+                    receipts: [{ participant_uuid: 'p_ann', read_at: '2026-12-09T03:01:00Z' }],
+                    created_at: '2026-12-09T03:00:00Z',
+                },
+            ],
+        };
         this.service = this.owner.lookup('service:driver-chat');
+        Object.defineProperty(this.service, 'meId', { get: () => 'user_me' });
     });
 
     hooks.afterEach(function () {
@@ -117,5 +158,40 @@ module('Unit | Service | driver-chat', function (hooks) {
             ['m0', 'm1']
         );
         assert.false(this.service.hasMore);
+    });
+
+    test('staff rooms: driver rooms filtered out, the badge counts unread rooms across every tab', async function (assert) {
+        await this.service.loadList();
+        await this.service.loadStaffRooms();
+        assert.deepEqual(
+            this.service.staffRooms.map((room) => room.id),
+            ['staff_1']
+        );
+        assert.deepEqual(this.service.staffRooms[0].members, ['Ann']);
+        assert.true(this.service.staffRooms[0].online);
+        assert.strictEqual(this.service.unreadRooms, 3, '2 driver rooms + 1 staff room');
+    });
+
+    test('a staff room: oldest first, who sent what, read by another member, receipts on open, text replies', async function (assert) {
+        await this.service.loadStaffRooms();
+        await this.service.openRoom('staff_1');
+        assert.deepEqual(
+            this.service.messages.map((item) => [item.id, item.sender_type]),
+            [
+                ['s1', 'office'],
+                ['s2', 'staff'],
+            ]
+        );
+        assert.ok(this.service.messages[0].read_by_driver_at, 'my message read by Ann');
+        assert.strictEqual(this.service.firstUnreadId, 's2');
+        const receipts = this.fetch.calls.filter(([method, path]) => method === 'POST' && path === 'chat-receipts');
+        assert.deepEqual(receipts[0]?.[2], { chat_receipt: { participant_uuid: 'p_me', chat_message_uuid: 's2' } });
+        this.service.send({ type: 'photo', file: null });
+        assert.strictEqual(this.service.messages.length, 2, 'staff rooms send text only');
+        this.service.send({ type: 'text', text: 'ok' });
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        const sent = this.fetch.calls.find(([method, path]) => method === 'POST' && path === 'chat-messages');
+        assert.deepEqual(sent?.[2], { chat_message: { chat_channel_uuid: 'staff_1', sender_uuid: 'p_me', content: 'ok' } });
+        assert.strictEqual(this.service.messages[this.service.messages.length - 1].id, 's_new');
     });
 });

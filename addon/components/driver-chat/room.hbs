@@ -5,12 +5,12 @@
         {{/if}}
         <span class="dc-avatar is-strong is-lg">
             {{this.initials}}
-            {{#if this.room.driver.online}}<span class="dc-online"></span>{{/if}}
+            {{#if (or this.room.driver.online this.room.online)}}<span class="dc-online"></span>{{/if}}
         </span>
         <div class="dc-room-who">
             <div class="dc-room-name">{{or this.room.driver.name this.room.title}}</div>
             <div class="dc-room-status">
-                <span class="dc-tag">{{t "ember-ui.components.driver-chat.driver-tag"}}</span>
+                <span class="dc-tag">{{if this.isStaff (t "ember-ui.components.driver-chat.staff-tag") (t "ember-ui.components.driver-chat.driver-tag")}}</span>
                 <span>{{this.statusLine}}</span>
             </div>
         </div>
@@ -38,9 +38,9 @@
         </div>
     {{/if}}
 
-    {{#unless this.isOffice}}
+    {{#if this.isRecipient}}
         <div class="dc-note" data-test-driver-chat-readonly>{{t "ember-ui.components.driver-chat.recipient-note"}}</div>
-    {{/unless}}
+    {{/if}}
 
     <div class="dc-messages" {{did-insert this.setupScroller}} {{did-update this.afterRender this.chat.messages}} {{on "scroll" this.onScroll}}>
         {{#if this.chat.loadingOlder}}
@@ -73,6 +73,7 @@
     </div>
 
     {{#unless this.readOnly}}
+        {{#if this.quickReplies.length}}
         <div class="dc-quick">
             {{#each this.quickReplies as |reply|}}
                 {{#if reply.call}}
@@ -82,6 +83,7 @@
                 {{/if}}
             {{/each}}
         </div>
+        {{/if}}
 
         {{#if this.pointOpen}}
             <form class="dc-point" {{on "submit" this.sendPoint}}>
@@ -94,6 +96,7 @@
         {{/if}}
 
         <div class="dc-composer">
+            {{#unless this.isStaff}}
             <label class="dc-icon-btn" aria-label={{t "ember-ui.components.driver-chat.attach"}} title={{t "ember-ui.components.driver-chat.attach"}}>
                 <PhIcon @name="paperclip" @size="18px" />
                 <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" data-test-driver-chat-file {{on "change" this.pickPhoto}} />
@@ -113,6 +116,7 @@
                     </button>
                 </dd.Content>
             </BasicDropdown>
+            {{/unless}}
             <textarea
                 rows="1"
                 class="dc-input"

@@ -85,7 +85,7 @@
                                         >
                                             <span class="dc-avatar {{if room.highlight 'is-strong'}}">
                                                 {{room.initials}}
-                                                {{#if room.driver.online}}<span class="dc-online" aria-label={{t "ember-ui.components.driver-chat.online"}}></span>{{/if}}
+                                                {{#if (or room.driver.online room.online)}}<span class="dc-online" aria-label={{t "ember-ui.components.driver-chat.online"}}></span>{{/if}}
                                             </span>
                                             <span class="dc-row-main">
                                                 <span class="dc-row-top">
@@ -93,6 +93,9 @@
                                                     <span class="dc-row-time {{if room.unread 'is-unread'}}">{{room.time}}</span>
                                                 </span>
                                                 <span class="dc-row-meta">
+                                                    {{#if room.staff}}
+                                                        <span class="dc-row-none">{{room.membersText}}</span>
+                                                    {{else}}
                                                     {{#if room.vehicle.plate}}<span>{{room.vehicle.plate}}</span>{{/if}}
                                                     {{#if room.order}}
                                                         {{#if room.vehicle.plate}}<span> · </span>{{/if}}<span>{{or room.order.tracking room.order.id}}</span>
@@ -100,6 +103,7 @@
                                                         <span>{{t "ember-ui.components.driver-chat.recipient-of" name=room.title stop=room.stop.name}}</span>
                                                     {{else}}
                                                         <span class="dc-row-none">{{t "ember-ui.components.driver-chat.no-job"}}</span>
+                                                    {{/if}}
                                                     {{/if}}
                                                 </span>
                                                 <span class="dc-row-bottom">

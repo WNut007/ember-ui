@@ -49,8 +49,16 @@ export default class DriverChatRoomComponent extends Component {
         return this.room.kind === 'office';
     }
 
+    get isStaff() {
+        return this.room.kind === 'staff';
+    }
+
+    get isRecipient() {
+        return this.room.kind === 'recipient';
+    }
+
     get readOnly() {
-        return !this.isOffice || this.chat.readOnly;
+        return this.isRecipient || this.chat.readOnly;
     }
 
     get initials() {
@@ -58,6 +66,17 @@ export default class DriverChatRoomComponent extends Component {
     }
 
     get statusLine() {
+        if (this.isStaff) {
+            const count = (this.room.members?.length ?? 0) + 1;
+            const online = (this.room.participants ?? []).filter((participant) => participant.is_online).length;
+            return [
+                this.intl.t('ember-ui.components.driver-chat.members', { count }),
+                (this.room.members ?? []).join(', '),
+                online ? this.intl.t('ember-ui.components.driver-chat.online-count', { count: online }) : null,
+            ]
+                .filter(Boolean)
+                .join(' · ');
+        }
         const driver = this.room.driver ?? {};
         const parts = [];
         if (this.room.vehicle?.plate) parts.push(this.room.vehicle.plate);
@@ -105,6 +124,7 @@ export default class DriverChatRoomComponent extends Component {
     }
 
     get quickReplies() {
+        if (this.isStaff) return [];
         return QUICK_REPLIES.filter((reply) => !reply.call || this.phone).map((reply) => ({
             ...reply,
             text: this.intl.t(`ember-ui.components.driver-chat.quick-replies.${reply.key}`),

@@ -14,7 +14,7 @@
                     <PhIcon @name="image" @size="28px" />
                 {{/if}}
             </button>
-            <div class="dc-photo-caption">{{this.photoCaption}}</div>
+            {{#if this.photoCaption}}<div class="dc-photo-caption">{{this.photoCaption}}</div>{{/if}}
             {{#if this.message.text}}<div class="dc-bubble">{{this.message.text}}</div>{{/if}}
         {{else if (or (eq this.type "location") (eq this.type "live_location"))}}
             <div class="dc-map-card {{if this.live.active 'is-live'}}" data-test-driver-chat-map-card>
