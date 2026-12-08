@@ -1,10 +1,15 @@
-<Select
-    @options={{this.options}}
-    @optionLabel={{this.optionLabel}}
-    @optionValue={{this.optionValue}}
-    @value={{this.value}}
-    @onSelect={{this.onChange}}
-    @placeholder={{this.placeholder}}
-    class="w-full form-input form-input-sm"
-    ...attributes
-/>
+{{! cc-review-1 leftovers: filter selects use the shared select (PowerSelect in the top layer), not a native <select>.
+    Clearable: clearing reports null, so the filter is dropped. }}
+<div class="sc-filter-select w-full" ...attributes>
+    <Layout::Settings::Select
+        @options={{this.options}}
+        @optionLabel={{this.optionLabel}}
+        @optionValue={{this.optionValue}}
+        @value={{this.value}}
+        @onSelect={{this.onChange}}
+        @placeholder={{this.placeholder}}
+        @allowClear={{true}}
+        @ariaLabel={{or this.placeholder @filter.label}}
+        @name={{@filter.param}}
+    />
+</div>

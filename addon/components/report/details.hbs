@@ -11,7 +11,7 @@
             </div>
             <div class="field-info-container">
                 <div class="field-name">{{t "ember-ui.components.report.details.date-created"}}</div>
-                <div class="field-value">{{@resource.createdAt}}</div>
+                <div class="field-value">{{n-a (format-table-date (or @resource.created_at @resource.createdAt))}}</div>
             </div>
             <div class="field-info-container col-span-2">
                 <div class="field-name">{{t "ember-ui.components.report.details.tags"}}</div>

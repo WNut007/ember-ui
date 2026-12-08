@@ -11,8 +11,9 @@ export default class LayoutSettingsSelectComponent extends Component {
         return [...(this.args.options ?? [])].map((option) => {
             if (option === null || typeof option !== 'object') return { value: option, label: String(option ?? '') };
             const value = optionValue ? get(option, optionValue) : option;
-            const label = optionLabel ? get(option, optionLabel) : (option.label ?? option.name ?? String(value));
-            return { value, label: String(label ?? ''), option };
+            const label = (optionLabel ? get(option, optionLabel) : null) ?? option.label ?? option.name ?? String(value ?? '');
+            // PowerSelect skips options with disabled: true
+            return { value, label: String(label ?? ''), option, disabled: option.disabled === true };
         });
     }
 

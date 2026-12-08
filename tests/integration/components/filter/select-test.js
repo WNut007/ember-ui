@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { render, fillIn, findAll, find } from '@ember/test-helpers';
+import { render, click, findAll, find } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import Service from '@ember/service';
 
@@ -10,6 +10,7 @@ const OPTIONS = [
     { label: 'Pending', value: 'pending' },
 ];
 
+// cc-review-1 leftovers: the filter select is the shared select (PowerSelect), never a native <select>
 module('Integration | Component | filter/select', function (hooks) {
     setupRenderingTest(hooks);
 
@@ -54,17 +55,28 @@ module('Integration | Component | filter/select', function (hooks) {
         />
     `;
 
-    function optionLabels() {
-        return findAll('option').map((option) => option.textContent.trim());
+    async function optionLabels() {
+        await click('.ember-power-select-trigger');
+        const labels = findAll('.ember-power-select-option').map((option) => option.textContent.trim());
+        await click('.ember-power-select-trigger');
+        return labels;
     }
+
+    test('it renders the shared select, not a native one', async function (assert) {
+        this.set('options', OPTIONS);
+
+        await render(TEMPLATE);
+
+        assert.dom('select').doesNotExist('no native select');
+        assert.dom('.sc-filter-select .ember-power-select-trigger').exists();
+    });
 
     test('it renders the supplied options', async function (assert) {
         this.set('options', OPTIONS);
 
         await render(TEMPLATE);
 
-        assert.true(optionLabels().includes('Active'));
-        assert.true(optionLabels().includes('Pending'));
+        assert.deepEqual(await optionLabels(), ['Active', 'Pending']);
         assert.deepEqual(requests, [], 'no request is made when options are supplied');
     });
 
@@ -73,15 +85,7 @@ module('Integration | Component | filter/select', function (hooks) {
 
         await render(TEMPLATE);
 
-        assert.strictEqual(optionLabels().filter((label) => label === 'Active').length, 0, 'nothing bogus is rendered');
-    });
-
-    test('it defaults the label and value keys', async function (assert) {
-        this.set('options', OPTIONS);
-
-        await render(TEMPLATE);
-
-        assert.true(optionLabels().includes('Active'), 'the default label key is used');
+        assert.false((await optionLabels()).includes('Active'), 'nothing bogus is rendered');
     });
 
     test('label and value keys can be overridden', async function (assert) {
@@ -91,7 +95,7 @@ module('Integration | Component | filter/select', function (hooks) {
 
         await render(TEMPLATE);
 
-        assert.true(optionLabels().includes('Active'));
+        assert.deepEqual(await optionLabels(), ['Active']);
     });
 
     test('the filter-prefixed key arguments are honoured as a fallback', async function (assert) {
@@ -101,16 +105,25 @@ module('Integration | Component | filter/select', function (hooks) {
 
         await render(TEMPLATE);
 
-        assert.true(optionLabels().includes('Active'));
+        assert.deepEqual(await optionLabels(), ['Active']);
     });
 
-    test('a placeholder is offered as the empty option', async function (assert) {
+    test('the current value shows its label', async function (assert) {
+        this.set('options', OPTIONS);
+        this.set('value', 'pending');
+
+        await render(TEMPLATE);
+
+        assert.dom('.ember-power-select-trigger').includesText('Pending');
+    });
+
+    test('a placeholder shows while nothing is chosen', async function (assert) {
         this.set('options', OPTIONS);
         this.set('placeholder', 'Any status');
 
         await render(TEMPLATE);
 
-        assert.true(optionLabels().includes('Any status'));
+        assert.dom('.ember-power-select-trigger').hasText('Any status');
     });
 
     test('the filter-prefixed placeholder is used when no plain placeholder is given', async function (assert) {
@@ -119,7 +132,7 @@ module('Integration | Component | filter/select', function (hooks) {
 
         await render(TEMPLATE);
 
-        assert.true(optionLabels().includes('Pick a status'));
+        assert.dom('.ember-power-select-trigger').hasText('Pick a status');
     });
 
     module('fetching options', function () {
@@ -130,7 +143,7 @@ module('Integration | Component | filter/select', function (hooks) {
 
             assert.strictEqual(requests.length, 1);
             assert.strictEqual(requests[0].uri, 'statuses');
-            assert.true(optionLabels().includes('Active'));
+            assert.deepEqual(await optionLabels(), ['Active', 'Pending']);
         });
 
         test('fetch params are merged into the request', async function (assert) {
@@ -150,8 +163,8 @@ module('Integration | Component | filter/select', function (hooks) {
 
             await render(TEMPLATE);
 
-            assert.ok(find('select'), 'the select still renders');
-            assert.strictEqual(optionLabels().filter((label) => label === 'Active').length, 0, 'no options are listed');
+            assert.ok(find('.ember-power-select-trigger'), 'the select still renders');
+            assert.false((await optionLabels()).includes('Active'), 'no options are listed');
         });
 
         test('no fetch uri means no request', async function (assert) {
@@ -167,10 +180,21 @@ module('Integration | Component | filter/select', function (hooks) {
         this.set('options', OPTIONS);
 
         await render(TEMPLATE);
-        await fillIn('select', 'pending');
+        await click('.ember-power-select-trigger');
+        await click(findAll('.ember-power-select-option')[1]);
 
         assert.deepEqual(changes, [[FILTER, 'pending']], 'the filter it belongs to travels with the selection');
-        assert.dom('select').hasValue('pending', 'and the select holds the new value');
+        assert.dom('.ember-power-select-trigger').includesText('Pending', 'and the select shows the new value');
+    });
+
+    test('clearing reports null so the filter is dropped', async function (assert) {
+        this.set('options', OPTIONS);
+        this.set('value', 'active');
+
+        await render(TEMPLATE);
+        await click('.ember-power-select-clear-btn');
+
+        assert.deepEqual(changes, [[FILTER, null]]);
     });
 
     test('choosing an option with no onChange handler is harmless', async function (assert) {
@@ -178,11 +202,10 @@ module('Integration | Component | filter/select', function (hooks) {
 
         await render(hbs`<Filter::Select @filter={{this.filter}} @options={{this.options}} />`);
 
-        assert.ok(find('select'), 'no handler is required to render');
+        await click('.ember-power-select-trigger');
+        await click(findAll('.ember-power-select-option')[0]);
 
-        await fillIn('select', 'active');
-
-        assert.dom('select').hasValue('active', 'and the selection is still kept');
+        assert.dom('.ember-power-select-trigger').includesText('Active', 'the selection is still kept');
         assert.deepEqual(changes, [], 'with nothing reported anywhere');
     });
 });
