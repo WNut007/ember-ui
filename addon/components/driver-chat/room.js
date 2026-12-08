@@ -238,6 +238,11 @@ export default class DriverChatRoomComponent extends Component {
         const text = this.text.trim();
         if (!text || this.readOnly) return;
         this.chat.send({ type: 'text', text });
+        this.clearComposer();
+    }
+
+    /** Empties the text box (the caption went with a photo / the text was sent) and follows the new message. */
+    clearComposer() {
         this.text = '';
         this.stickToBottom = true;
         if (this.textarea) {
@@ -266,8 +271,7 @@ export default class DriverChatRoomComponent extends Component {
             return;
         }
         this.chat.send({ type: 'photo', file, text: this.text.trim() || null });
-        this.text = '';
-        this.stickToBottom = true;
+        this.clearComposer();
     }
 
     @action sendStop(stop, dd) {

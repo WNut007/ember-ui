@@ -43,7 +43,8 @@ export default class DriverChatMessageComponent extends Component {
     }
 
     get photoCaption() {
-        if (this.args.room?.kind === 'staff') return null;
+        // proof photos are the driver's; the office's / staff photos have no caption
+        if (this.args.room?.kind === 'staff' || this.message.sender_type !== 'driver') return null;
         const stop = this.message.stop;
         const parts = [this.intl.t('ember-ui.components.driver-chat.photo-proof')];
         if (stop) parts.push(this.intl.t('ember-ui.components.driver-chat.stop-item', { number: stop.number ?? '-', name: stop.name ?? '' }).trim());
