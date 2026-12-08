@@ -323,7 +323,10 @@ body[data-theme] select.form-select,
 body[data-theme] select.form-input,
 body[data-theme] textarea.form-input,
 body[data-theme] .ember-power-select-trigger.form-input,
-body[data-theme] .ember-power-select-trigger.form-select {
+body[data-theme] .ember-power-select-trigger.form-select,
+/* the date + time field is a <div class="form-input"> around its text input: same surface as the other fields
+   (it kept the stock dark .form-input colours in Midnight) */
+body[data-theme] .ui-date-time-input.sc-dti.form-input {
     border: 1px solid var(--border-bright);
     border-radius: var(--radius);
     background-color: var(--surface);
@@ -347,7 +350,8 @@ body[data-theme] .next-view-section-subheader input.form-input {
 }
 
 body[data-theme] input.form-input::placeholder,
-body[data-theme] textarea.form-input::placeholder {
+body[data-theme] textarea.form-input::placeholder,
+body[data-theme] .sc-dti .sc-dti-text::placeholder {
     color: var(--text-muted);
     opacity: 1;
 }
@@ -357,7 +361,8 @@ body[data-theme] select.form-select:focus,
 body[data-theme] select.form-input:focus,
 body[data-theme] textarea.form-input:focus,
 body[data-theme] .ember-power-select-trigger:focus,
-body[data-theme] .ember-power-select-trigger--active {
+body[data-theme] .ember-power-select-trigger--active,
+body[data-theme] .ui-date-time-input.sc-dti.form-input:focus-within {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-bg);
     outline: none;
