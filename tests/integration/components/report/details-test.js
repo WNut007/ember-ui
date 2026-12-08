@@ -18,7 +18,8 @@ module('Integration | Component | report/details', function (hooks) {
         this.set('resource', {
             title: 'Quarterly deliveries',
             description: 'Completed orders per depot',
-            createdAt: '12 Mar 2026',
+            // a model's created_at is a Date; the drawer shows it in the shared table format (local time, 24h)
+            created_at: new Date(2026, 2, 12, 9, 30),
             tags: ['finance', 'quarterly'],
         });
     });
@@ -45,7 +46,7 @@ module('Integration | Component | report/details', function (hooks) {
         const [title, description, createdAt] = fieldValues();
         assert.strictEqual(title, 'Quarterly deliveries');
         assert.strictEqual(description, 'Completed orders per depot');
-        assert.strictEqual(createdAt, '12 Mar 2026');
+        assert.strictEqual(createdAt, '12 Mar 2026 09:30');
     });
 
     test('every tag is listed as a chip', async function (assert) {
