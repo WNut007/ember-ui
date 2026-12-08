@@ -92,9 +92,9 @@ function project(lat, lng, zoom) {
 
 /**
  * Tiles and point positions for a width × height card showing `points` ([{lat, lng, kind}]). The zoom is the
- * largest (≤ 16) that fits every point with `pad` px around them.
+ * largest (≤ 16) that fits every point with `padX` / `padY` px around them.
  */
-export function staticMap(points, width, height, { maxZoom = 16, minZoom = 3, pad = 28 } = {}) {
+export function staticMap(points, width, height, { maxZoom = 16, minZoom = 3, padX = 28, padY = 16 } = {}) {
     const valid = (points ?? []).filter((point) => point && Number.isFinite(Number(point.lat)) && Number.isFinite(Number(point.lng)));
     if (!valid.length) return null;
 
@@ -103,7 +103,7 @@ export function staticMap(points, width, height, { maxZoom = 16, minZoom = 3, pa
         const projected = valid.map((point) => project(Number(point.lat), Number(point.lng), zoom));
         const xs = projected.map((p) => p.x);
         const ys = projected.map((p) => p.y);
-        if (Math.max(...xs) - Math.min(...xs) <= width - pad * 2 && Math.max(...ys) - Math.min(...ys) <= height - pad * 2) break;
+        if (Math.max(...xs) - Math.min(...xs) <= width - padX * 2 && Math.max(...ys) - Math.min(...ys) <= height - padY * 2) break;
     }
 
     const projected = valid.map((point) => ({ ...point, ...project(Number(point.lat), Number(point.lng), zoom) }));

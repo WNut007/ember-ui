@@ -749,6 +749,7 @@ html[data-theme='midnight'] {
 
 .dc-map-tile {
     position: absolute;
+    filter: saturate(0.45) brightness(1.04);
     width: 256px;
     max-width: none;
     height: 256px;
@@ -761,8 +762,9 @@ html[data-theme='midnight'] {
 
 .dc-map-route line {
     stroke: var(--dc-orange);
-    stroke-dasharray: 5 4;
-    stroke-width: 2.5;
+    stroke-dasharray: 6 4;
+    stroke-linecap: round;
+    stroke-width: 3;
 }
 
 .dc-map-dot {
