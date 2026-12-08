@@ -603,6 +603,15 @@ body .sc-settings-row-control > .sc-settings-select {
     max-width: 100%;
 }
 
+/* the shared select's trigger (settings pages, Filter::Select in the filters panel, modals) on the theme tokens: the
+   PowerSelect trigger has no .form-input, so without this it keeps the default white fill in Midnight. Disabled
+   triggers keep the read-only look; toolbar triggers keep their own, more specific rule. */
+body[data-theme] .sc-settings-select-trigger:not([aria-disabled='true']) {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
 body .sc-unit-input {
     display: inline-flex;
     align-items: stretch;
