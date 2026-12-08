@@ -1,0 +1,143 @@
+<div class="dc-room" data-test-driver-chat-room={{this.room.id}}>
+    <header class="dc-room-head">
+        {{#if @narrow}}
+            <button type="button" class="dc-icon-btn" aria-label={{t "ember-ui.components.driver-chat.back"}} data-test-driver-chat-back {{on "click" @onBack}}><PhIcon @name="arrow-left" @size="18px" /></button>
+        {{/if}}
+        <span class="dc-avatar is-strong is-lg">
+            {{this.initials}}
+            {{#if this.room.driver.online}}<span class="dc-online"></span>{{/if}}
+        </span>
+        <div class="dc-room-who">
+            <div class="dc-room-name">{{or this.room.driver.name this.room.title}}</div>
+            <div class="dc-room-status">
+                <span class="dc-tag">{{t "ember-ui.components.driver-chat.driver-tag"}}</span>
+                <span>{{this.statusLine}}</span>
+            </div>
+        </div>
+        <div class="dc-room-actions">
+            {{#if this.room.driver.id}}
+                <button type="button" class="btn btn-ghost dc-ghost" data-test-driver-chat-map {{on "click" this.showOnMap}}><PhIcon @name="map-trifold" @size="16px" /><span>{{t "ember-ui.components.driver-chat.show-on-map"}}</span></button>
+            {{/if}}
+            {{#if this.room.order.id}}
+                <button type="button" class="btn btn-ghost dc-ghost" data-test-driver-chat-order {{on "click" this.openOrder}}><PhIcon @name="arrow-square-out" @size="16px" /><span>{{t "ember-ui.components.driver-chat.open-order"}}</span></button>
+            {{/if}}
+            <button type="button" class="dc-icon-btn" aria-label={{t "ember-ui.components.driver-chat.close"}} data-test-driver-chat-close {{on "click" @onClose}}><PhIcon @name="x" @size="18px" /></button>
+        </div>
+    </header>
+
+    {{#if this.order}}
+        <div class="dc-job" data-test-driver-chat-job>
+            <PhIcon @name="truck" @size="18px" />
+            <strong>{{or this.order.tracking this.order.id}}</strong>
+            <Badge @status={{this.order.status}} @hideStatusDot={{true}} />
+            {{#if this.order.stop_total}}
+                <span class="dc-job-stop">{{t "ember-ui.components.driver-chat.stop-of" index=this.order.stop_index total=this.order.stop_total}}{{#if this.order.stop_name}} · {{this.order.stop_name}}{{/if}}</span>
+                <span class="dc-progress" role="progressbar" aria-valuenow={{this.progress}} aria-valuemin="0" aria-valuemax="100"><span style={{this.progressStyle}}></span></span>
+            {{/if}}
+            {{#if this.eta}}<span class="dc-job-eta">{{t "ember-ui.components.driver-chat.eta" time=this.eta}}</span>{{/if}}
+        </div>
+    {{/if}}
+
+    {{#unless this.isOffice}}
+        <div class="dc-note" data-test-driver-chat-readonly>{{t "ember-ui.components.driver-chat.recipient-note"}}</div>
+    {{/unless}}
+
+    <div class="dc-messages" {{did-insert this.setupScroller}} {{did-update this.afterRender this.chat.messages}} {{on "scroll" this.onScroll}}>
+        {{#if this.chat.loadingOlder}}
+            <div class="dc-older"><PhIcon @name="circle-notch" @size="16px" class="dc-spin" /></div>
+        {{/if}}
+        {{#if this.chat.roomLoading}}
+            <div class="dc-skeleton-msgs" aria-busy="true"><i></i><i class="is-right"></i><i></i></div>
+        {{else if this.chat.roomError}}
+            <div class="dc-empty">
+                <PhIcon @name="warning-circle" @size="28px" />
+                <p>{{t "ember-ui.components.driver-chat.room-failed"}}</p>
+                <button type="button" class="btn btn-ghost dc-ghost" {{on "click" (fn this.chat.openRoom this.room.id)}}><PhIcon @name="arrow-clockwise" />{{t "ember-ui.components.driver-chat.retry"}}</button>
+            </div>
+        {{else if (not this.chat.messages.length)}}
+            <div class="dc-empty" data-test-driver-chat-no-messages>
+                <PhIcon @name="chat-circle-dots" @size="32px" />
+                <p>{{t "ember-ui.components.driver-chat.no-messages"}}</p>
+            </div>
+        {{else}}
+            {{#each this.items key="id" as |item|}}
+                {{#if (eq item.kind "day")}}
+                    <div class="dc-day"><span>{{item.label}}</span></div>
+                {{else if (eq item.kind "unread")}}
+                    <div class="dc-unread-divider" data-unread-divider><span>{{t "ember-ui.components.driver-chat.new-messages" count=item.count}}</span></div>
+                {{else}}
+                    <DriverChat::Message @message={{item.message}} @room={{this.room}} @onOpenPhoto={{this.openViewer}} @onRetry={{this.chat.retry}} />
+                {{/if}}
+            {{/each}}
+        {{/if}}
+    </div>
+
+    {{#unless this.readOnly}}
+        <div class="dc-quick">
+            {{#each this.quickReplies as |reply|}}
+                {{#if reply.call}}
+                    <a class="dc-chip" href={{reply.href}} data-test-driver-chat-call><PhIcon @name="phone" @size="14px" />{{reply.text}}</a>
+                {{else}}
+                    <button type="button" class="dc-chip" data-test-driver-chat-quick={{reply.key}} {{on "click" (fn this.quickReply reply)}}>{{reply.text}}</button>
+                {{/if}}
+            {{/each}}
+        </div>
+
+        {{#if this.pointOpen}}
+            <form class="dc-point" {{on "submit" this.sendPoint}}>
+                <PhIcon @name="map-pin" @size="16px" />
+                <input type="text" value={{this.pointText}} placeholder={{t "ember-ui.components.driver-chat.point-placeholder"}} aria-label={{t "ember-ui.components.driver-chat.point-placeholder"}} {{on "input" this.setPointText}} />
+                {{#if this.pointError}}<span class="dc-point-error">{{t "ember-ui.components.driver-chat.point-invalid"}}</span>{{/if}}
+                <button type="submit" class="btn btn-ghost dc-ghost">{{t "ember-ui.components.driver-chat.send-point"}}</button>
+                <button type="button" class="dc-icon-btn" aria-label={{t "ember-ui.components.driver-chat.cancel"}} {{on "click" this.cancelPoint}}><PhIcon @name="x" @size="16px" /></button>
+            </form>
+        {{/if}}
+
+        <div class="dc-composer">
+            <label class="dc-icon-btn" aria-label={{t "ember-ui.components.driver-chat.attach"}} title={{t "ember-ui.components.driver-chat.attach"}}>
+                <PhIcon @name="paperclip" @size="18px" />
+                <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" data-test-driver-chat-file {{on "change" this.pickPhoto}} />
+            </label>
+            <BasicDropdown @verticalPosition="above" @horizontalPosition="left" as |dd|>
+                <dd.Trigger class="dc-icon-btn" aria-label={{t "ember-ui.components.driver-chat.send-location"}} title={{t "ember-ui.components.driver-chat.send-location"}} data-test-driver-chat-location>
+                    <PhIcon @name="map-pin" @size="18px" />
+                </dd.Trigger>
+                <dd.Content class="dc-menu">
+                    {{#each this.pendingStops as |stop|}}
+                        <button type="button" class="dc-menu-item" {{on "click" (fn this.sendStop stop dd)}}>
+                            <PhIcon @name="map-pin" @size="14px" />{{t "ember-ui.components.driver-chat.stop-item" number=stop.number name=stop.name}}
+                        </button>
+                    {{/each}}
+                    <button type="button" class="dc-menu-item" {{on "click" (fn this.openPoint dd)}}>
+                        <PhIcon @name="map-trifold" @size="14px" />{{t "ember-ui.components.driver-chat.pick-point"}}
+                    </button>
+                </dd.Content>
+            </BasicDropdown>
+            <textarea
+                rows="1"
+                class="dc-input"
+                placeholder={{t "ember-ui.components.driver-chat.placeholder"}}
+                aria-label={{t "ember-ui.components.driver-chat.placeholder"}}
+                data-test-driver-chat-input
+                {{did-insert this.setupTextarea}}
+                {{on "input" this.onInput}}
+                {{on "keydown" this.onKeydown}}
+            >{{this.text}}</textarea>
+            {{#if this.speechSupported}}
+                <button type="button" class="dc-icon-btn {{if this.listening 'is-listening'}}" aria-pressed={{if this.listening "true" "false"}} aria-label={{t "ember-ui.components.driver-chat.mic"}} title={{t "ember-ui.components.driver-chat.mic"}} {{on "click" this.toggleMic}}>
+                    <PhIcon @name="microphone" @size="18px" />
+                </button>
+            {{/if}}
+            <button type="button" class="dc-send" disabled={{not this.canSend}} data-test-driver-chat-send {{on "click" this.sendText}}>
+                <PhIcon @name="paper-plane-right-fill" @size="16px" />{{t "ember-ui.components.driver-chat.send"}}
+            </button>
+        </div>
+    {{/unless}}
+
+    {{#if this.viewerUrl}}
+        <div class="dc-viewer" role="dialog" aria-label={{t "ember-ui.components.driver-chat.photo"}} data-test-driver-chat-viewer {{on "click" this.closeViewer}}>
+            <img src={{this.viewerUrl}} alt={{t "ember-ui.components.driver-chat.photo"}} />
+            <button type="button" class="dc-icon-btn dc-viewer-close" aria-label={{t "ember-ui.components.driver-chat.close"}} {{on "click" this.closeViewer}}><PhIcon @name="x" @size="20px" /></button>
+        </div>
+    {{/if}}
+</div>

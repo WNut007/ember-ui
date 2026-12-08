@@ -1,0 +1,74 @@
+{{#if this.isSystem}}
+    <div class="dc-system" data-test-driver-chat-message={{this.message.id}}><span>{{this.message.text}}</span><small>{{this.time}}</small></div>
+{{else}}
+    <div class="dc-msg {{if this.mine 'is-mine' 'is-theirs'}} {{if this.message.pending 'is-pending'}} {{if this.message.failed 'is-failed'}} dc-msg-{{this.type}}" data-test-driver-chat-message={{this.message.id}} data-sender={{this.message.sender_type}}>
+        {{#unless this.mine}}
+            <div class="dc-msg-author">{{this.authorLine}}</div>
+        {{/unless}}
+
+        {{#if (eq this.type "photo")}}
+            <button type="button" class="dc-photo" aria-label={{t "ember-ui.components.driver-chat.photo"}} {{on "click" (fn @onOpenPhoto this.message.photo_url)}} disabled={{not this.message.photo_url}}>
+                {{#if this.message.photo_url}}
+                    <img src={{this.message.photo_url}} alt={{t "ember-ui.components.driver-chat.photo"}} loading="lazy" />
+                {{else}}
+                    <PhIcon @name="image" @size="28px" />
+                {{/if}}
+            </button>
+            <div class="dc-photo-caption">{{this.photoCaption}}</div>
+            {{#if this.message.text}}<div class="dc-bubble">{{this.message.text}}</div>{{/if}}
+        {{else if (or (eq this.type "location") (eq this.type "live_location"))}}
+            <div class="dc-map-card {{if this.live.active 'is-live'}}" data-test-driver-chat-map-card>
+                {{#if this.map}}
+                    <a class="dc-map" href={{this.map.link}} target="_blank" rel="noopener noreferrer" aria-label={{t "ember-ui.components.driver-chat.open-map"}}>
+                        {{#each this.map.tiles as |tile|}}
+                            <img src={{tile.url}} alt="" class="dc-map-tile" style={{tile.style}} loading="lazy" referrerpolicy="no-referrer-when-downgrade" />
+                        {{/each}}
+                        {{#if this.map.route}}
+                            <svg class="dc-map-route" width={{this.map.width}} height={{this.map.height}} aria-hidden="true">
+                                <line x1={{this.map.route.x1}} y1={{this.map.route.y1}} x2={{this.map.route.x2}} y2={{this.map.route.y2}} />
+                            </svg>
+                        {{/if}}
+                        {{#each this.map.points as |point|}}
+                            {{#if (eq point.kind "stop")}}
+                                <span class="dc-map-stop" style={{point.style}}><PhIcon @name="map-pin" @size="18px" /><b>{{t "ember-ui.components.driver-chat.stop-short" number=point.label}}</b></span>
+                            {{else}}
+                                <span class="dc-map-dot {{if (eq point.kind 'driver') 'is-driver'}} {{unless this.live.active 'is-still'}}" style={{point.style}}></span>
+                            {{/if}}
+                        {{/each}}
+                        <span class="dc-map-attr">© OpenStreetMap</span>
+                    </a>
+                {{/if}}
+                <div class="dc-map-foot">
+                    {{#if this.live}}
+                        {{#if this.live.active}}<span class="dc-live-tag"><PhIcon @name="broadcast" @size="12px" />{{t "ember-ui.components.driver-chat.live"}}</span>{{/if}}
+                        <span>{{this.liveText}}</span>
+                    {{else}}
+                        <PhIcon @name="map-pin" @size="14px" />
+                        <span>{{#if this.message.stop}}{{t "ember-ui.components.driver-chat.stop-item" number=this.message.stop.number name=this.message.stop.name}}{{else}}{{t "ember-ui.components.driver-chat.location"}}{{/if}}</span>
+                    {{/if}}
+                </div>
+            </div>
+        {{else}}
+            <div class="dc-bubble">{{this.message.text}}</div>
+        {{/if}}
+
+        {{#if this.mine}}
+            <div class="dc-msg-foot">
+                {{#if this.message.failed}}
+                    <button type="button" class="dc-failed" data-test-driver-chat-retry {{on "click" (fn @onRetry this.message)}}>
+                        <PhIcon @name="warning-circle" @size="13px" />{{t "ember-ui.components.driver-chat.send-failed"}}
+                    </button>
+                {{else if this.message.pending}}
+                    <span class="dc-sending"><PhIcon @name="circle-notch" @size="12px" class="dc-spin" />{{t "ember-ui.components.driver-chat.sending"}}</span>
+                {{else}}
+                    <span>{{this.officeLine}}</span>
+                    {{#if this.message.read_by_driver_at}}
+                        <span class="dc-read" data-test-driver-chat-read><PhIcon @name="checks" @size="14px" />{{t "ember-ui.components.driver-chat.read"}}</span>
+                    {{else}}
+                        <span class="dc-sent"><PhIcon @name="check" @size="14px" /></span>
+                    {{/if}}
+                {{/if}}
+            </div>
+        {{/if}}
+    </div>
+{{/if}}

@@ -1,0 +1,134 @@
+<div class="next-user-button dc-tray" ...attributes>
+    <button
+        type="button"
+        class="dc-trigger {{if this.isOpen 'is-open'}}"
+        aria-label={{t "ember-ui.components.driver-chat.open"}}
+        aria-expanded={{if this.isOpen "true" "false"}}
+        data-test-driver-chat-trigger
+        {{on "click" this.toggle}}
+    >
+        <PhIcon @name="chat-circle-dots" @size="20px" />
+        {{#if this.badge}}
+            <span class="dc-badge dc-trigger-badge" data-test-driver-chat-badge>{{this.badge}}</span>
+        {{/if}}
+    </button>
+
+    {{#if this.isOpen}}
+        {{#in-element this.destination insertBefore=null}}
+            <div class="dc-scrim" role="presentation" style={{this.topStyle}} {{on "click" this.close}}></div>
+            <section class="dc-panel {{if this.narrow 'is-narrow'}}" style={{this.topStyle}} role="dialog" aria-modal="false" aria-label={{t "ember-ui.components.driver-chat.title"}} data-test-driver-chat-panel>
+                {{#if this.showList}}
+                    <div class="dc-list">
+                        <header class="dc-list-head">
+                            <div class="dc-list-title">
+                                <PhIcon @name="chat-circle-dots" @size="20px" />
+                                <h2>{{t "ember-ui.components.driver-chat.title"}}</h2>
+                                {{#if this.narrow}}
+                                    <button type="button" class="dc-icon-btn dc-list-close" aria-label={{t "ember-ui.components.driver-chat.close"}} {{on "click" this.close}}><PhIcon @name="x" @size="18px" /></button>
+                                {{/if}}
+                            </div>
+                            <p class="dc-list-sub" data-test-driver-chat-subtitle>{{this.subtitle}}</p>
+                            <label class="dc-search">
+                                <PhIcon @name="magnifying-glass" @size="16px" />
+                                <input
+                                    type="search"
+                                    value={{this.query}}
+                                    placeholder={{t "ember-ui.components.driver-chat.search"}}
+                                    aria-label={{t "ember-ui.components.driver-chat.search"}}
+                                    {{on "input" this.setQuery}}
+                                />
+                            </label>
+                            <div class="dc-tabs" role="tablist">
+                                {{#each this.tabs as |tab|}}
+                                    <button
+                                        type="button"
+                                        role="tab"
+                                        class="dc-tab {{if (eq tab.id this.tab) 'is-active'}}"
+                                        aria-selected={{if (eq tab.id this.tab) "true" "false"}}
+                                        data-test-driver-chat-tab={{tab.id}}
+                                        {{on "click" (fn this.setTab tab.id)}}
+                                    >
+                                        {{tab.label}}
+                                        {{#if tab.count}}<span class="dc-tab-count">{{tab.count}}</span>{{/if}}
+                                    </button>
+                                {{/each}}
+                            </div>
+                        </header>
+
+                        <div class="dc-list-body">
+                            {{#if this.loading}}
+                                <div class="dc-skeleton-list" aria-busy="true">
+                                    {{#each (array 1 2 3 4 5) as |n|}}
+                                        <div class="dc-skeleton-row" data-n={{n}}><span></span><div><i></i><i></i><i></i></div></div>
+                                    {{/each}}
+                                </div>
+                            {{else if this.failed}}
+                                <div class="dc-empty">
+                                    <PhIcon @name="warning-circle" @size="28px" />
+                                    <p>{{t "ember-ui.components.driver-chat.list-failed"}}</p>
+                                    <button type="button" class="btn btn-ghost dc-ghost" {{on "click" this.retryList}}><PhIcon @name="arrow-clockwise" />{{t "ember-ui.components.driver-chat.retry"}}</button>
+                                </div>
+                            {{else if this.isEmpty}}
+                                <div class="dc-empty" data-test-driver-chat-empty>
+                                    <PhIcon @name="chat-circle-dots" @size="32px" />
+                                    <p>{{this.emptyText}}</p>
+                                </div>
+                            {{else}}
+                                {{#each this.groups as |group|}}
+                                    {{#if group.label}}<div class="dc-group">{{group.label}}</div>{{/if}}
+                                    {{#each group.rooms as |room|}}
+                                        <button
+                                            type="button"
+                                            class="dc-row {{if room.selected 'is-selected'}}"
+                                            data-test-driver-chat-row={{room.id}}
+                                            {{on "click" (fn this.select room)}}
+                                        >
+                                            <span class="dc-avatar {{if room.highlight 'is-strong'}}">
+                                                {{room.initials}}
+                                                {{#if room.driver.online}}<span class="dc-online" aria-label={{t "ember-ui.components.driver-chat.online"}}></span>{{/if}}
+                                            </span>
+                                            <span class="dc-row-main">
+                                                <span class="dc-row-top">
+                                                    <span class="dc-row-name">{{or room.driver.name room.title}}</span>
+                                                    <span class="dc-row-time {{if room.unread 'is-unread'}}">{{room.time}}</span>
+                                                </span>
+                                                <span class="dc-row-meta">
+                                                    {{#if room.vehicle.plate}}<span>{{room.vehicle.plate}}</span>{{/if}}
+                                                    {{#if room.order}}
+                                                        {{#if room.vehicle.plate}}<span> · </span>{{/if}}<span>{{or room.order.tracking room.order.id}}</span>
+                                                    {{else if room.stop}}
+                                                        <span>{{t "ember-ui.components.driver-chat.recipient-of" name=room.title stop=room.stop.name}}</span>
+                                                    {{else}}
+                                                        <span class="dc-row-none">{{t "ember-ui.components.driver-chat.no-job"}}</span>
+                                                    {{/if}}
+                                                </span>
+                                                <span class="dc-row-bottom">
+                                                    <span class="dc-row-preview">{{room.preview}}</span>
+                                                    {{#if room.unread}}<span class="dc-badge" data-test-driver-chat-unread>{{room.unread}}</span>{{/if}}
+                                                </span>
+                                            </span>
+                                        </button>
+                                    {{/each}}
+                                {{/each}}
+                            {{/if}}
+                        </div>
+                    </div>
+                {{/if}}
+
+                {{#if this.showRoom}}
+                    {{#if this.selectedRoom}}
+                        <DriverChat::Room @room={{this.selectedRoom}} @narrow={{this.narrow}} @onBack={{this.back}} @onClose={{this.close}} />
+                    {{else}}
+                        <div class="dc-room dc-room-placeholder">
+                            <button type="button" class="dc-icon-btn dc-room-close" aria-label={{t "ember-ui.components.driver-chat.close"}} {{on "click" this.close}}><PhIcon @name="x" @size="18px" /></button>
+                            <div class="dc-empty">
+                                <PhIcon @name="chat-circle-dots" @size="36px" />
+                                <p>{{t "ember-ui.components.driver-chat.pick-room"}}</p>
+                            </div>
+                        </div>
+                    {{/if}}
+                {{/if}}
+            </section>
+        {{/in-element}}
+    {{/if}}
+</div>
