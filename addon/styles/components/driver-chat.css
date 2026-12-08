@@ -1002,3 +1002,18 @@ html[data-theme='midnight'] {
     background: rgb(255 255 255 / 12%);
     color: #fff;
 }
+
+/* the app's themed form-control rules style every textarea / input: keep the composer's inputs borderless inside their frame */
+body .dc-panel .dc-composer textarea.dc-input,
+body .dc-panel .dc-composer textarea.dc-input:focus,
+body[data-theme] .dc-panel .dc-composer textarea.dc-input,
+body[data-theme] .dc-panel .dc-composer textarea.dc-input:focus,
+body .dc-panel .dc-search input,
+body .dc-panel .dc-search input:focus,
+body .dc-panel .dc-point input,
+body .dc-panel .dc-point input:focus {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    box-shadow: none;
+}
