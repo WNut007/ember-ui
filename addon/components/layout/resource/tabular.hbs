@@ -35,7 +35,7 @@
         {{#if (safe-has this.table "selectedRows")}}
             <Layout::Resource::BulkActions @actions={{this.bulkActions}} @iconOnly={{@bulkActionIconOnly}} @buttonWrapperClass={{@bulkActionButtonClass}} />
         {{/if}}
-        <Layout::Resource::ActionButtons @buttons={{this.actionButtons}} @renderInPlace={{true}} />
+        <Layout::Resource::ActionButtons @buttons={{this.actionButtons}} />
         {{#if @onPressNew}}
             <Button @icon="plus" @iconPrefix="fas" @type="primary" @text={{t "common.new"}} class={{@newButtonClass}} @onClick={{@onPressNew}} />
         {{/if}}

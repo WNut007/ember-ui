@@ -1739,3 +1739,12 @@ body .sc-section-desc {
     font-size: 13px;
     color: var(--text-dim);
 }
+
+/* Round 2 K.47: a row brought into view (keyboard focus, scrollIntoView, selection) must land below the sticky table
+   header, not under it (seen on IAM → นโยบาย). */
+body .next-table-wrapper {
+    scroll-padding-top: 44px;
+}
+body .next-table-wrapper table tbody tr {
+    scroll-margin-top: 44px;
+}
