@@ -89,17 +89,30 @@ export default class DatePickerComponent extends Component {
         return (typeof root === 'string' ? document.querySelector(root) : root) || document.body;
     }
 
-    /** While the calendar is open in the top layer, scrolling the page or a modal body closes it (it does not follow). */
+    /**
+     * While the calendar is open in the top layer, scrolling the page or a modal body closes it (it does not follow),
+     * and Esc closes it as one layer: the key stops here, so the page / panel / modal below stays open.
+     */
     watchScroll(on) {
         if (on && !this.onScroll) {
             this.onScroll = (event) => {
                 const picker = this.airDatePickerRef;
                 if (picker?.visible && !picker.$datepicker.contains(event.target)) picker.hide();
             };
+            this.onEscape = (event) => {
+                const picker = this.airDatePickerRef;
+                if ((event.key !== 'Escape' && event.key !== 'Esc') || !picker?.visible) return;
+                event.preventDefault();
+                event.stopPropagation();
+                picker.hide();
+            };
             document.addEventListener('scroll', this.onScroll, true);
+            window.addEventListener('keydown', this.onEscape, true);
         } else if (!on && this.onScroll) {
             document.removeEventListener('scroll', this.onScroll, true);
+            window.removeEventListener('keydown', this.onEscape, true);
             this.onScroll = null;
+            this.onEscape = null;
         }
     }
 

@@ -221,6 +221,17 @@ export default class ModalsManagerService extends Service {
             if (modalOf() && !modal.options.isLoading) return close(modal);
         };
         options.holdWhileLoading = true;
+        // optional third button (e.g. order entry's close: [บันทึกร่าง] [กรอกต่อ] [ทิ้ง]): runs options.extra, then
+        // closes without the decline / confirm handlers
+        const extra = options.extra;
+        if (typeof extra === 'function') {
+            options.runExtra = () => {
+                const modal = modalOf();
+                if (!modal || modal.options.isLoading) return;
+                extra(this);
+                return this.done(modal.id, 'onExtraDone');
+            };
+        }
         options.decline = (manager, done) => {
             const modal = modalOf();
             if (modal?.options.isLoading) return;

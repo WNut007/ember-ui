@@ -1,7 +1,7 @@
 {{! The one confirm dialog (round 2 M.65, confirm.png): 440px, icon + short question + one line naming what is
     affected, X; 36px buttons bottom-right without a divider: the safe one (outline) has focus, the action is red only
     when destructive (@options.acceptButtonScheme "danger"), navy otherwise. Esc / X / backdrop = the safe action;
-    Enter presses the focused button only. While the action runs both buttons are disabled and it shows a spinner; a
+    Enter presses the focused button only. An optional extra button (@options.extraButtonText + extra) sits first. While the action runs both buttons are disabled and it shows a spinner; a
     failure keeps the dialog open with the error and "ลองใหม่". }}
 <Modal::Default @modalIsOpened={{@modalIsOpened}} @modalId={{@modalId}} @options={{@options}} @confirm={{@onConfirm}} @decline={{@onDecline}} as |options modal|>
     <div class="sc-confirm {{if this.isDanger 'is-danger'}}" role="alertdialog" aria-labelledby="sc-confirm-title-{{@modalId}}" data-test-confirm>
@@ -25,6 +25,12 @@
         <div class="sc-confirm-footer">
             <span class="sc-confirm-hint"><kbd>Esc</kbd> = {{this.safeText}}</span>
             <div class="sc-confirm-actions">
+                {{#if (and @options.extraButtonText @options.runExtra)}}
+                    <button type="button" class="sc-confirm-btn is-safe is-extra" disabled={{@options.isLoading}} {{on "click" @options.runExtra}} data-test-confirm-extra>
+                        {{#if @options.extraButtonIcon}}<PhIcon @name={{@options.extraButtonIcon}} @size="15" />{{/if}}
+                        <span>{{@options.extraButtonText}}</span>
+                    </button>
+                {{/if}}
                 {{#unless @options.hideDeclineButton}}
                     <button
                         type="button"

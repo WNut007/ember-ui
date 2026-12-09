@@ -20,6 +20,22 @@ module('Unit | Service | modals-manager', function (hooks) {
     module('shared confirm lifecycle', function () {
         const press = (manager) => manager.onClickConfirmWithDone(manager.getTopModal().id);
 
+        test('an extra button runs its handler and closes without confirm or decline (round 2 G)', function (assert) {
+            const ran = [];
+            this.manager.confirm({
+                title: 'Leave?',
+                extraButtonText: 'Save draft',
+                extra: () => ran.push('extra'),
+                confirm: () => ran.push('confirm'),
+                decline: () => ran.push('decline'),
+            });
+
+            this.manager.getTopModal().options.runExtra();
+
+            assert.deepEqual(ran, ['extra']);
+            assert.strictEqual(this.manager.modals.length, 0, 'closed');
+        });
+
         test('a handler that returns a plain value closes the dialog (the "ทิ้งการแก้ไข" bug)', function (assert) {
             let ran = 0;
             this.manager.confirm({ title: 'Discard?', confirm: () => ran++ });
