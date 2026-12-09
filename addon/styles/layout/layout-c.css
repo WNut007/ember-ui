@@ -340,13 +340,29 @@ body[data-theme] .ember-power-select-trigger.form-select:not(.form-input-sm):not
     min-height: 36px;
 }
 
+/* the shared compact size: inputs, selects and choice triggers (button.form-input-sm); a container may set
+   --sc-control-sm-h (the order entry item grid uses 36px) so every control in it gets the same height */
 body[data-theme] input.form-input.form-input-sm,
 body[data-theme] select.form-input-sm,
+body[data-theme] button.form-input.form-input-sm,
 body[data-theme] .next-sidebar input.form-input,
 body[data-theme] .next-view-section-subheader input.form-input {
-    height: 34px;
-    min-height: 34px;
+    height: var(--sc-control-sm-h, 34px);
+    min-height: var(--sc-control-sm-h, 34px);
     font-size: 14px;
+}
+body[data-theme] button.form-input.form-input-sm {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 0 8px;
+    line-height: 20px;
+    text-align: left;
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    color: var(--text);
 }
 
 body[data-theme] input.form-input::placeholder,
@@ -362,6 +378,8 @@ body[data-theme] select.form-input:focus,
 body[data-theme] textarea.form-input:focus,
 body[data-theme] .ember-power-select-trigger:focus,
 body[data-theme] .ember-power-select-trigger--active,
+body[data-theme] button.form-input.form-input-sm:focus-visible,
+body[data-theme] button.form-input.form-input-sm[aria-expanded='true'],
 body[data-theme] .ui-date-time-input.sc-dti.form-input:focus-within {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-bg);

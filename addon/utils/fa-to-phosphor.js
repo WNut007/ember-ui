@@ -5,6 +5,7 @@
 export const FA_TO_PHOSPHOR = {
     trash: 'trash',
     plus: 'plus',
+    'plus-bold': 'plus-bold',
     eye: 'eye',
     'triangle-exclamation': 'warning',
     pencil: 'pencil-simple',
