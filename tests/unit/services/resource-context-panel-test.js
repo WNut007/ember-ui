@@ -90,8 +90,8 @@ module('Unit | Service | resource-context-panel', function (hooks) {
         });
 
         test('generated ids are unique per overlay', function (assert) {
-            const first = this.service.open(contentOverlay());
-            const second = this.service.open(contentOverlay());
+            const first = this.service.open(contentOverlay({ stack: true }));
+            const second = this.service.open(contentOverlay({ stack: true }));
 
             assert.notStrictEqual(first, second);
             assert.strictEqual(this.service.overlays.length, 2);
@@ -922,5 +922,107 @@ module('Unit | Service | resource-context-panel', function (hooks) {
         assert.throws(() => service.open(), /Overlay definition is required/, 'with no argument');
         assert.throws(() => service.open(null), /Overlay definition is required/, 'and with an explicit null');
         assert.strictEqual(service.overlays.length, 0, 'nothing is left behind');
+    });
+});
+
+module('Unit | Service | resource-context-panel > one drawer (round 2 L)', function (hooks) {
+    setupTest(hooks);
+
+    hooks.beforeEach(function () {
+        this.owner.register(
+            'service:router',
+            class RouterStub extends Service {
+                on() {}
+                off() {}
+                transitionTo() {}
+            }
+        );
+        this.service = this.owner.lookup('service:resource-context-panel');
+    });
+
+    const record = (id, extra = {}) => ({ public_id: id, name: `Record ${id}`, ...extra });
+    const view = (id, extra = {}) => ({ registry: 'driver:details', driver: record(id), ...tabbedOverlay(), ...extra });
+
+    test('opening a second record reuses the one drawer: same id, new content, no second overlay', function (assert) {
+        const first = this.service.open(view('a'));
+        const second = this.service.open(view('b'));
+
+        assert.strictEqual(this.service.overlays.length, 1, 'one drawer');
+        assert.strictEqual(second, first, 'same overlay id (the shell stays mounted)');
+        assert.strictEqual(this.service.overlays[0].driver.public_id, 'b', 'shows the new record');
+        assert.notStrictEqual(this.service.overlays[0]._rev, undefined, 'content revision set (old content is destroyed)');
+    });
+
+    test('in-drawer navigation keeps up to 10 steps for "←"; back restores the record and its tab', function (assert) {
+        const id = this.service.open(view('a'));
+        this.service.setActiveTab(id, 'history');
+        this.service.open({ content: 'vehicle/details', vehicle: record('v1') });
+
+        assert.strictEqual(this.service.history.length, 1, 'one step back');
+        this.service.back();
+        assert.strictEqual(this.service.overlays[0].driver.public_id, 'a', 'back to the first record');
+        assert.strictEqual(this.service.getActiveTab(id), 'history', 'on the tab it was on');
+        assert.strictEqual(this.service.history.length, 0);
+
+        for (let i = 0; i < 14; i++) this.service.open({ content: 'vehicle/details', vehicle: record(`v${i}`) });
+        assert.strictEqual(this.service.history.length, 10, 'history is capped at 10');
+    });
+
+    test('a row click starts over (no back history) and keeps the tab for the same kind of drawer', function (assert) {
+        const id = this.service.open(view('a'));
+        this.service.open({ content: 'vehicle/details', vehicle: record('v1') });
+        this.service.open(view('a2'));
+        this.service.setActiveTab(id, 'history');
+
+        this.service.beginSwap('b');
+        assert.true(this.service.isSwapping, 'skeleton while the record loads');
+        this.service.open(view('b'));
+
+        assert.false(this.service.isSwapping);
+        assert.strictEqual(this.service.history.length, 0, 'a row click is not in-drawer navigation');
+        assert.strictEqual(this.service.getActiveTab(id), 'history', 'same type: the active tab stays');
+    });
+
+    test('rapid row clicks: only the record clicked last renders', function (assert) {
+        this.service.open(view('a'));
+        this.service.beginSwap('b');
+        this.service.beginSwap('c');
+
+        assert.strictEqual(this.service.open(view('b')), null, 'the late answer for b is dropped');
+        assert.strictEqual(this.service.overlays[0].driver.public_id, 'a');
+        this.service.open(view('c'));
+        assert.strictEqual(this.service.overlays[0].driver.public_id, 'c');
+    });
+
+    test('X closes everything in one click, history included', async function (assert) {
+        const id = this.service.open(view('a'));
+        this.service.open({ content: 'vehicle/details', vehicle: record('v1') });
+        await this.service.close(id);
+
+        assert.strictEqual(this.service.overlays.length, 0);
+        assert.strictEqual(this.service.history.length, 0);
+    });
+
+    test('a form is never replaced from inside it; stack: true and explicit ids still stack', function (assert) {
+        this.service.open({ content: 'driver/form', useDefaultSaveTask: true, driver: record('a') });
+        this.service.open({ content: 'place/form', place: record('p1') });
+        assert.strictEqual(this.service.overlays.length, 2, 'opened on top of the form, the form keeps what was typed');
+
+        this.service.open({ content: 'x', stack: true });
+        this.service.open({ id: 'explicit', content: 'y' });
+        assert.strictEqual(this.service.overlays.length, 4);
+    });
+
+    test('the replaced content onClose runs and hover cards are told the drawer opened', function (assert) {
+        let closed = 0;
+        let announced = 0;
+        const listener = () => announced++;
+        document.addEventListener('sc:drawer-open', listener);
+        this.service.open(view('a', { onClose: () => closed++ }));
+        this.service.open(view('b'));
+        document.removeEventListener('sc:drawer-open', listener);
+
+        assert.strictEqual(closed, 1, 'the old content was released');
+        assert.strictEqual(announced, 2, 'opened, then replaced');
     });
 });

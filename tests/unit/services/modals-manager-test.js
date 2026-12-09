@@ -666,8 +666,8 @@ module('Unit | Service | modals-manager', function (hooks) {
         });
 
         test('the ForModal loading aliases target a specific modal', function (assert) {
-            const first = open(this.manager);
-            open(this.manager);
+            const first = open(this.manager, { title: 'first' });
+            open(this.manager, { title: 'second' });
 
             this.manager.startLoadingForModal(first.id);
             assert.true(this.manager.getOptionForModal(first.id, 'isLoading'));
@@ -675,6 +675,20 @@ module('Unit | Service | modals-manager', function (hooks) {
 
             this.manager.stopLoadingForModal(first.id);
             assert.false(this.manager.getOptionForModal(first.id, 'isLoading'));
+        });
+    });
+
+    // round 2 L: never the same modal twice
+    module('no stacked duplicates', function () {
+        test('showing the same modal again returns the one already open', function (assert) {
+            const first = this.manager.show('modals/place-form', { title: 'New place' });
+            const again = this.manager.show('modals/place-form', { title: 'New place' });
+            assert.strictEqual(this.manager.modals.length, 1, 'not stacked');
+            assert.strictEqual(again, first, 'same promise');
+
+            this.manager.show('modals/place-form', { title: 'Edit place' });
+            this.manager.show('modals/place-form', { title: 'New place', allowDuplicate: true });
+            assert.strictEqual(this.manager.modals.length, 3, 'a different title, or allowDuplicate, still opens');
         });
     });
 

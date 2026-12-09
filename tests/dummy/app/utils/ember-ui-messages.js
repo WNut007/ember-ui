@@ -210,6 +210,8 @@ export default {
     "ember-ui.components.metadata-editor.key-required": "Key is required",
     "ember-ui.components.metadata-editor.key-format": "Must be snake_case (start with a letter, a-z0-9_)",
     "ember-ui.components.metadata-editor.key-unique": "Key must be unique",
+    "ember-ui.components.drawer.back": "Back",
+    "ember-ui.components.drawer.back-to": "Back to {title}",
     "ember-ui.components.confirm.cancel": "Cancel",
     "ember-ui.components.confirm.confirm": "Confirm",
     "ember-ui.components.confirm.retry": "Try again",

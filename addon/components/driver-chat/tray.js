@@ -14,6 +14,7 @@ export const NARROW_WIDTH = 1100;
 export default class DriverChatTrayComponent extends Component {
     @service driverChat;
     @service intl;
+    @service resourceContextPanel;
 
     @tracked isOpen = false;
     @tracked query = '';
@@ -29,6 +30,7 @@ export default class DriverChatTrayComponent extends Component {
     willDestroy() {
         super.willDestroy(...arguments);
         this.unlisten();
+        if (this.drawerListener) document.removeEventListener('sc:drawer-open', this.drawerListener);
     }
 
     get locale() {
@@ -193,7 +195,7 @@ export default class DriverChatTrayComponent extends Component {
         }
         if (kind === 'staff') {
             if (message.sender_type === 'office') return `${t('you-prefix')} ${text}`;
-            const first = String(message.sender_name ?? '').split(/s+/)[0];
+            const first = String(message.sender_name ?? '').split(/\s+/)[0];
             return first ? `${first}: ${text}` : text;
         }
         if (message.sender_type === 'office') return `${t('office-prefix')} ${text}`;
@@ -211,6 +213,13 @@ export default class DriverChatTrayComponent extends Component {
     }
 
     @action open() {
+        // round 2 L: one side panel at a time — the record drawer closes when the chat opens, and the chat closes
+        // when a drawer opens (sc:drawer-open)
+        this.resourceContextPanel?.closeAll?.();
+        if (typeof document !== 'undefined' && !this.drawerListener) {
+            this.drawerListener = () => this.isOpen && this.close();
+            document.addEventListener('sc:drawer-open', this.drawerListener);
+        }
         this.isOpen = true;
         this.measure();
         this.listen();
@@ -220,6 +229,10 @@ export default class DriverChatTrayComponent extends Component {
     }
 
     @action close() {
+        if (this.drawerListener) {
+            document.removeEventListener('sc:drawer-open', this.drawerListener);
+            this.drawerListener = null;
+        }
         this.isOpen = false;
         this.unlisten();
         // stop polling the room while the panel is closed

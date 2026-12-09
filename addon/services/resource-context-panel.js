@@ -39,6 +39,150 @@ export default class ResourceContextPanelService extends Service {
     #routeListeners = new Map();
 
     /**
+     * Round 2 L: ONE drawer. A record drawer opened while another is open replaces its content in place (same
+     * overlay id, so the panel shell stays mounted: no close / open animation). Opening from inside the drawer
+     * (order → driver → vehicle) keeps the previous content here for the "←" back button; a row click in a list
+     * starts over. Up to HISTORY_LIMIT entries.
+     * @type {Array<OverlayDefinition>}
+     */
+    @tracked history = [];
+
+    /** True between a row click (beginSwap) and the drawer it asked for: the drawer body shows a skeleton. */
+    @tracked isSwapping = false;
+
+    /** A row that opens a route instead of a drawer: the route change ends the wait (bound on the first swap). */
+    #onRouteChange = null;
+
+    #listenForRouteChange() {
+        if (this.#onRouteChange) return;
+        this.#onRouteChange = () => {
+            if (this.#pending) {
+                this.#pending = null;
+                this.isSwapping = false;
+            }
+        };
+        this.router?.on?.('routeDidChange', this.#onRouteChange);
+    }
+
+    static HISTORY_LIMIT = 10;
+    static SWAP_TIMEOUT = 20000;
+
+    /** The record key the last row click is waiting for; a late answer for an earlier click is dropped. */
+    #pending = null;
+    #revision = 0;
+
+    /**
+     * A row was clicked while a drawer is open: show the skeleton and remember which record the user wants, so
+     * only that one renders when several clicks are in flight. Without an open drawer nothing changes.
+     *
+     * @param {String|null} key the record's public_id / id (null: accept the next drawer, whatever it shows)
+     */
+    @action beginSwap(key = null) {
+        if (!this.#baseDrawer()) {
+            this.#pending = null;
+            this.isSwapping = false;
+            return;
+        }
+        this.#listenForRouteChange();
+        const started = Date.now();
+        this.#pending = { key: key === null || key === undefined ? null : String(key), started, fromRow: true };
+        this.isSwapping = true;
+        // a request that never answers must not leave the skeleton up
+        setTimeout(() => {
+            if (this.#pending?.started === started && !this.isDestroying && !this.isDestroyed) {
+                this.#pending = null;
+                this.isSwapping = false;
+            }
+        }, ResourceContextPanelService.SWAP_TIMEOUT);
+    }
+
+    /** Back to the previous drawer content (in-drawer navigation). */
+    @action back() {
+        const previous = this.history[this.history.length - 1];
+        const current = this.#baseDrawer();
+        if (!previous || !current) return;
+        this.history = this.history.slice(0, -1);
+        this.#replace(current, { ...previous }, { restoreTab: previous._tab ?? null });
+    }
+
+    /** The drawer that single-drawer opens reuse: the top-most overlay that was not opened as a stacked one. */
+    #baseDrawer() {
+        for (let i = this.overlays.length - 1; i >= 0; i--) {
+            if (this.overlays[i]._drawer) return this.overlays[i];
+        }
+        return null;
+    }
+
+    /** The record a definition shows (resource / model / any value that looks like a record). */
+    #definitionKey(definition) {
+        const candidates = [definition.resource, definition.model, ...Object.values(definition)];
+        for (const value of candidates) {
+            if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
+            const get = (k) => (typeof value.get === 'function' ? value.get(k) : value[k]);
+            const key = get('public_id') ?? get('id') ?? get('uuid');
+            if (key !== undefined && key !== null && key !== '') return String(key);
+        }
+        return null;
+    }
+
+    /** A drawer holding an edit / create form (it has a save task or a form component). */
+    #isForm(definition) {
+        return Boolean(definition.saveTask || definition.useDefaultSaveTask || (typeof definition.content === 'string' && /(^|\/)form$/.test(definition.content)));
+    }
+
+    /** Same kind of drawer (same registry / content / header): the active tab carries over. */
+    #sameKind(a, b) {
+        if (!a || !b) return false;
+        if (a.registry && b.registry) return a.registry === b.registry;
+        return (a.content ?? null) === (b.content ?? null) && (a.header ?? null) === (b.header ?? null);
+    }
+
+    /** Puts `definition` in the place of `current` (keeps the overlay id). */
+    /** Hover cards (and anything else floating over the list) close when the drawer opens or changes. */
+    #announce() {
+        if (typeof document !== 'undefined') document.dispatchEvent(new CustomEvent('sc:drawer-open'));
+    }
+
+    #replace(current, definition, { restoreTab = null } = {}) {
+        const index = this.overlays.findIndex((overlay) => overlay.id === current.id);
+        if (index === -1) return null;
+        this.#announce();
+
+        // the replaced content's own close hook still runs (it may stop polling, release a record, …)
+        if (typeof current.onClose === 'function' && current.onClose !== definition.onClose) {
+            try {
+                current.onClose({ model: current.model, close: () => {} });
+            } catch {
+                // a failing hook of the old content must not block the new one
+            }
+        }
+
+        const previousTab = this.activeTabs[current.id];
+        const next = { ...definition, id: current.id, _drawer: true, _rev: ++this.#revision };
+        if (!next.size) next.size = 'sm';
+
+        const tabs = { ...this.activeTabs };
+        if (next.tabs && next.tabs.length > 0) {
+            const keys = next.tabs.map((tab) => tab.key ?? tab.id);
+            let tab = definition.initialTab ?? null;
+            if (!tab && restoreTab && keys.includes(restoreTab)) tab = restoreTab;
+            if (!tab && this.#sameKind(current, definition) && previousTab && keys.includes(previousTab)) tab = previousTab;
+            tabs[current.id] = tab ?? next.tabs[0].key;
+        } else {
+            delete tabs[current.id];
+        }
+        this.activeTabs = tabs;
+        this.overlays = [...this.overlays.slice(0, index), next, ...this.overlays.slice(index + 1)];
+
+        if (next.closeOnTransition === true) this.#registerCloseOnTransition(next);
+        if (next.routeSync) this.#syncToRoute(next);
+        if (next.onOpen) {
+            next.onOpen({ resource: next.resource ?? next.model, model: next.resource ?? next.model, close: () => this.close(next.id) });
+        }
+        return next.id;
+    }
+
+    /**
      * Opens a new overlay panel with the given definition.
      *
      * @method open
@@ -49,6 +193,41 @@ export default class ResourceContextPanelService extends Service {
         // Validate first: the checks below dereference `definition`, so a missing one used to die
         // with a TypeError before ever reaching `#validateDefinition`'s own error.
         this.#validateDefinition(definition);
+
+        // Round 2 L: one drawer. A definition without its own id (every record drawer, form and quick panel in the
+        // app) reuses the open drawer; `stack: true` or an explicit id still stacks a second overlay.
+        const single = !definition.id && definition.stack !== true;
+        const pending = this.#pending;
+        if (single && pending) {
+            const key = this.#definitionKey(definition);
+            // rapid row clicks: only the record clicked last may render
+            if (pending.key !== null && key !== null && key !== pending.key) return null;
+        }
+        let drawer = single ? this.#baseDrawer() : null;
+        // never replace a form from inside it (what was typed would be lost): stack on top as before. A row click
+        // reaches here only after the table closed the form through its own Cancel (unsaved-changes guard).
+        if (drawer && !pending?.fromRow && this.#isForm(drawer)) drawer = null;
+        if (drawer) {
+            const fromRow = !!pending?.fromRow;
+            this.#pending = null;
+            this.isSwapping = false;
+            if (fromRow) {
+                // a row click in a list starts the drawer over
+                this.history = [];
+            } else {
+                // opened from inside the drawer: "←" goes back here
+                const entry = { ...drawer, _tab: this.activeTabs[drawer.id] ?? null };
+                this.history = [...this.history, entry].slice(-ResourceContextPanelService.HISTORY_LIMIT);
+            }
+            return this.#replace(drawer, definition);
+        }
+        this.#pending = null;
+        this.isSwapping = false;
+        if (single) {
+            definition._drawer = true;
+            definition._rev = ++this.#revision;
+            this.history = [];
+        }
 
         // Generate ID if not provided
         if (!definition.id) {
@@ -73,6 +252,8 @@ export default class ResourceContextPanelService extends Service {
                 [definition.id]: initialTab,
             };
         }
+
+        this.#announce();
 
         // Add to overlay stack
         this.overlays = [...this.overlays, definition];
@@ -155,6 +336,13 @@ export default class ResourceContextPanelService extends Service {
         // Remove from overlay stack
         this.overlays = [...this.overlays.slice(0, overlayIndex), ...this.overlays.slice(overlayIndex + 1)];
 
+        // X / Esc on the drawer closes it in one click: its back history goes with it (round 2 L)
+        if (overlayToClose._drawer) {
+            this.history = [];
+            this.#pending = null;
+            this.isSwapping = false;
+        }
+
         // Clean up active tab tracking
         const { [overlayToClose.id]: removedTab, ...remainingTabs } = this.activeTabs;
         this.activeTabs = remainingTabs;
@@ -177,6 +365,9 @@ export default class ResourceContextPanelService extends Service {
     @action async closeAll() {
         // Close overlays in reverse order (top to bottom)
         const overlaysToClose = [...this.overlays].reverse();
+        this.history = [];
+        this.#pending = null;
+        this.isSwapping = false;
 
         for (const overlay of overlaysToClose) {
             await this.close(overlay.id);
@@ -324,6 +515,7 @@ export default class ResourceContextPanelService extends Service {
     willDestroy() {
         super.willDestroy(...arguments);
         this.#unbindAllCloseOnTransition();
+        if (this.#onRouteChange) this.router?.off?.('routeDidChange', this.#onRouteChange);
     }
 
     /**

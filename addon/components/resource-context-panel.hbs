@@ -1,4 +1,6 @@
-{{#each this.computedOverlays as |overlay|}}
+{{! Round 2 L: keyed by id, so the one drawer's shell stays mounted when its content is replaced (no close / open
+    animation); the content inside is keyed by its revision, so the old content (maps, players, polling) is destroyed. }}
+{{#each this.computedOverlays key="id" as |overlay|}}
     <Layout::Resource::Panel
         @resource={{overlay.model}}
         @headerTitle={{overlay.title}}
@@ -32,7 +34,16 @@
         @titleWrapperClass={{overlay.titleWrapperClass}}
         @titleClass={{overlay.titleClass}}
         @actionsWrapperClass={{overlay.actionsWrapperClass}}
+        @onBack={{if overlay.canGoBack this.back}}
+        @backLabel={{overlay.backLabel}}
+        data-drawer-rev={{overlay._rev}}
     >
+        {{#if overlay.isLoading}}
+            <div class="resource-context-panel-skeleton" data-test-drawer-skeleton>
+                <Skeleton::Form />
+            </div>
+        {{else}}
+        {{#each (array overlay._rev) key="@identity"}}
         {{#if overlay.computedTabs}}
             <div class="resource-context-panel-tabs {{overlay.tabWrapperClass}}">
                 <TabNavigation
@@ -62,6 +73,8 @@
             <div class="resource-context-panel-footer {{overlay.panelFooterClass}}">
                 {{component overlay.footer overlay=overlay resource=overlay.resource model=overlay.resource close=(fn this.closeOverlay overlay.id) class=overlay.footerClass}}
             </div>
+        {{/if}}
+        {{/each}}
         {{/if}}
     </Layout::Resource::Panel>
 {{/each}}

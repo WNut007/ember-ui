@@ -98,14 +98,19 @@ export default class TableComponent extends Component {
         const open = this.primaryRowAction;
         if (!open || !row) return;
         if (this.isRowOpen(row)) return;
-        // an edit form open on another row closes through its own Cancel first (its unsaved-changes guard asks)
-        if (this.openRow && !(await closeOpenEditForm(document))) return;
-        // a context-panel drawer of another row of this list is swapped, not stacked
         const panel = this.lookupService('resource-context-panel');
-        const rowKeys = new Set(this.rows.map((item) => String(rowKey(item))));
-        for (const overlay of [...(panel?.overlays ?? [])]) {
-            const key = rowKey(overlay?.resource ?? overlay?.model);
-            if (key !== null && rowKeys.has(String(key))) await panel.close(overlay.id);
+        // an open edit form closes through its own Cancel first (its unsaved-changes guard asks)
+        if ((this.openRow || panel?.overlays?.length) && !(await closeOpenEditForm(document))) return;
+        // round 2 L: the open drawer is reused — skeleton now, the clicked record when it arrives; a late answer
+        // for an earlier click is dropped
+        if (typeof panel?.beginSwap === 'function') {
+            panel.beginSwap(rowKey(row));
+        } else {
+            const rowKeys = new Set(this.rows.map((item) => String(rowKey(item))));
+            for (const overlay of [...(panel?.overlays ?? [])]) {
+                const key = rowKey(overlay?.resource ?? overlay?.model);
+                if (key !== null && rowKeys.has(String(key))) await panel.close(overlay.id);
+            }
         }
         open(row);
     }

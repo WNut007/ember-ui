@@ -25,6 +25,8 @@ export default class ResourceHoverCardComponent extends Component {
     anchor = null;
     timer = null;
     bound = [];
+    /** A click on the row (it opens the drawer) stops arming until the pointer leaves the row (round 2 L). */
+    suppressed = false;
 
     get armDelay() {
         return this.args.armDelay ?? 350;
@@ -79,6 +81,7 @@ export default class ResourceHoverCardComponent extends Component {
     @action teardown() {
         this.cancelTimer();
         this.unbind();
+        this.unlistenOthers();
     }
 
     willDestroy() {
@@ -112,6 +115,7 @@ export default class ResourceHoverCardComponent extends Component {
             ['focusin', this.onEnter],
             ['mouseleave', this.onLeave],
             ['focusout', this.onLeave],
+            ['click', this.onClick],
         ];
 
         pairs.forEach(([event, handler]) => this.target.addEventListener(event, handler));
@@ -135,11 +139,42 @@ export default class ResourceHoverCardComponent extends Component {
 
     @action onEnter() {
         this.cancelTimer();
+        if (this.suppressed) return;
         this.timer = later(this, this.arm, this.armDelay);
     }
 
-    @action onLeave() {
+    @action onLeave(event) {
         this.cancelTimer();
+        if (event?.type === 'mouseleave') this.suppressed = false;
+    }
+
+    @action onClick() {
+        this.cancelTimer();
+        this.suppressed = true;
+    }
+
+    /** Only one hover card at a time, and none once the drawer opens (round 2 L). */
+    listenOthers() {
+        if (typeof document === 'undefined' || this.listening) return;
+        document.addEventListener('sc:hover-card-arm', this.onOtherArm);
+        document.addEventListener('sc:drawer-open', this.onDrawerOpen);
+        this.listening = true;
+    }
+
+    unlistenOthers() {
+        if (typeof document === 'undefined' || !this.listening) return;
+        document.removeEventListener('sc:hover-card-arm', this.onOtherArm);
+        document.removeEventListener('sc:drawer-open', this.onDrawerOpen);
+        this.listening = false;
+    }
+
+    @action onOtherArm(event) {
+        if (event?.detail !== this && this.armed) this.disarm();
+    }
+
+    @action onDrawerOpen() {
+        this.suppressed = true;
+        if (this.armed) this.disarm();
     }
 
     @action arm() {
@@ -156,6 +191,8 @@ export default class ResourceHoverCardComponent extends Component {
         // here on; ours would only double up.
         this.unbind();
         this.armed = true;
+        this.listenOthers();
+        document.dispatchEvent(new CustomEvent('sc:hover-card-arm', { detail: this }));
     }
 
     /** Back to stage 0 once the popover has hidden. */
@@ -174,6 +211,7 @@ export default class ResourceHoverCardComponent extends Component {
         }
 
         this.armed = false;
+        this.unlistenOthers();
         this.bind();
     }
 }

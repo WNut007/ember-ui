@@ -12,6 +12,15 @@
     @maxResizeWidth={{@maxResizeWidth}}
     ...attributes
 >
+    {{! round 2 L: in-drawer navigation (order → driver → vehicle) goes back here; X / Esc still closes everything }}
+    {{#if @onBack}}
+        <div class="sc-drawer-back">
+            <button type="button" class="sc-drawer-back-btn" {{on "click" @onBack}} data-test-drawer-back>
+                <PhIcon @name="arrow-left" @size="14" />
+                <span class="truncate">{{if @backLabel (t "ember-ui.components.drawer.back-to" title=@backLabel) (t "ember-ui.components.drawer.back")}}</span>
+            </button>
+        </div>
+    {{/if}}
     {{#if @headerComponent}}
         {{! Invoked with angle brackets so `class` lands as an ATTRIBUTE. In the curly form it
             arrives as the `@class` argument, which a Glimmer component drops — losing both the

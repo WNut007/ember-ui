@@ -58,10 +58,19 @@ export default class ResourceContextPanelComponent extends Component {
      * @type {Array}
      */
     get computedOverlays() {
-        return this.resourceContextPanel.overlays.map((overlay) => {
+        const panel = this.resourceContextPanel;
+        const drawerId = [...panel.overlays].reverse().find((overlay) => overlay._drawer)?.id ?? null;
+        const history = panel.history ?? [];
+        const previous = history[history.length - 1] ?? null;
+        return panel.overlays.map((overlay) => {
             const resource = this.findResource(overlay);
+            const isDrawer = overlay.id === drawerId;
             return {
                 ...overlay,
+                // round 2 L: skeleton while a row click loads the next record; "←" after in-drawer navigation
+                isLoading: isDrawer && panel.isSwapping,
+                canGoBack: isDrawer && Boolean(previous),
+                backLabel: isDrawer && previous ? this.titleOf(previous) : null,
                 resource,
                 model: resource,
                 title: overlay.title ?? resource?.name ?? resource?.displayName,
@@ -105,6 +114,16 @@ export default class ResourceContextPanelComponent extends Component {
             if (isModel(v)) return v;
         }
         return overlay.resource ?? overlay.model ?? null;
+    }
+
+    /** What the "←" button names: the previous drawer's title or record name. */
+    titleOf(overlay) {
+        const resource = this.findResource(overlay) ?? Object.values(overlay).find((value) => value && typeof value === 'object' && !Array.isArray(value) && (value.name || value.displayName));
+        return overlay.title ?? resource?.name ?? resource?.displayName ?? resource?.public_id ?? null;
+    }
+
+    @action back() {
+        this.resourceContextPanel.back();
     }
 
     getResourceName(resource) {

@@ -107,6 +107,19 @@ export default class ModalsManagerService extends Service {
      */
     @action show(componentToRender, options) {
         const component = componentToRender;
+
+        // round 2 L: the same modal (same component, title and body) is never stacked on itself — a double click
+        // or a second trigger returns the one already open. `allowDuplicate: true` opts out.
+        if (!options?.allowDuplicate) {
+            const same = this.modals.find(
+                (open) =>
+                    open.isOpen &&
+                    open.componentToRender === component &&
+                    String(open.options?.title ?? '') === String(options?.title ?? '') &&
+                    String(open.options?.body ?? '') === String(options?.body ?? '')
+            );
+            if (same) return same.defer.promise;
+        }
         const opts = assign({}, this.defaultOptions, options, { _zIndex: 1060 + this.modals.length * 10 });
         const modalId = guidFor({}) + '-' + Date.now(); // Generate unique ID
         const modalDefer = defer();

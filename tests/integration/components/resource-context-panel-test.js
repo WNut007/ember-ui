@@ -6,6 +6,7 @@ import Service from '@ember/service';
 import { setComponentTemplate } from '@ember/component';
 import templateOnly from '@ember/component/template-only';
 import Model from '@ember-data/model';
+import Component from '@glimmer/component';
 
 module('Integration | Component | resource-context-panel', function (hooks) {
     setupRenderingTest(hooks);
@@ -496,5 +497,68 @@ module('Integration | Component | resource-context-panel', function (hooks) {
             assert.strictEqual(performed.length, 1, 'the supplied task runs instead');
             assert.deepEqual(panel.closed, [], 'and the default close never happens');
         });
+    });
+});
+
+/** Round 2 L with the real service: one drawer, content replaced in place, skeleton, "←". */
+module('Integration | Component | resource-context-panel > one drawer', function (hooks) {
+    setupRenderingTest(hooks);
+
+    hooks.beforeEach(function () {
+        const inits = (this.inits = []);
+        const destroys = (this.destroys = []);
+        class Probe extends Component {
+            constructor() {
+                super(...arguments);
+                this.label = this.args.overlay?.label;
+                inits.push(this.label);
+            }
+            willDestroy() {
+                super.willDestroy(...arguments);
+                destroys.push(this.label);
+            }
+        }
+        setComponentTemplate(hbs`<div data-test-probe>{{@overlay.label}}</div>`, Probe);
+        this.owner.register('component:drawer-probe', Probe);
+        this.service = this.owner.lookup('service:resource-context-panel');
+    });
+
+    test('a second record replaces the content in the same shell; the old content is destroyed', async function (assert) {
+        await render(hbs`<ResourceContextPanel />`);
+        this.service.open({ content: 'drawer-probe', label: 'A', place: { public_id: 'a', name: 'A' } });
+        await settled();
+        const shell = find('.next-content-overlay');
+
+        this.service.open({ content: 'drawer-probe', label: 'B', place: { public_id: 'b', name: 'B' } });
+        await settled();
+
+        assert.strictEqual(findAll('.next-content-overlay').length, 1, 'one drawer');
+        assert.strictEqual(find('.next-content-overlay'), shell, 'same element: no close / open');
+        assert.dom('[data-test-probe]').hasText('B');
+        assert.deepEqual(this.destroys, ['A'], 'the replaced content was torn down');
+    });
+
+    test('skeleton while a row click loads; "←" after in-drawer navigation goes back', async function (assert) {
+        await render(hbs`<ResourceContextPanel />`);
+        this.service.open({ content: 'drawer-probe', label: 'A', place: { public_id: 'a', name: 'Depot A' } });
+        await settled();
+
+        this.service.beginSwap('b');
+        await settled();
+        assert.dom('[data-test-drawer-skeleton]').exists('skeleton');
+        assert.dom('[data-test-probe]').doesNotExist();
+
+        this.service.open({ content: 'drawer-probe', label: 'B', place: { public_id: 'b', name: 'Depot B' } });
+        await settled();
+        assert.dom('[data-test-drawer-skeleton]').doesNotExist();
+        assert.dom('[data-test-drawer-back]').doesNotExist('a row click has no back step');
+
+        this.service.open({ content: 'drawer-probe', label: 'V', vehicle: { public_id: 'v', name: 'Truck' } });
+        await settled();
+        assert.dom('[data-test-drawer-back]').includesText('Depot B');
+
+        await click('[data-test-drawer-back]');
+        assert.dom('[data-test-probe]').hasText('B');
+        assert.dom('[data-test-drawer-back]').doesNotExist();
     });
 });
