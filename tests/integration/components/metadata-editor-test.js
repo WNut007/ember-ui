@@ -4,23 +4,21 @@ import { render, click, fillIn, findAll, find } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import Service from '@ember/service';
 
-// The table renders an empty-state row when there is no data, so data rows are
-// identified by having a key input rather than by position.
+// Data rows (the header row has no inputs; the empty state is not a row).
 function rows() {
-    return findAll('tbody tr').filter((row) => row.querySelector('td:first-child input'));
+    return findAll('.sc-meta-row:not(.is-head)');
 }
 
 function keyInputs() {
-    return rows().map((row) => row.querySelector('td:first-child input'));
+    return rows().map((row) => row.querySelector('[data-test-meta-key]'));
 }
 
 function buttonWithText(text) {
     return findAll('button').find((button) => button.textContent.trim().toLowerCase().includes(text));
 }
 
-// The preview button is icon-only, so it is located by its icon.
 function previewButton() {
-    return findAll('button').find((button) => button.querySelector('.fa-eye'));
+    return find('[data-test-meta-json]');
 }
 
 function filterInput() {
@@ -45,6 +43,11 @@ module('Integration | Component | metadata-editor', function (hooks) {
                 show(component, options) {
                     shown.push([component, options]);
                 }
+                // "ล้างทั้งหมด" asks first: the tests answer yes
+                confirm(options) {
+                    shown.push(['confirm', options]);
+                    return options.confirm();
+                }
             }
         );
     });
@@ -55,7 +58,7 @@ module('Integration | Component | metadata-editor', function (hooks) {
         await render(TEMPLATE);
 
         assert.strictEqual(rows().length, 0, 'no editable rows');
-        assert.dom(this.element).containsText('No metadata. Click Add to create one.');
+        assert.dom(this.element).containsText('No entries yet. Use "Add entry" to create one.');
         assert.dom(this.element).containsText('Key');
         assert.dom(this.element).containsText('Value');
     });
@@ -93,13 +96,11 @@ module('Integration | Component | metadata-editor', function (hooks) {
         assert.deepEqual(output.list, [1, 2]);
     });
 
-    // The template used to gate on {{#if @label}} and render @label directly, so the component's
-    // own `label` getter — and the 'Metadata' default it encodes — was never consulted. It reads
-    // {{this.label}} now, which is what makes that default reachable.
-    test('the heading falls back to Metadata when no label is supplied', async function (assert) {
+    test('no heading of its own unless a label is given (the panel around it has the title)', async function (assert) {
         await render(TEMPLATE);
 
-        assert.dom('h3').hasText('Metadata', 'the default the getter always encoded now applies');
+        assert.dom('h3').doesNotExist();
+        assert.dom('.sc-meta-desc').hasText('Free key–value data for linking with other systems');
     });
 
     test('an explicit label wins over the default', async function (assert) {
@@ -188,7 +189,7 @@ module('Integration | Component | metadata-editor', function (hooks) {
         this.set('value', { colour: 'red' });
 
         await render(TEMPLATE);
-        await fillIn(rows()[0].querySelector('td:nth-child(2) input'), 'blue');
+        await fillIn(rows()[0].querySelector('[data-test-meta-value]'), 'blue');
 
         assert.deepEqual(changes[changes.length - 1], { colour: 'blue' });
     });
@@ -197,7 +198,7 @@ module('Integration | Component | metadata-editor', function (hooks) {
         this.set('value', { count: 1 });
 
         await render(TEMPLATE);
-        await fillIn(rows()[0].querySelector('td:nth-child(2) input'), '42');
+        await fillIn(rows()[0].querySelector('[data-test-meta-value]'), '42');
 
         assert.strictEqual(changes[changes.length - 1].count, 42);
     });
@@ -206,7 +207,7 @@ module('Integration | Component | metadata-editor', function (hooks) {
         this.set('value', { count: 1 });
 
         await render(TEMPLATE);
-        await fillIn(rows()[0].querySelector('td:nth-child(2) input'), 'abc');
+        await fillIn(rows()[0].querySelector('[data-test-meta-value]'), 'abc');
 
         assert.strictEqual(changes[changes.length - 1].count, '');
     });
@@ -264,7 +265,7 @@ module('Integration | Component | metadata-editor', function (hooks) {
         this.set('value', { colour: 'red', count: 2 });
 
         await render(TEMPLATE);
-        const removeButton = rows()[0].querySelector('button');
+        const removeButton = rows()[0].querySelector('[data-test-meta-remove]');
         await click(removeButton);
 
         assert.strictEqual(rows().length, 1);
@@ -313,6 +314,41 @@ module('Integration | Component | metadata-editor', function (hooks) {
 
         assert.strictEqual(rows().length, 0);
         assert.deepEqual(changes[changes.length - 1], {});
+    });
+
+    test('clear all asks first in the shared confirm, red action, and can be kept', async function (assert) {
+        this.set('value', { colour: 'red', count: 2 });
+        this.owner.lookup('service:modals-manager').confirm = (options) => shown.push(['confirm', options]);
+
+        await render(TEMPLATE);
+        await click('[data-test-meta-clear]');
+
+        const [kind, options] = shown[shown.length - 1];
+        assert.strictEqual(kind, 'confirm');
+        assert.strictEqual(options.acceptButtonScheme, 'danger');
+        assert.strictEqual(options.body, '2 entries will be removed when you save.');
+        assert.strictEqual(rows().length, 2, 'nothing cleared before the answer');
+    });
+
+    test('a date value is a date row and stays YYYY-MM-DD', async function (assert) {
+        this.set('value', { due: '2026-12-09' });
+
+        await render(TEMPLATE);
+
+        assert.strictEqual(rows()[0].querySelector('select').value, 'date');
+        assert.dom('[data-test-meta-value]').hasAttribute('type', 'date');
+        await fillIn('[data-test-meta-value]', '2026-12-31');
+        assert.deepEqual(changes[changes.length - 1], { due: '2026-12-31' });
+    });
+
+    test('the toolbar has no filled red button; delete is an icon', async function (assert) {
+        this.set('value', { colour: 'red' });
+
+        await render(TEMPLATE);
+
+        assert.dom('.btn-danger').doesNotExist();
+        assert.dom('[data-test-meta-clear]').hasClass('is-ghost');
+        assert.dom('[data-test-meta-remove] svg').exists('trash icon');
     });
 
     test('clear all keeps preserved non-primitive data', async function (assert) {

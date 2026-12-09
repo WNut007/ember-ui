@@ -125,6 +125,24 @@ module('Integration | Component | money-input', function (hooks) {
             assert.strictEqual(input().value, '$0.00');
         });
 
+        test('@blankWhenEmpty: no value shows the placeholder, a value still formats, clearing reports null', async function (assert) {
+            const changes = [];
+            this.set('onChange', (value) => changes.push(value));
+            this.set('value', null);
+            await render(hbs`<MoneyInput @value={{this.value}} @currency="THB" @blankWhenEmpty={{true}} @onChange={{this.onChange}} placeholder="0.00" />`);
+
+            assert.strictEqual(input().value, '', 'no "฿0.00" for a missing value');
+            assert.strictEqual(input().getAttribute('placeholder'), '0.00');
+
+            this.set('value', 12500);
+            await render(hbs`<MoneyInput @value={{this.value}} @currency="THB" @blankWhenEmpty={{true}} @onChange={{this.onChange}} />`);
+            assert.true(input().value.includes('125'), 'a stored value formats as before');
+            assert.true(input().value.includes('฿'), 'baht symbol');
+
+            await triggerEvent(input(), 'autoNumeric:rawValueModified', { detail: { newRawValue: '' } });
+            assert.strictEqual(changes[changes.length - 1], null, 'cleared = null, not 0');
+        });
+
         test('the currency symbol is applied', async function (assert) {
             this.set('currency', 'GBP');
             this.set('value', 2500);

@@ -134,6 +134,7 @@ export default class LayoutSettingsFormComponent extends Component {
         transition.abort();
         manager.confirm({
             title: this.intl.t('common.unsaved-leave-title'),
+            acceptButtonScheme: 'danger',
             body: this.intl.t('common.unsaved-leave-body', { count: this.dirtyCount }),
             acceptButtonText: this.intl.t('common.discard-changes'),
             declineButtonText: this.intl.t('common.keep-editing'),

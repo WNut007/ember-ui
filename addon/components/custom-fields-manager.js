@@ -213,6 +213,7 @@ export default class CustomFieldsManagerComponent extends Component {
     @action deleteCustomField(customField, subject) {
         this.modalsManager.confirm({
             title: this.intl.t('ember-ui.js.components.custom-fields-manager.delete-this-custom-field'),
+            acceptButtonScheme: 'danger',
             body: this.intl.t('ember-ui.js.components.custom-fields-manager.once-this-custom-field-is-deleted'),
             acceptButtonText: this.intl.t('ember-ui.js.components.custom-fields-manager.delete'),
             confirm: async (modal) => {

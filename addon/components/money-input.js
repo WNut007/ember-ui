@@ -20,13 +20,16 @@ export default class MoneyInputComponent extends Component {
 
         let whois = this.currentUser.getOption('whois');
 
-        this.currency = this.args.currency ?? whois?.currency?.code ?? 'USD';
+        // the company's currency before the visitor's IP country (a Thai company abroad still works in THB)
+        this.currency = this.args.currency ?? this.currentUser.company?.currency ?? whois?.currency?.code ?? 'USD';
         this.currencyData = getCurrency(this.currency);
     }
 
     @action autoNumerize(element) {
         const { onCurrencyChange } = this.args;
         let currency = this.currencyData;
+        // @blankWhenEmpty: no value yet = an empty field (its placeholder shows) instead of "฿0.00"
+        const blank = this.args.blankWhenEmpty && (isNone(this.args.value) || this.args.value === '');
         let value = numbersOnly(this.args.value ?? 0);
 
         // CRITICAL: Conditional division based on currency precision
@@ -34,7 +37,9 @@ export default class MoneyInputComponent extends Component {
         // - Currencies without decimals (precision = 0): use as-is (stored in main unit)
         let amount = !currency.decimalSeparator ? value : value / 100;
 
-        this.autonumeric = new AutoNumeric(element, amount, this.getCurrencyFormatOptions(currency));
+        const options = this.getCurrencyFormatOptions(currency);
+        if (this.args.blankWhenEmpty) options.emptyInputBehavior = 'focus';
+        this.autonumeric = new AutoNumeric(element, blank ? null : amount, options);
 
         // Default the consumer's currency from ours, but after this render: {{did-insert}} runs
         // inside the render that already read @currency, and writing it back there is the
@@ -56,6 +61,10 @@ export default class MoneyInputComponent extends Component {
             if (typeof this.args.onChange === 'function') {
                 // Convert back to storage format
                 let rawValue = detail.newRawValue;
+                if (this.args.blankWhenEmpty && (rawValue === '' || isNone(rawValue))) {
+                    this.args.onChange(null, detail);
+                    return;
+                }
                 // For precision > 0: multiply by 100 to get cents
                 // For precision = 0: use as-is (main unit)
                 let storedValue = !currency.decimalSeparator ? rawValue : Math.round(rawValue * 100);

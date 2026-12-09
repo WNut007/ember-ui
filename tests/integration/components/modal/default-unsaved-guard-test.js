@@ -14,6 +14,9 @@ module('Integration | Component | modal/default unsaved-changes guard', function
     hooks.beforeEach(function () {
         this.declines = 0;
         this.set('decline', () => this.declines++);
+        // the question goes to the shared confirm (round 2 M.65); the test answers it
+        const asked = (this.asked = []);
+        Object.defineProperty(this.owner.lookup('service:modals-manager'), 'confirm', { value: (options) => asked.push(options), configurable: true });
     });
 
     test('an untouched form modal closes straight away', async function (assert) {
@@ -23,7 +26,7 @@ module('Integration | Component | modal/default unsaved-changes guard', function
         await click(buttonWithText('Cancel'));
 
         assert.strictEqual(this.declines, 1);
-        assert.dom('[data-test-modal-discard]').doesNotExist();
+        assert.strictEqual(this.asked.length, 0, 'nothing asked');
     });
 
     test('after typing, Cancel asks first; แก้ไขต่อ stays, ทิ้งการแก้ไข rolls back and closes', async function (assert) {
@@ -43,16 +46,19 @@ module('Integration | Component | modal/default unsaved-changes guard', function
 
         await click(buttonWithText('Cancel'));
         assert.strictEqual(this.declines, 0, 'not closed yet');
-        assert.dom('[data-test-modal-discard]').exists('the footer asks');
+        assert.strictEqual(this.asked.length, 1, 'the shared confirm asks');
+        assert.strictEqual(this.asked[0].acceptButtonScheme, 'danger', 'discard is the red action');
 
-        await click('[data-test-modal-discard-keep]');
-        assert.dom('[data-test-modal-discard]').doesNotExist();
-        assert.strictEqual(this.declines, 0);
+        await click(buttonWithText('Cancel'));
+        assert.strictEqual(this.asked.length, 1, 'no second dialog while one is open');
+
+        this.asked[0].decline();
+        assert.strictEqual(this.declines, 0, 'keep editing stays');
 
         await click('.flb--modal-header .close');
-        assert.dom('[data-test-modal-discard]').exists('the ✕ asks too');
+        assert.strictEqual(this.asked.length, 2, 'the ✕ asks too');
 
-        await click('[data-test-modal-discard-confirm]');
+        this.asked[1].confirm();
         assert.strictEqual(this.declines, 1, 'closed');
         assert.strictEqual(record.rolledBack, 1, 'the changed record is rolled back');
     });

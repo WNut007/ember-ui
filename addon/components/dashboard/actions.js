@@ -62,6 +62,7 @@ export default class DashboardActionsComponent extends Component {
 
         this.modalsManager.confirm({
             title: this.intl.t('component.dashboard.are-you-sure-you-want-delete-dashboard', { dashboardName: dashboard.name }),
+            acceptButtonScheme: 'danger',
             confirm: async (modal, done) => {
                 modal.startLoading();
                 await this.dashboard.deleteDashboard.perform(dashboard);

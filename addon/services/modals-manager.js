@@ -149,9 +149,73 @@ export default class ModalsManagerService extends Service {
 
         options = assign(options, {
             hideTitle: true,
+            hideFooterActions: true,
+            closeButton: false,
             modalClass,
         });
-        return this.show('modal/layouts/confirm', options);
+        return this.show('modal/layouts/confirm', this.#confirmLifecycle(options));
+    }
+
+    /**
+     * The shared confirm's action (round 2 M.65): spinner + both buttons disabled while it runs; success closes the
+     * dialog; a failure keeps it open with an inline error and "ลองใหม่". Handlers keep their signatures:
+     * - (modal, done) handlers close it themselves, as before;
+     * - any other handler: closes after it returns (or after its promise resolves). Before, a handler that returned
+     *   a plain value left the dialog open ("ทิ้งการแก้ไข" did not close).
+     * - a sync handler that started the loader itself (modal.startLoading) is managing the dialog: left alone.
+     * Esc / X / backdrop while the action runs do nothing.
+     */
+    #confirmLifecycle(options) {
+        const handler = options.confirm;
+        const decline = options.decline;
+        // show() copies the options into a new object, so the dialog is found by a marker
+        const marker = guidFor({});
+        options._confirmId = marker;
+        const modalOf = () => this.modals.find((m) => m.options._confirmId === marker) ?? null;
+        const close = (modal) => this.done(modal.id, 'onConfirm');
+        const fail = (modal, error) => {
+            this.setOption('isLoading', false, modal.id);
+            const message = error?.errors?.[0]?.detail ?? error?.errors?.[0] ?? error?.message;
+            this.setOption('confirmError', typeof message === 'string' && message ? message : this.intl.t('ember-ui.components.confirm.failed'), modal.id);
+        };
+        options.keepOpen = true;
+        options.confirm = (manager, done) => {
+            const modal = modalOf();
+            if (!modal || modal.options.isLoading) return;
+            this.setOption('confirmError', null, modal.id);
+            if (typeof handler !== 'function') return close(modal);
+            if (handler.length >= 2) return handler(manager, done);
+
+            this.setOption('isLoading', true, modal.id);
+            let result;
+            try {
+                // loading is ours until the handler returns: a sync handler that calls startLoading keeps the dialog
+                this.setOption('isLoading', false, modal.id);
+                result = handler(manager, done);
+            } catch (error) {
+                return fail(modal, error);
+            }
+            if (result && typeof result.then === 'function') {
+                this.setOption('isLoading', true, modal.id);
+                return result.then(
+                    (value) => {
+                        if (value === false) return fail(modal);
+                        return modalOf() && close(modal);
+                    },
+                    (error) => modalOf() && fail(modal, error)
+                );
+            }
+            if (modalOf() && !modal.options.isLoading) return close(modal);
+        };
+        options.holdWhileLoading = true;
+        options.decline = (manager, done) => {
+            const modal = modalOf();
+            if (modal?.options.isLoading) return;
+            const result = typeof decline === 'function' ? decline(manager, done) : null;
+            if (result && typeof result.then === 'function') return result.finally(() => done());
+            return done();
+        };
+        return options;
     }
 
     /**

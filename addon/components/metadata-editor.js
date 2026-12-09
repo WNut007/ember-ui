@@ -15,6 +15,11 @@ function coerceValue(value, targetType) {
         }
         case 'boolean':
             return Boolean(value);
+        case 'date': {
+            // stored as YYYY-MM-DD text (what <input type=date> gives); anything else is kept as typed
+            const text = value == null ? '' : String(value);
+            return /^\d{4}-\d{2}-\d{2}/.test(text) ? text.slice(0, 10) : text;
+        }
         case 'text':
         default:
             /* istanbul ignore next -- `value` cannot be nullish here: null entries are filtered out
@@ -76,6 +81,7 @@ class MetadataRow {
     #getValueType(value) {
         if (typeof value === 'number') return 'number';
         if (typeof value === 'boolean') return 'boolean';
+        if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) return 'date';
         return 'text';
     }
 }
@@ -95,7 +101,8 @@ export default class MetadataEditorComponent extends Component {
     }
 
     get label() {
-        return this.args.label ?? this.intl.t('ember-ui.js.components.metadata-editor.metadata');
+        // the section title ("ข้อมูลเพิ่มเติม") sits on the panel around it; a heading here only when asked for
+        return this.args.label ?? null;
     }
 
     get allowBoolean() {
@@ -222,9 +229,20 @@ export default class MetadataEditorComponent extends Component {
         this.filterText = event.target.value;
     }
 
+    /** "ล้างทั้งหมด" asks first (the shared confirm, red action) */
     @action clearAll() {
-        this.rows = [];
-        this.emitChange();
+        return this.modalsManager.confirm({
+            title: this.intl.t('ember-ui.components.metadata-editor.clear-all-title'),
+            body: this.intl.t('ember-ui.components.metadata-editor.clear-all-body', { count: this.rows.length }),
+            acceptButtonText: this.intl.t('ember-ui.components.metadata-editor.clear-all'),
+            acceptButtonScheme: 'danger',
+            acceptButtonIcon: 'trash',
+            declineButtonText: this.intl.t('ember-ui.components.metadata-editor.keep'),
+            confirm: () => {
+                this.rows = [];
+                this.emitChange();
+            },
+        });
     }
 
     @action preview() {
@@ -257,17 +275,17 @@ export default class MetadataEditorComponent extends Component {
 
     #validateKey(key, allKeys, currentId) {
         if (isEmpty(key)) {
-            return 'Key is required';
+            return this.intl.t('ember-ui.components.metadata-editor.key-required');
         }
 
         if (!/^[a-z][a-z0-9_]*$/.test(key)) {
-            return 'Must be snake_case (start with a letter, a-z0-9_)';
+            return this.intl.t('ember-ui.components.metadata-editor.key-format');
         }
 
         const duplicateExists = allKeys.some(({ key: otherKey, id }) => id !== currentId && otherKey === key);
 
         if (duplicateExists) {
-            return 'Key must be unique';
+            return this.intl.t('ember-ui.components.metadata-editor.key-unique');
         }
 
         return null;

@@ -1,0 +1,18 @@
+{{! A number in human units with a suffix (ชั่วโมง, กม.), stored in base units (seconds, metres): round 2 M.62.
+    @value base units · @factor base units per shown unit (3600, 1000) · @suffix · @decimals (default 2) · @onChange(base) }}
+<div class="sc-unit-amount {{if @disabled 'is-disabled'}}" data-test-unit-amount ...attributes>
+    <input
+        type="number"
+        inputmode="decimal"
+        min="0"
+        step="any"
+        class="form-input sc-unit-amount-input"
+        value={{this.shown}}
+        placeholder={{@placeholder}}
+        disabled={{@disabled}}
+        aria-label={{@label}}
+        {{on "input" this.onInput}}
+        data-test-unit-amount-input
+    />
+    <span class="sc-unit-amount-suffix">{{@suffix}}</span>
+</div>

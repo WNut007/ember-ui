@@ -506,3 +506,168 @@ body[data-theme='dark'] .flb--modal.flb--default-modal > .flb--modal-dialog > .f
 body[data-theme='light'] .flb--default-modal.flb-resource-modal > .flb--modal-dialog > .flb--modal-content > .flb--modal-footer {
     background-color: var(--surface);
 }
+
+/* ── the shared confirm (round 2 M.65, confirm.png): 440px centred, icon + question + one line, X, 36px buttons
+   bottom-right without a divider, safe = outline (focused), action = red only when destructive, navy otherwise ── */
+.flb--confirm-modal.flb--modal > .flb--modal-dialog {
+    width: 440px;
+    max-width: calc(100vw - 32px);
+    margin-left: auto;
+    margin-right: auto;
+}
+.flb--confirm-modal.flb--modal > .flb--modal-dialog > .flb--modal-content {
+    border-radius: 6px;
+    overflow: hidden;
+}
+.flb--confirm-modal.flb--modal > .flb--modal-dialog > .flb--modal-content > .flb--modal-header,
+.flb--confirm-modal.flb--modal > .flb--modal-dialog > .flb--modal-content > .flb--modal-footer {
+    display: none;
+}
+.flb--confirm-modal.flb--modal > .flb--modal-dialog > .flb--modal-content > .flb--modal-body,
+.flb--confirm-modal.flb--modal > .flb--modal-dialog > .flb--modal-content > .flb--modal-body > .modal-body-container {
+    padding: 0;
+}
+.sc-confirm {
+    padding: 20px 20px 16px;
+    background-color: var(--surface, #fff);
+    color: var(--text, #1c2530);
+}
+.sc-confirm-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+.sc-confirm-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    background-color: #eef1f5;
+    color: #13233a;
+}
+.sc-confirm.is-danger .sc-confirm-icon {
+    background-color: #fdecea;
+    color: #c0392b;
+}
+.sc-confirm-text {
+    flex: 1;
+    min-width: 0;
+}
+.sc-confirm-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+}
+.sc-confirm-body {
+    margin-top: 2px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-dim, #5b6674);
+}
+.sc-confirm-error {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #c0392b;
+}
+.sc-confirm-x {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    margin: -4px -6px 0 0;
+    border-radius: 4px;
+    color: var(--text-muted, #8a94a3);
+}
+.sc-confirm-x:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--text, #1c2530);
+}
+.sc-confirm-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+}
+.sc-confirm-hint {
+    font-size: 12px;
+    color: var(--text-muted, #8a94a3);
+    white-space: nowrap;
+}
+.sc-confirm-hint kbd {
+    display: inline-block;
+    padding: 0 4px;
+    border: 1px solid var(--border, #d6dbe1);
+    border-radius: 2px;
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 16px;
+}
+.sc-confirm-actions {
+    display: flex;
+    gap: 8px;
+}
+.sc-confirm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.sc-confirm-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+.sc-confirm-btn.is-safe {
+    border-color: var(--input-border, #cfd5dc);
+    background-color: #fff;
+    color: #13233a;
+}
+.sc-confirm-btn.is-safe:focus-visible,
+.sc-confirm-btn.is-safe:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(19, 35, 58, 0.18);
+}
+.sc-confirm-btn.is-primary {
+    background-color: #13233a;
+    color: #fff;
+}
+.sc-confirm-btn.is-danger {
+    background-color: #c0392b;
+    color: #fff;
+}
+.sc-confirm-btn.is-action:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.25);
+}
+.sc-confirm-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: sc-confirm-spin 0.7s linear infinite;
+}
+@keyframes sc-confirm-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+body[data-theme='dark'] .sc-confirm-btn.is-safe {
+    background-color: transparent;
+    color: var(--text, #e5e7eb);
+}
+body[data-theme='dark'] .sc-confirm-icon {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--text, #e5e7eb);
+}

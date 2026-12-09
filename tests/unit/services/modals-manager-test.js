@@ -16,6 +16,98 @@ module('Unit | Service | modals-manager', function (hooks) {
         return manager.getTopModal();
     }
 
+    // round 2 M.65: the shared confirm closes after its action, waits for it, and stays open on failure
+    module('shared confirm lifecycle', function () {
+        const press = (manager) => manager.onClickConfirmWithDone(manager.getTopModal().id);
+
+        test('a handler that returns a plain value closes the dialog (the "ทิ้งการแก้ไข" bug)', function (assert) {
+            let ran = 0;
+            this.manager.confirm({ title: 'Discard?', confirm: () => ran++ });
+
+            press(this.manager);
+
+            assert.strictEqual(ran, 1, 'the action ran');
+            assert.strictEqual(this.manager.modals.length, 0, 'and the dialog closed: no backdrop left');
+        });
+
+        test('a promise: loading while it runs, closes when it resolves', async function (assert) {
+            let resolve;
+            this.manager.confirm({ title: 'Delete?', confirm: () => new Promise((r) => (resolve = r)) });
+
+            press(this.manager);
+            assert.true(this.manager.getTopModal().options.isLoading, 'spinner + disabled buttons');
+
+            this.manager.onClickDeclineWithDone(this.manager.getTopModal().id);
+            assert.strictEqual(this.manager.modals.length, 1, 'Esc / X do nothing while it runs');
+
+            resolve();
+            await settled();
+            assert.strictEqual(this.manager.modals.length, 0);
+        });
+
+        test('a rejected promise keeps the dialog open with an inline error; retry works', async function (assert) {
+            let attempt = 0;
+            this.manager.confirm({
+                title: 'Delete?',
+                confirm: () => (++attempt === 1 ? Promise.reject(new Error('Server said no')) : Promise.resolve()),
+            });
+
+            press(this.manager);
+            await settled();
+            const modal = this.manager.getTopModal();
+            assert.ok(modal, 'still open');
+            assert.false(modal.options.isLoading);
+            assert.strictEqual(modal.options.confirmError, 'Server said no');
+
+            press(this.manager);
+            await settled();
+            assert.strictEqual(this.manager.modals.length, 0, 'the retry succeeded and closed it');
+        });
+
+        test('a throwing handler keeps it open with the error', function (assert) {
+            this.manager.confirm({
+                title: 'x',
+                confirm: () => {
+                    throw new Error('broken');
+                },
+            });
+
+            press(this.manager);
+
+            assert.strictEqual(this.manager.getTopModal().options.confirmError, 'broken');
+        });
+
+        test('(modal, done) handlers still close it themselves', function (assert) {
+            let doneFn;
+            this.manager.confirm({ title: 'x', confirm: (manager, done) => (doneFn = done) });
+
+            press(this.manager);
+            assert.strictEqual(this.manager.modals.length, 1, 'open until done');
+
+            doneFn();
+            assert.strictEqual(this.manager.modals.length, 0);
+        });
+
+        test('a sync handler that starts the loader itself is left managing the dialog', function (assert) {
+            this.manager.confirm({ title: 'x', confirm: (modal) => modal.startLoading() });
+
+            press(this.manager);
+
+            assert.strictEqual(this.manager.modals.length, 1);
+            assert.true(this.manager.getTopModal().options.isLoading);
+        });
+
+        test('declining runs the decline handler and closes', function (assert) {
+            let declined = 0;
+            this.manager.confirm({ title: 'x', decline: () => declined++ });
+
+            this.manager.onClickDeclineWithDone(this.manager.getTopModal().id);
+
+            assert.strictEqual(declined, 1);
+            assert.strictEqual(this.manager.modals.length, 0);
+        });
+    });
+
     module('stack basics', function () {
         test('it starts empty', function (assert) {
             assert.deepEqual(this.manager.modals, []);

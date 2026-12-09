@@ -170,6 +170,7 @@ export default class ChatWindowComponent extends Component {
         const isRemovingSelf = participant.id === this.sender.id;
         this.modalsManager.confirm({
             title: isRemovingSelf ? 'Are you sure you would like to leave this chat?' : `Are you sure you wish to remove this participant (${participant.name}) from the chat?`,
+            acceptButtonScheme: 'danger',
             body: isRemovingSelf
                 ? 'Once you leave this chat you will not be able to access this chat unless you are added as a participant again'
                 : 'Proceeding remove this participant from the chat.',
