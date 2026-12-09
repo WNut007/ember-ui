@@ -2,7 +2,7 @@ import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
 import { render, triggerEvent, waitUntil } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
-import installScTooltips, { positionTooltip } from 'dummy/utils/sc-tooltip';
+import installScTooltips, { positionTooltip, tooltipTextFor } from 'dummy/utils/sc-tooltip';
 
 module('Integration | Utility | sc-tooltip (chip tooltips)', function (hooks) {
     setupRenderingTest(hooks);
@@ -72,5 +72,15 @@ module('Integration | Utility | sc-tooltip (chip tooltips)', function (hooks) {
 
         assert.strictEqual(positionTooltip(tip, { ...rect, left: 900, right: 940 }, { width: 1000, height: 800 }), 'top', 'no room on the right');
         tip.remove();
+    });
+
+    test('a button whose menu is open has no tooltip; it comes back once the menu closes', function (assert) {
+        const button = document.createElement('button');
+        button.setAttribute('title', 'Send location');
+        button.setAttribute('aria-expanded', 'true');
+        assert.strictEqual(tooltipTextFor(button), '');
+        assert.notOk(button.hasAttribute('title'), 'no browser tooltip either');
+        button.setAttribute('aria-expanded', 'false');
+        assert.strictEqual(tooltipTextFor(button), 'Send location');
     });
 });

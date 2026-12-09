@@ -11,6 +11,14 @@ const TARGET = '[data-sc-tooltip], [data-sc-tooltip-overflow], button[title], a[
 
 export function tooltipTextFor(el) {
     if (!el) return '';
+    // a button whose menu is open (aria-expanded): the menu is showing, its tooltip would cover it
+    if (el.getAttribute('aria-expanded') === 'true') {
+        if (el.hasAttribute('title')) {
+            el.setAttribute('data-sc-tooltip', el.getAttribute('title'));
+            el.removeAttribute('title');
+        }
+        return '';
+    }
     // table text cells: the full text, only while it is cut off by the ellipsis
     if (el.hasAttribute('data-sc-tooltip-overflow') && !el.getAttribute('data-sc-tooltip')) {
         return el.scrollWidth > el.clientWidth + 1 ? (el.textContent || '').trim() : '';

@@ -187,24 +187,34 @@ html[data-theme='midnight'] {
     border-color: var(--dc-navy);
 }
 
+/* one row at any panel width: no wrap; scrolls sideways when it still does not fit */
 .dc-tabs {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+    flex-wrap: nowrap;
+    gap: 4px;
     margin-top: 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.dc-tabs::-webkit-scrollbar {
+    display: none;
 }
 
 .dc-tab {
     display: inline-flex;
-    gap: 6px;
+    gap: 4px;
     align-items: center;
-    height: 30px;
-    padding: 0 10px;
+    flex-shrink: 0;
+    height: 28px;
+    padding: 0 8px;
     border: 1px solid var(--border-bright);
     border-radius: 4px;
     background: var(--surface);
     color: var(--text);
-    font-size: 13px;
+    font-size: 12.5px;
+    white-space: nowrap;
 }
 
 .dc-tab.is-active {
@@ -945,6 +955,15 @@ html[data-theme='midnight'] {
     cursor: default;
 }
 
+/* portalled to the body wormhole: beat the app's transparent dropdown-content rule; sits above the panel (900) and
+   everything in the room; opaque with a shadow */
+body.fleetbase-console .ember-basic-dropdown-content.dc-menu,
+.dc-menu {
+    z-index: 1000;
+    background-color: var(--surface, #ffffff);
+    opacity: 1;
+}
+
 .dc-menu {
     min-width: 220px;
     max-width: 320px;
@@ -1016,4 +1035,9 @@ body .dc-panel .dc-point input:focus {
     outline: 0;
     background: transparent;
     box-shadow: none;
+}
+
+.dc-icon-btn.is-open {
+    background: var(--surface-3);
+    color: var(--text);
 }

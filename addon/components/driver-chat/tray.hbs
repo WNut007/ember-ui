@@ -85,7 +85,8 @@
                                         >
                                             <span class="dc-avatar {{if room.highlight 'is-strong'}}">
                                                 {{room.initials}}
-                                                {{#if (or room.driver.online room.online)}}<span class="dc-online" aria-label={{t "ember-ui.components.driver-chat.online"}}></span>{{/if}}
+                                                {{! the online dot is a 1:1 driver room thing; a staff group room has no single person to be online }}
+                                                {{#if (and (not room.staff) (or room.driver.online room.online))}}<span class="dc-online" aria-label={{t "ember-ui.components.driver-chat.online"}} data-test-driver-chat-online></span>{{/if}}
                                             </span>
                                             <span class="dc-row-main">
                                                 <span class="dc-row-top">

@@ -121,13 +121,15 @@ module('Integration | Component | driver-chat/tray', function (hooks) {
 
     test('the ทีมงาน tab lists staff rooms; unread staff rooms also need a reply under ทั้งหมด', async function (assert) {
         this.chat.staffRooms = [
-            { id: 'staff_a', kind: 'staff', title: 'Dispatch', members: ['Ann'], unread: 1, last_message: null, last_activity_at: NOW },
+            { id: 'staff_a', kind: 'staff', title: 'Dispatch', members: ['Ann'], online: 2, unread: 1, last_message: null, last_activity_at: NOW },
             { id: 'staff_b', kind: 'staff', title: 'Billing', members: ['Bee'], unread: 0, last_message: null, last_activity_at: NOW },
         ];
         await render(hbs`<DriverChat::Tray />`);
         await click('[data-test-driver-chat-trigger]');
         const rows = () => [...document.body.querySelectorAll('[data-test-driver-chat-row]')].map((row) => row.dataset.testDriverChatRow);
         assert.deepEqual(rows(), ['unread', 'staff_a', 'active', 'other', 'staff_b']);
+        assert.dom(document.body.querySelector('[data-test-driver-chat-row="unread"] [data-test-driver-chat-online]')).exists('online driver: dot');
+        assert.notOk(document.body.querySelector('[data-test-driver-chat-row="staff_a"] [data-test-driver-chat-online]'), 'a group room has no online dot');
         await click(document.body.querySelector('[data-test-driver-chat-tab="staff"]'));
         assert.deepEqual(rows().sort(), ['staff_a', 'staff_b']);
         await click(document.body.querySelector('[data-test-driver-chat-tab="active"]'));

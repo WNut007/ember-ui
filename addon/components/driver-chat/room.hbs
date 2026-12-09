@@ -5,7 +5,7 @@
         {{/if}}
         <span class="dc-avatar is-strong is-lg">
             {{this.initials}}
-            {{#if (or this.room.driver.online this.room.online)}}<span class="dc-online"></span>{{/if}}
+            {{#if (and (not this.isStaff) (or this.room.driver.online this.room.online))}}<span class="dc-online" data-test-driver-chat-room-online></span>{{/if}}
         </span>
         <div class="dc-room-who">
             <div class="dc-room-name">{{or this.room.driver.name this.room.title}}</div>
@@ -29,7 +29,8 @@
         <div class="dc-job" data-test-driver-chat-job>
             <PhIcon @name="truck" @size="18px" />
             <strong>{{or this.order.tracking this.order.id}}</strong>
-            <Badge @status={{this.order.status}} @hideStatusDot={{true}} />
+            {{! the same status tag as the order list cell / drawer header }}
+            <Badge @status={{this.order.status}} data-test-driver-chat-order-status />
             {{#if this.order.stop_total}}
                 <span class="dc-job-stop">{{t "ember-ui.components.driver-chat.stop-of" index=this.order.stop_index total=this.order.stop_total}}{{#if this.order.stop_name}} · {{this.order.stop_name}}{{/if}}</span>
                 <span class="dc-progress" role="progressbar" aria-valuenow={{this.progress}} aria-valuemin="0" aria-valuemax="100"><span style={{this.progressStyle}}></span></span>
@@ -102,10 +103,16 @@
                 <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" data-test-driver-chat-file {{on "change" this.pickPhoto}} />
             </label>
             <BasicDropdown @verticalPosition="above" @horizontalPosition="left" as |dd|>
-                <dd.Trigger class="dc-icon-btn" aria-label={{t "ember-ui.components.driver-chat.send-location"}} title={{t "ember-ui.components.driver-chat.send-location"}} data-test-driver-chat-location>
+                {{! no tooltip while its menu is open: sc-tooltip skips aria-expanded triggers }}
+                <dd.Trigger
+                    class="dc-icon-btn {{if dd.isOpen 'is-open'}}"
+                    aria-label={{t "ember-ui.components.driver-chat.send-location"}}
+                    title={{t "ember-ui.components.driver-chat.send-location"}}
+                    data-test-driver-chat-location
+                >
                     <PhIcon @name="map-pin" @size="18px" />
                 </dd.Trigger>
-                <dd.Content class="dc-menu">
+                <dd.Content class="dc-menu" data-test-driver-chat-location-menu>
                     {{#each this.pendingStops as |stop|}}
                         <button type="button" class="dc-menu-item" {{on "click" (fn this.sendStop stop dd)}}>
                             <PhIcon @name="map-pin" @size="14px" />{{t "ember-ui.components.driver-chat.stop-item" number=stop.number name=stop.name}}
