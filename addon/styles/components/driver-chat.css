@@ -191,7 +191,7 @@ html[data-theme='midnight'] {
 .dc-tabs {
     display: flex;
     flex-wrap: nowrap;
-    gap: 4px;
+    gap: 3px;
     margin-top: 10px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -204,16 +204,16 @@ html[data-theme='midnight'] {
 
 .dc-tab {
     display: inline-flex;
-    gap: 4px;
+    gap: 3px;
     align-items: center;
     flex-shrink: 0;
     height: 28px;
-    padding: 0 8px;
+    padding: 0 6px;
     border: 1px solid var(--border-bright);
     border-radius: 4px;
     background: var(--surface);
     color: var(--text);
-    font-size: 12.5px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
