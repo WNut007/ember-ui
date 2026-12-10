@@ -1,9 +1,9 @@
 {{! cc-review-1 §9: the settings-page select. Same arguments as <Select> (@value, @options, @optionLabel, @optionValue,
     @onSelect, @placeholder) but the shared PowerSelect (no native <select>): opens in the top layer, searchable when
-    there are more than 8 options. }}
+    there are more than 8 options. @triggerClass adds classes to the trigger ("form-select form-input" inside a form row). }}
 <PowerSelect
     class="sc-settings-select"
-    @triggerClass="sc-settings-select-trigger"
+    @triggerClass="sc-settings-select-trigger {{@triggerClass}}"
     @options={{this.options}}
     @selected={{this.selected}}
     @onChange={{this.choose}}

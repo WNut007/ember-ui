@@ -41,4 +41,11 @@ module('Integration | Component | layout/settings/select', function (hooks) {
         await click('.ember-power-select-trigger');
         assert.dom('.ember-power-select-search').doesNotExist('no search for a short list');
     });
+
+    test('@triggerClass adds to the trigger without replacing the shared class', async function (assert) {
+        this.set('options', ['a', 'b']);
+        await render(hbs`<Layout::Settings::Select @options={{this.options}} @value="a" @triggerClass="form-select form-input" />`);
+        assert.dom('.ember-power-select-trigger').hasClass('sc-settings-select-trigger');
+        assert.dom('.ember-power-select-trigger').hasClass('form-select');
+    });
 });
