@@ -80,6 +80,33 @@ module('Unit | Service | modals-manager', function (hooks) {
             assert.strictEqual(this.manager.modals.length, 0, 'the retry succeeded and closed it');
         });
 
+        test('a handler that catches the error itself (stopLoading, no done) keeps it open; retry works', async function (assert) {
+            let fails = true;
+            this.manager.confirm({
+                title: 'Delete?',
+                confirm: async (modal) => {
+                    modal.startLoading();
+                    try {
+                        await (fails ? Promise.reject(new Error('no')) : Promise.resolve());
+                        modal.done();
+                    } catch {
+                        modal.stopLoading();
+                    }
+                },
+            });
+            const modal = this.manager.getTopModal();
+            press(this.manager);
+            await settled();
+            assert.strictEqual(this.manager.modals.length, 1, 'still open');
+            assert.ok(modal.options.confirmError, 'inline error');
+            assert.false(modal.options.isLoading);
+
+            fails = false;
+            press(this.manager);
+            await settled();
+            assert.strictEqual(this.manager.modals.length, 0, 'closed after the retry');
+        });
+
         test('a throwing handler keeps it open with the error', function (assert) {
             this.manager.confirm({
                 title: 'x',

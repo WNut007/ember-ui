@@ -175,6 +175,8 @@ export default class ModalsManagerService extends Service {
      * - (modal, done) handlers close it themselves, as before;
      * - any other handler: closes after it returns (or after its promise resolves). Before, a handler that returned
      *   a plain value left the dialog open ("ทิ้งการแก้ไข" did not close).
+     * - an async handler that calls modal.stopLoading() and not modal.done() has failed (the usual try / catch with
+     *   notifications.serverError): the dialog stays open.
      * - a sync handler that started the loader itself (modal.startLoading) is managing the dialog: left alone.
      * Esc / X / backdrop while the action runs do nothing.
      */
@@ -212,8 +214,10 @@ export default class ModalsManagerService extends Service {
                 this.setOption('isLoading', true, modal.id);
                 return result.then(
                     (value) => {
-                        if (value === false) return fail(modal);
-                        return modalOf() && close(modal);
+                        if (!modalOf()) return;
+                        // the handler caught the error itself and turned the spinner off (modal.stopLoading): it failed
+                        if (value === false || !modal.options.isLoading) return fail(modal);
+                        return close(modal);
                     },
                     (error) => modalOf() && fail(modal, error)
                 );
