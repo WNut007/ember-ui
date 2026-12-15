@@ -576,7 +576,7 @@ module('Integration | Component | query-builder/conditions', function (hooks) {
             assert.false(operators.some((operator) => /between/i.test(operator)));
         });
 
-        test('each operator carries an icon', async function (assert) {
+        test('each operator carries an icon or its sign', async function (assert) {
             this.setProperties({ columns: COLUMNS, allSelectedColumns: COLUMNS });
 
             await render(TEMPLATE);
@@ -589,6 +589,11 @@ module('Integration | Component | query-builder/conditions', function (hooks) {
             assert.true(
                 icons.every((icon) => /fa-/.test(icon.getAttribute('class'))),
                 'every operator resolves to a real icon'
+            );
+            assert.deepEqual(
+                findAll('[data-test-operator-symbol]').map((el) => el.textContent.trim()),
+                ['=', '!='],
+                'comparison operators show the sign itself'
             );
         });
     });

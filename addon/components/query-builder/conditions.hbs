@@ -127,7 +127,11 @@
                                                             as |option|
                                                         >
                                                             <div class="flex items-center space-x-2">
-                                                                <FaIcon @icon={{this.getOperatorIcon option.value}} @size="sm" class="text-gray-500" />
+                                                                {{#if (this.isComparison option.value)}}
+                                                                    <span class="text-gray-500" data-test-operator-symbol>{{option.value}}</span>
+                                                                {{else}}
+                                                                    <FaIcon @icon={{this.getOperatorIcon option.value}} @size="sm" class="text-gray-500" />
+                                                                {{/if}}
                                                                 <span>{{option.label}}</span>
                                                             </div>
                                                         </PowerSelect>

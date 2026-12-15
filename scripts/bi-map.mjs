@@ -70,6 +70,10 @@ export const PH_TO_BI = {
 // FontAwesome name -> Bootstrap name, for every FontAwesome icon the console, Fleet-Ops and Ledger use.
 export const FA_TO_BI = {
     'address-card': 'person-vcard', 'tablet-screen-button': 'tablet',
+    // No icon of the same name: nearest one, approved 15 Dec 2026 (fleetbase docs/qms-round2-approvals.md, item 19).
+    broom: 'eraser', 'cash-register': 'cash-stack', 'code-branch': 'git', crown: 'award', 'file-signature': 'file-earmark-check', flask: 'tools',
+    'hand-spock': 'emoji-smile', handshake: 'people', icons: 'grid', leaf: 'tree', 'link-slash': 'x-circle', password: 'key', road: 'signpost-2',
+    scale: 'sliders', 'scale-balanced': 'bank', shapes: 'boxes', signature: 'pen', unlink: 'x-circle', 'weight-hanging': 'box-seam',
     add: 'plus-lg', 'address-book': 'person-rolodex', 'align-center': 'text-center', 'align-justify': 'justify', 'align-left': 'text-left',
     'align-right': 'text-right', 'arrow-down': 'arrow-down', 'arrow-down-1-9': 'sort-numeric-down', 'arrow-down-wide-short': 'sort-down',
     'arrow-left': 'arrow-left', 'arrow-right': 'arrow-right', 'arrow-rotate-left': 'arrow-counterclockwise', 'arrow-rotate-right': 'arrow-clockwise',
@@ -143,7 +147,5 @@ export const FA_TO_BI = {
 
 // FontAwesome names in use that have no Bootstrap icon with the same meaning: they stay FontAwesome.
 export const NO_BI = [
-    'bed', 'broom', 'cash-register', 'code-branch', 'crown', 'equals', 'file-signature', 'flask', 'greater-than',
-    'greater-than-equal', 'hand-spock', 'handshake', 'icons', 'leaf', 'less-than', 'less-than-equal', 'link-slash', 'not-equal',
-    'road', 'scale', 'scale-balanced', 'shapes', 'signature', 'unlink', 'weight-hanging',
+    'bed',
 ];

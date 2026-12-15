@@ -172,14 +172,13 @@ export default class QueryBuilderConditionsComponent extends Component {
         }
     }
 
+    /** Shown as the sign itself: Bootstrap Icons has no comparison signs. */
+    isComparison(operatorValue) {
+        return ['=', '!=', '>', '>=', '<', '<='].includes(operatorValue);
+    }
+
     getOperatorIcon(operatorValue) {
         const iconMap = {
-            '=': 'equals',
-            '!=': 'not-equal',
-            '>': 'greater-than',
-            '<': 'less-than',
-            '>=': 'greater-than-equal',
-            '<=': 'less-than-equal',
             like: 'search',
             not_like: 'search-minus',
             in: 'list',
