@@ -1453,6 +1453,52 @@ body .sc-loading-bar.is-visible::before {
     }
 }
 
+/* Page loading (console RouteLoading): the bar under the header and a card in the middle of the page. */
+body .sc-page-loading-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    height: 3px;
+    pointer-events: none;
+}
+
+body .sc-page-loading-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    pointer-events: none;
+}
+
+/* a route that shows its own loader (loader service) already has the card */
+body:has(.overloader) .sc-page-loading-card {
+    display: none;
+}
+
+body .sc-page-loading-spinner {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: sc-spin 0.8s linear infinite;
+}
+
 body .sc-loading-pill {
     position: absolute;
     top: 12px;

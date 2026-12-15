@@ -461,3 +461,9 @@
     align-items: center;
     gap: 0.375rem;
 }
+
+/* a panel's placeholder appears after 150ms, like the table's skeleton rows (sk-in: table.css) */
+.ui-skeleton-panel,
+.ui-skeleton-form {
+    animation: sk-in 0.2s 0.15s both;
+}
