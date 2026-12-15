@@ -119,3 +119,35 @@ body[data-theme='dark'] .next-drawer > .next-drawer-panel-container > .gutter > 
 body[data-theme='dark'] .next-drawer > .next-drawer-panel-container > .gutter > .notch > .bar {
     @apply bg-gray-400;
 }
+
+/* tabs inside a bottom drawer: the tab bar and the pager stay put, only the list between them scrolls */
+.next-drawer > .next-drawer-panel-container > .next-drawer-panel > .tab-navigation {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.next-drawer > .next-drawer-panel-container > .next-drawer-panel > .tab-navigation > * {
+    flex: none;
+}
+
+.next-drawer > .next-drawer-panel-container > .next-drawer-panel > .tab-navigation > .tab-content {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.next-drawer > .next-drawer-panel-container > .next-drawer-panel > .tab-navigation > .tab-content > .next-table-wrapper {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.next-drawer > .next-drawer-panel-container > .next-drawer-panel > .tab-navigation > .tab-content .pager {
+    flex: none;
+}

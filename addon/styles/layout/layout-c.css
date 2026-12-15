@@ -1005,14 +1005,18 @@ body .sc-recipient-remove:hover {
 body .sc-recipients .sc-recipient-add-trigger.ember-power-select-trigger {
     display: inline-flex;
     align-items: center;
-    height: 32px;
-    min-height: 32px;
+    height: var(--control-h);
+    min-height: var(--control-h);
     padding: 0 12px;
     border: 1px dashed var(--border);
     border-radius: var(--radius);
     background: transparent;
     color: var(--text-dim);
     font-size: 13px;
+}
+
+body .sc-recipients .sc-recipient-add-trigger .ember-power-select-placeholder {
+    margin: 0;
 }
 
 body .sc-recipients .sc-recipient-add-trigger .ember-power-select-status-icon {
