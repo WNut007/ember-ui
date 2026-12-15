@@ -74,7 +74,7 @@
                                 </Table::Td>
                             {{/if}}
                             {{#each this.visibleColumns as |column|}}
-                                <Table::Td @column={{column}} @row={{row}} @value={{get row column.valuePath}} @href={{this.hrefFor row column}} />
+                                <Table::Td @column={{column}} @row={{row}} @value={{get row column.valuePath}} />
                             {{/each}}
                         </Table::Row>
                     {{/each}}

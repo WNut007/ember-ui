@@ -8,7 +8,7 @@ import { registerDestructor } from '@ember/destroyable';
 import { filter, alias } from '@ember/object/computed';
 import { getOwner } from '@ember/application';
 import DelayedFlag from '../utils/delayed-flag';
-import { primaryColumn, primaryRowAction, rowHref, openRowKeys, rowKey, closeOpenEditForm, neighbourRow } from '../utils/row-drawer';
+import { primaryRowAction, openRowKeys, rowKey, closeOpenEditForm, neighbourRow } from '../utils/row-drawer';
 
 // Removes every occurrence of the given items from `list`, in place.
 // Native equivalent of Ember's `removeObject(s)` array prototype extension,
@@ -104,12 +104,6 @@ export default class TableComponent extends Component {
         const panel = this.lookupService('resource-context-panel');
         return openRowKeys({ overlays: panel?.overlays ?? [], url: this.currentUrl }, this.rows);
     }
-
-    /** The primary cell of a page's own list (@linkRows) is a real link to the record. */
-    hrefFor = (row, column) => {
-        if (!this.args.linkRows || column !== primaryColumn(this.visibleColumns)) return null;
-        return rowHref(this.lookupService('host-router') ?? this.lookupService('router'), row);
-    };
 
     isRowOpen = (row) => {
         if (!this.primaryRowAction) return false;

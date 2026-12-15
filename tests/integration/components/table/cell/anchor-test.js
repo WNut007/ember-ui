@@ -119,6 +119,19 @@ module('Integration | Component | table/cell/anchor', function (hooks) {
         assert.dom('a').exists();
     });
 
+    test('the column can give the record its address; Ctrl+click is left to the browser', async function (assert) {
+        const opened = [];
+        this.set('row', { public_id: 'place_1' });
+        this.set('column', { rowHref: (row) => `/places/${row.public_id}`, action: (row) => opened.push(row) });
+        await render(hbs`<Table::Cell::Anchor @column={{this.column}} @row={{this.row}} @value="x" />`);
+        assert.dom('a').hasAttribute('href', '/places/place_1');
+        this.element.addEventListener('click', (event) => event.preventDefault());
+        await click('a', { ctrlKey: true });
+        assert.deepEqual(opened, []);
+        await click('a');
+        assert.strictEqual(opened.length, 1);
+    });
+
     test('it forwards splattributes', async function (assert) {
         await render(hbs`<Table::Cell::Anchor @value="x" data-test-anchor="yes" />`);
 

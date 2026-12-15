@@ -7,6 +7,7 @@ import { getOwner } from '@ember/application';
 import { registerDestructor } from '@ember/destroyable';
 import lookupResourceView, { mergeHeaderButtons } from '../../../utils/resource-view';
 import isListReload from '../../../utils/is-list-reload';
+import { primaryColumn, rowHref } from '../../../utils/row-drawer';
 
 /**
  * A key that survives the column objects being rebuilt, so a column the
@@ -55,6 +56,8 @@ export default class LayoutResourceTabularComponent extends Component {
      */
     @tracked columnVisibility = {};
 
+    hrefOf = (row) => rowHref(this.hostRouter ?? this.router, row);
+
     get resourceView() {
         return lookupResourceView(getOwner(this));
     }
@@ -95,6 +98,10 @@ export default class LayoutResourceTabularComponent extends Component {
                 column.hidden = visibility[key];
             }
         }
+
+        // the record's name is a real link to it (QMS): Ctrl / middle click opens a new tab
+        const link = primaryColumn(columns);
+        for (const column of columns) column.rowHref = column === link ? this.hrefOf : undefined;
 
         return columns;
     }

@@ -120,6 +120,10 @@ export default class TableCellIdentityComponent extends Component {
         return this.column.wrapperClass ?? 'max-w-md';
     }
 
+    get href() {
+        return this.column.rowHref?.(this.row) ?? null;
+    }
+
     /** The record's own link: a plain click opens it here, Ctrl / middle click in a new tab. */
     @action onLinkClick(event) {
         if (isNewTabClick(event)) return;

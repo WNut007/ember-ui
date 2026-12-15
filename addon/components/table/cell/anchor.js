@@ -16,9 +16,13 @@ export default class TableCellAnchorComponent extends Component {
         return this.text === value ? undefined : String(value);
     }
 
+    get href() {
+        return this.args.column?.rowHref?.(this.args.row) ?? null;
+    }
+
     @action onClick(event) {
-        const { column, row, href } = this.args;
-        if (href && isNewTabClick(event)) return;
+        const { column, row } = this.args;
+        if (this.href && isNewTabClick(event)) return;
         event?.preventDefault?.();
 
         if (typeof column?.action === 'function') {

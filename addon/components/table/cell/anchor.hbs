@@ -1,4 +1,4 @@
-<a href={{or @href "#"}} {{on "click" this.onClick}} class={{@column.anchorClass}} data-sc-tooltip={{this.tooltip}} disabled={{and @column.permission (cannot @column.permission)}} ...attributes>
+<a href={{or this.href "#"}} {{on "click" this.onClick}} class={{@column.anchorClass}} data-sc-tooltip={{this.tooltip}} disabled={{and @column.permission (cannot @column.permission)}} ...attributes>
     {{#if @column.anchorIcon}}
         <span class="btn-icon-wrapper" data-icon-prefix={{@column.anchorIconPrefix}}>
             <FaIcon

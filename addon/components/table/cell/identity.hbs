@@ -1,7 +1,7 @@
 {{#if this.resource}}
     <div class="table-cell-identity {{this.wrapperClass}}" data-resource-type={{this.key}} ...attributes>
-        {{#if (and this.hasOpenPath @href (not this.isDisabled))}}
-            <a href={{@href}} {{on "click" this.onLinkClick}} class="group flex w-full min-w-0 items-center text-left" data-test-identity-cell data-test-identity-link>
+        {{#if (and this.hasOpenPath this.href (not this.isDisabled))}}
+            <a href={{this.href}} {{on "click" this.onLinkClick}} class="group flex w-full min-w-0 items-center text-left" data-test-identity-cell data-test-identity-link>
                 <Table::Cell::Identity::Body @resource={{this.resource}} @resourceType={{this.key}} @label={{this.label}} @showPopover={{this.showPopover}} />
             </a>
         {{else if this.hasOpenPath}}
