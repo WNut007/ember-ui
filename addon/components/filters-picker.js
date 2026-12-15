@@ -4,7 +4,10 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { getOwner } from '@ember/application';
 import { isArray } from '@ember/array';
+import { cancel, debounce } from '@ember/runloop';
 import getUrlParam from '../utils/get-url-param';
+
+const TYPED_FILTERS = ['filter/string', 'filter/range'];
 
 export default class FiltersPickerComponent extends Component {
     @service router;
@@ -43,6 +46,7 @@ export default class FiltersPickerComponent extends Component {
 
     willDestroy() {
         super.willDestroy(...arguments);
+        cancel(this._apply);
         this.activeRouter?.off?.('routeDidChange', this._routeHandler);
     }
 
@@ -111,19 +115,23 @@ export default class FiltersPickerComponent extends Component {
         }
     }
 
-    @action updateFilterValue({ param }, value) {
+    /** Choices apply at once; text and ranges 300 ms after the last change, as the search box. */
+    @action updateFilterValue({ param, filterComponent }, value) {
         if (typeof this.args.onChange === 'function') {
             this.args.onChange(param, value);
         }
+        this._apply = debounce(this, this.applyFilters, TYPED_FILTERS.includes(filterComponent) ? 300 : 0);
     }
 
     @action clearFilterValue({ param }) {
         if (typeof this.args.onFilterClear === 'function') {
             this.args.onFilterClear(param);
         }
+        this._apply = debounce(this, this.applyFilters, 0);
     }
 
     @action async clearFilters(...args) {
+        cancel(this._apply);
         // Trigger filter cleared event
         /* istanbul ignore else -- the dummy app ships services/events.js, so the lookup always
            resolves; the guard is for a host application that does not register one */

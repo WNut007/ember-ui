@@ -120,6 +120,7 @@
         {{on "focusin" this.takeBaseline}}
         {{on "input" this.markTouched}}
         {{on "change" this.markTouched}}
+        {{did-insert this.setBody}}
     >
         {{yield this.resource}}
     </Overlay::Body>
@@ -127,7 +128,8 @@
     {{#if this.hasFooter}}
         <Layout::Resource::Panel::Footer
             @resource={{this.resource}}
-            @saveTask={{@saveTask}}
+            @saveTask={{this.saveTask}}
+            @unsaved={{this.showsUnsaved}}
             @saveOptions={{@saveOptions}}
             @saveDisabled={{@saveDisabled}}
             @pojoResource={{@pojoResource}}

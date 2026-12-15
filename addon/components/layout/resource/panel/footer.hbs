@@ -1,8 +1,8 @@
 {{! Sticky panel footer (9a-2 review): ยกเลิก (secondary) · บันทึก / สร้าง (primary, right). Always visible: the panel
     is a flex column and only its body scrolls. }}
-<div class="sc-panel-footer" data-test-panel-footer ...attributes>
+<div class="sc-panel-footer {{if @unsaved 'is-unsaved'}}" data-test-panel-footer ...attributes>
     {{yield}}
-    <span class="flex-1"></span>
+    <span class="sc-unsaved-note" role="status" data-test-panel-footer-unsaved>{{#if @unsaved}}<span class="sc-unsaved-dot"></span>{{t "ember-ui.components.layout.resource.panel.unsaved"}}{{/if}}</span>
     {{#if @onPressCancel}}
         <Button @type="default" @text={{t "common.cancel"}} @onClick={{@onPressCancel}} data-test-panel-footer-cancel />
     {{/if}}

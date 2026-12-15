@@ -233,8 +233,7 @@ module('Integration | Component | layout/resource/tabular', function (hooks) {
             assert.strictEqual(sorts[0].sortValue, sorts[0].sortString);
         });
 
-        test('cycling a sort back off reports no sort column', async function (assert) {
-            // The legacy single-column fields fall back to null once nothing is sorted.
+        test('a third click is still a sort of one column', async function (assert) {
             const sorts = [];
             this.set('onSort', (payload) => sorts.push(payload));
             this.set('columns', [{ label: 'Name', valuePath: 'name', sortable: true }]);
@@ -249,9 +248,9 @@ module('Integration | Component | layout/resource/tabular', function (hooks) {
             await click(header);
 
             const last = sorts.at(-1);
-            assert.deepEqual(last.sortColumns, [], 'nothing is sorted any more');
-            assert.strictEqual(last.sortBy, null, 'so there is no single column to name');
-            assert.strictEqual(last.sortDirection, null);
+            assert.deepEqual(last.sortColumns, [{ param: 'name', direction: 'asc' }]);
+            assert.strictEqual(last.sortBy, 'name');
+            assert.strictEqual(last.sortDirection, 'asc');
         });
 
         test('sorting without a controller or handler does not throw', async function (assert) {

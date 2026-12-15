@@ -28,7 +28,7 @@
         </div>
         <div class="filters-dropdown-body">
             <div class="grid grid-cols-1 lg:grid-cols-{{or @gridCols '2'}} gap-2 w-full mb-4">
-                {{#each this.filters as |filter|}}
+                {{#each this.filters key="param" as |filter|}}
                     <div class="filter-component">
                         {{#unless filter.noFilterLabel}}
                             <label class="filter-component-label">{{or filter.filterLabel filter.label}}</label>
@@ -56,7 +56,6 @@
         </div>
         <div class="filters-dropdown-footer space-x-2">
             <Button @text={{t "common.clear"}} @icon="trash" @size="xs" @onClick={{dropdown-fn dd this.clearFilters}} />
-            <Button @text={{t "common.apply"}} @icon="check" @type="primary" @size="xs" @onClick={{dropdown-fn dd this.applyFilters}} />
         </div>
     </div>
 </DropdownButton>

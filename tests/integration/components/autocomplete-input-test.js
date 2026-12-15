@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { render, click, fillIn, triggerEvent } from '@ember/test-helpers';
+import { render, click, fillIn, triggerEvent, triggerKeyEvent } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 
 module('Integration | Component | autocomplete-input', function (hooks) {
@@ -51,6 +51,24 @@ module('Integration | Component | autocomplete-input', function (hooks) {
         assert.strictEqual(selections.length, 1, 'the selected result was passed to @onSelect');
         assert.strictEqual(selections[0].address, '123 Main St');
         assert.dom('.fleetbase-autocomplete-input--results').hasClass('hidden', 'results are hidden after selecting');
+    });
+
+    test('the list is worked with the keyboard', async function (assert) {
+        const INPUT = 'input[name="geocoder-autocomplete-search"]';
+        const selections = [];
+        this.fetch.responses['geocoder/query'] = [{ address: 'A' }, { address: 'B' }];
+        this.set('onSelect', (result) => selections.push(result.address));
+        await render(hbs`<AutocompleteInput @onSelect={{this.onSelect}} as |result|>{{result.address}}</AutocompleteInput>`);
+
+        await fillIn(INPUT, 'x');
+        await triggerKeyEvent(INPUT, 'keydown', 'Escape');
+        assert.dom('.fleetbase-autocomplete-input--results').hasClass('hidden');
+        await triggerKeyEvent(INPUT, 'keydown', 'ArrowDown');
+        assert.dom('.fleetbase-autocomplete-input--results').doesNotHaveClass('hidden', '↓ opens the list');
+        await triggerKeyEvent(INPUT, 'keydown', 'ArrowDown');
+        await triggerKeyEvent(INPUT, 'keydown', 'Enter');
+        assert.deepEqual(selections, ['B']);
+        assert.dom('.fleetbase-autocomplete-input--results').hasClass('hidden');
     });
 
     test('it keeps results hidden when the search returns nothing', async function (assert) {

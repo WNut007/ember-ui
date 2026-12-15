@@ -1,5 +1,6 @@
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
+import { isNewTabClick } from '../../../utils/row-drawer';
 
 export default class TableCellAnchorComponent extends Component {
     /** `column.formatValue(value, row)` gives a readable label (e.g. ISS-ILV9UQ); the raw value then becomes the tooltip. */
@@ -15,8 +16,10 @@ export default class TableCellAnchorComponent extends Component {
         return this.text === value ? undefined : String(value);
     }
 
-    @action onClick() {
-        const { column, row } = this.args;
+    @action onClick(event) {
+        const { column, row, href } = this.args;
+        if (href && isNewTabClick(event)) return;
+        event?.preventDefault?.();
 
         if (typeof column?.action === 'function') {
             column.action(row);

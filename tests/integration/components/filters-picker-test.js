@@ -272,15 +272,19 @@ module('Integration | Component | filters-picker', function (hooks) {
     });
 
     module('applying and clearing', function () {
-        test('apply invokes the handler', async function (assert) {
-            let applied = 0;
-            this.set('onApply', () => applied++);
+        test('a choice applies at once, with no apply button', async function (assert) {
+            const calls = [];
+            this.set('onChange', (param, value) => calls.push([param, value]));
+            this.set('onApply', () => calls.push('apply'));
 
             await render(TEMPLATE);
             await openPicker();
-            await click(footerButton('apply'));
+            await click(find('.do-change'));
+            assert.deepEqual(calls, [['status', 'chosen'], 'apply']);
 
-            assert.strictEqual(applied, 1);
+            await click(find('.do-clear'));
+            assert.strictEqual(calls[calls.length - 1], 'apply', 'clearing one filter applies too');
+            assert.dom('.filters-dropdown-container').exists('the picker stays open for the next filter');
         });
 
         test('clear nulls every filterable param and keeps the rest', async function (assert) {
@@ -313,11 +317,8 @@ module('Integration | Component | filters-picker', function (hooks) {
             assert.strictEqual(router.transitions.length, 1, 'the abort is not treated as a failure');
         });
 
-        test('apply and clear work without handlers', async function (assert) {
+        test('clear works without handlers', async function (assert) {
             await render(hbs`<FiltersPicker @columns={{this.columns}} />`);
-            await openPicker();
-            await click(footerButton('apply'));
-
             await openPicker();
             await click(footerButton('clear'));
 
@@ -392,9 +393,7 @@ module('Integration | Component | filters-picker', function (hooks) {
 
             await render(TEMPLATE);
             await click('.ember-basic-dropdown-trigger');
-            await click(footerButton('apply'));
-
-            await click('.ember-basic-dropdown-trigger');
+            await click(find('.do-change'));
             await click(footerButton('clear'));
 
             assert.deepEqual(

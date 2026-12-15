@@ -8,6 +8,9 @@ import { action } from '@ember/object';
 import { getOwner } from '@ember/application';
 import { isArray } from '@ember/array';
 import { parse, format, isValid } from 'date-fns';
+import parseTypedDate from '../utils/typed-date';
+import installSaveGuard from '../utils/save-guard';
+import sayBadField from '../utils/say-bad-field';
 
 // Calendar texts per app language (air-datepicker keeps Gregorian/C.E. years). The field's own
 // dateFormat still comes from the component, not from the locale.
@@ -124,6 +127,7 @@ export default class DatePickerComponent extends Component {
     }
 
     @action setupComponent(node) {
+        installSaveGuard(sayBadField(this));
         this.nodeRef = node;
         this.airDatePickerRef = new AirDatepicker(node, this.getOptions());
     }
@@ -131,7 +135,7 @@ export default class DatePickerComponent extends Component {
     /**
      * The field accepts typing as well as picking. A complete, valid date in the picker's format
      * is selected and reported exactly like a click in the calendar; an empty field clears the
-     * selection; anything else is reverted so the field never shows text the picker does not hold.
+     * selection; anything else stays as typed with a red border, and nothing can be saved until it is fixed (as QMS).
      */
     @action handleTypedValue(event) {
         const picker = this.airDatePickerRef;
@@ -141,6 +145,7 @@ export default class DatePickerComponent extends Component {
         }
 
         const text = event.target.value.trim();
+        this.mark(event.target, false);
 
         // The picker writes its own selection into the field, so leaving the field after picking in
         // the calendar fires `change` with text the picker already holds. That is not a new choice.
@@ -162,7 +167,25 @@ export default class DatePickerComponent extends Component {
             return;
         }
 
-        event.target.value = this.selectionText(picker);
+        this.mark(event.target, true);
+    }
+
+    mark(input, bad) {
+        input.classList.toggle('bad', bad);
+        if (bad) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+        input.title = bad ? this.intl.t('ember-ui.components.date-picker.type-as') : '';
+    }
+
+    /** Enter checks the typed date (a wrong one keeps Enter from saving); Alt+↓ opens the calendar; Esc: onEscape. */
+    @action onKeydown(event) {
+        if (event.key === 'Enter') {
+            this.handleTypedValue(event);
+            if (event.target.classList.contains('bad')) event.preventDefault();
+        } else if (event.key === 'ArrowDown' && event.altKey) {
+            event.preventDefault();
+            this.airDatePickerRef?.show();
+        }
     }
 
     /**
@@ -188,6 +211,7 @@ export default class DatePickerComponent extends Component {
         if (same) {
             return;
         }
+        this.mark(element, false);
 
         picker.clear({ silent: true });
         if (dates.length) {
@@ -325,7 +349,8 @@ export default class DatePickerComponent extends Component {
             }
         }
         const date = parse(text, this.dateFormat, new Date());
-        return isValid(date) ? date : null;
+        if (isValid(date)) return date;
+        return this.readable ? parseTypedDate(text, { thai: this.calendarLocale === localeTh }) : null;
     }
 
     /** "11 ก.ค. 2030" / "11 กรกฎาคม 2030" / "11 Jul 2030" in the picker's language (or English). */

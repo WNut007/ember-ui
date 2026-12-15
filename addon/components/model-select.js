@@ -7,6 +7,7 @@ import { tracked } from '@glimmer/tracking';
 import { timeout, restartableTask, dropTask } from 'ember-concurrency';
 import generateUuid from '../utils/generate-uuid';
 import config from 'ember-get-config';
+import pickOnTab from '../utils/pick-on-tab';
 
 const getConfigOption = (key, defaultValue) => {
     const value = get(config, `ember-model-select.${key}`);
@@ -156,6 +157,10 @@ export default class ModelSelectComponent extends Component {
         }
 
         this.loadSelectedModel();
+    }
+
+    @action onKeydown(select, event) {
+        return pickOnTab(this.args.onKeydown, select, event);
     }
 
     @action loadSelectedModel() {

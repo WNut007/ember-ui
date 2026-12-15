@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { render, click, find, findAll, fillIn, settled, triggerEvent } from '@ember/test-helpers';
+import { render, click, find, findAll, fillIn, settled, triggerEvent, triggerKeyEvent } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import { placeNextToField } from '@fleetbase/ember-ui/components/date-picker';
 
@@ -256,22 +256,48 @@ module('Integration | Component | date-picker', function (hooks) {
             assert.dom('.air-datepicker-cell.-selected-').hasText('28', 'the calendar opens on the typed day');
         });
 
-        test('text that is not a date is reverted and not reported', async function (assert) {
+        test('text that is not a date stays, marked wrong, and is not reported', async function (assert) {
             await render(TEMPLATE);
             await fillIn(INPUT, 'yesterday');
 
             assert.deepEqual(changes, []);
-            assert.dom(INPUT).hasValue('', 'nothing was selected, so the field is emptied');
+            assert.dom(INPUT).hasValue('yesterday').hasClass('bad').hasAria('invalid', 'true');
         });
 
-        test('an invalid entry falls back to the current selection', async function (assert) {
+        test('a wrong date is fixed by typing a good one', async function (assert) {
             this.set('value', '2026-03-12');
 
             await render(TEMPLATE);
+            await new Promise((resolve) => setTimeout(resolve, 20)); // air-datepicker writes its first value in a timer
             await fillIn(INPUT, '2026-13-45');
-
             assert.deepEqual(changes, []);
-            assert.dom(INPUT).hasValue('12 Mar 2026');
+            assert.dom(INPUT).hasValue('2026-13-45').hasClass('bad');
+
+            await fillIn(INPUT, '15/01/2570');
+            assert.dom(INPUT).hasValue('15 Jan 2027').doesNotHaveClass('bad');
+        });
+
+        test('a wrong date stops the save button and takes the focus', async function (assert) {
+            let saved = 0;
+            const shown = [];
+            this.owner.lookup('service:notifications').error = (message) => shown.push(message);
+            this.set('save', () => saved++);
+            await render(hbs`<form><DatePicker @value={{this.value}} /><button type="button" class="btn-primary" {{on "click" this.save}}>Save</button></form>`);
+            await fillIn(INPUT, '31/02/2026');
+            await click('.btn-primary');
+            assert.strictEqual(saved, 0);
+            assert.dom(INPUT).isFocused();
+            assert.strictEqual(shown.length, 1);
+
+            await fillIn(INPUT, '28/02/2026');
+            await click('.btn-primary');
+            assert.strictEqual(saved, 1);
+        });
+
+        test('Alt+↓ opens the calendar', async function (assert) {
+            await render(TEMPLATE);
+            await triggerKeyEvent(INPUT, 'keydown', 'ArrowDown', { altKey: true });
+            assert.dom(DAY).exists();
         });
 
         test('emptying the field clears the selection and reports it', async function (assert) {

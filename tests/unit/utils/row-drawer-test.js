@@ -1,5 +1,5 @@
 import { module, test } from 'qunit';
-import { rowKey, shouldOpenFromClick, primaryRowAction, openRowKeys, neighbourRow } from 'dummy/utils/row-drawer';
+import { rowKey, shouldOpenFromClick, primaryRowAction, openRowKeys, neighbourRow, rowHref, isNewTabClick } from 'dummy/utils/row-drawer';
 
 const target = (html, selector) => {
     const host = document.createElement('div');
@@ -10,6 +10,19 @@ const target = (html, selector) => {
 };
 
 module('Unit | Utility | row-drawer', function () {
+    test('a record has an address on its list page', function (assert) {
+        const router = { currentRouteName: 'console.fleet-ops.management.places.index.index', urlFor: (name, key) => `/${name}/${key}` };
+        assert.strictEqual(rowHref(router, { public_id: 'place_1' }), '/console.fleet-ops.management.places.index.details/place_1');
+        assert.strictEqual(rowHref(router, {}), null);
+        assert.strictEqual(rowHref({ ...router, currentRouteName: 'console.home' }, { id: 1 }), null);
+        router.urlFor = () => {
+            throw new Error('no such route');
+        };
+        assert.strictEqual(rowHref(router, { id: 1 }), null);
+        assert.true(isNewTabClick({ ctrlKey: true }));
+        assert.false(isNewTabClick({ button: 0 }));
+    });
+
     test('rowKey prefers the public id', function (assert) {
         assert.strictEqual(rowKey({ public_id: 'vehicle_x', id: 'uuid' }), 'vehicle_x');
         assert.strictEqual(rowKey({ id: 7 }), 7);

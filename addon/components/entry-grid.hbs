@@ -1,0 +1,72 @@
+<div class="sc-entry-grid" data-no-enter-submit data-test-entry-grid {{did-insert this.register}} ...attributes>
+    <div class="sc-entry-wrap">
+        <table class="sc-entry">
+            <thead>
+                <tr>
+                    <th class="handle"></th>
+                    <th class="rownum">#</th>
+                    {{#each this.columns as |column|}}
+                        <th class="{{column.className}} {{if column.sortable 'sortable'}}" style={{column.style}} aria-sort={{if column.sortable column.ariaSort}} data-test-entry-grid-head={{column.key}}>
+                            {{#if column.sortable}}
+                                <button type="button" title={{t "ember-ui.components.entry-grid.sort"}} {{on "click" (fn this.sortBy column)}}>{{column.label}}</button>
+                            {{else}}
+                                {{column.label}}
+                            {{/if}}
+                        </th>
+                    {{/each}}
+                    {{#unless this.locked}}<th class="actions"></th>{{/unless}}
+                </tr>
+            </thead>
+            <tbody>
+                {{#each this.rows key="@index" as |row index|}}
+                    {{#let (eq this.active.key index) as |isActive|}}
+                        {{! template-lint-disable no-invalid-interactive }}
+                        <tr
+                            class="{{if isActive 'active'}} {{if (eq this.dragging index) 'dragging'}} {{if (eq this.dropBefore index) 'drop-before'}}"
+                            draggable={{if (and this.canReorder (not isActive)) "true" "false"}}
+                            {{on "click" (fn this.open index)}}
+                            {{on "dragstart" (fn this.onDragStart index)}}
+                            {{on "dragend" this.onDragEnd}}
+                            {{on "dragover" (fn this.onDragOver index)}}
+                            {{on "drop" (fn this.onDrop index)}}
+                            data-test-entry-grid-row={{index}}
+                        >
+                            <td class="handle" title={{if this.canReorder (t "ember-ui.components.entry-grid.drag")}}>{{if this.canReorder "⋮⋮"}}</td>
+                            <td class="rownum">{{add index 1}}</td>
+                            {{#each this.columns key="key" as |column|}}
+                                <td class={{if (eq column.align "right") "num"}} data-test-entry-grid-cell={{column.key}}>{{yield row column isActive}}</td>
+                            {{/each}}
+                            {{#unless this.locked}}
+                                <td class="actions">
+                                    <button
+                                        type="button"
+                                        class="sc-entry-delete"
+                                        title={{t "ember-ui.components.entry-grid.delete"}}
+                                        aria-label={{t "ember-ui.components.entry-grid.delete"}}
+                                        {{on "click" (fn this.remove row)}}
+                                        data-test-entry-grid-delete={{index}}
+                                    ><PhIcon @name="trash" @size="14" /></button>
+                                </td>
+                            {{/unless}}
+                        </tr>
+                    {{/let}}
+                {{else}}
+                    <tr class="empty" data-test-entry-grid-empty>
+                        <td colspan={{this.colspan}}><PhIcon @name="tray" @size="20" /><span>{{t "ember-ui.components.entry-grid.empty"}}</span></td>
+                    </tr>
+                {{/each}}
+            </tbody>
+            {{#if (has-block "foot")}}
+                <tfoot>{{yield this.colspan to="foot"}}</tfoot>
+            {{/if}}
+        </table>
+    </div>
+    {{#unless @readOnly}}
+        <div class="sc-entry-foot">
+            {{#unless this.locked}}
+                <button type="button" class="sc-entry-add" {{on "click" this.add}} data-test-entry-grid-add><PhIcon @name="plus" @size="13" />{{or @addText (t "ember-ui.components.entry-grid.add")}}</button>
+            {{/unless}}
+            <span class="sc-entry-hint">{{if this.canReorder (t "ember-ui.components.entry-grid.hint") (t "ember-ui.components.entry-grid.hint-fixed")}}</span>
+        </div>
+    {{/unless}}
+</div>

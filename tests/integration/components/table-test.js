@@ -188,14 +188,13 @@ module('Integration | Component | table', function (hooks) {
             assert.strictEqual(sorts[1].sortString, '-name', 'descending is encoded with a leading dash');
         });
 
-        test('a third click clears the sort', async function (assert) {
+        test('a third click is ascending again', async function (assert) {
             await render(TEMPLATE);
             await click(sortLink('Name'));
             await click(sortLink('Name'));
             await click(sortLink('Name'));
 
-            assert.strictEqual(sorts[2].sortString, '', 'the sort is removed entirely');
-            assert.deepEqual(sorts[2].sortColumns, []);
+            assert.strictEqual(sorts[2].sortString, 'name', 'clicks only toggle the direction (QMS)');
         });
 
         test('sortParam is preferred over valuePath', async function (assert) {
@@ -214,25 +213,12 @@ module('Integration | Component | table', function (hooks) {
             assert.strictEqual(sorts[1].sortColumns.length, 1, 'a plain click is single-column sort');
         });
 
-        test('shift-clicking builds a multi-column sort', async function (assert) {
+        test('shift-clicking sorts one column too', async function (assert) {
             await render(TEMPLATE);
             await click(sortLink('Name'));
             await click(sortLink('Status'), { shiftKey: true });
 
-            assert.strictEqual(sorts[1].sortString, 'name,state', 'both columns are encoded, in order');
-            assert.strictEqual(sorts[1].sortColumns.length, 2);
-        });
-
-        test('shift-clicking an existing column flips then removes it', async function (assert) {
-            await render(TEMPLATE);
-            await click(sortLink('Name'));
-            await click(sortLink('Status'), { shiftKey: true });
-
-            await click(sortLink('Status'), { shiftKey: true });
-            assert.strictEqual(sorts[2].sortString, 'name,-state', 'the second column flips to descending');
-
-            await click(sortLink('Status'), { shiftKey: true });
-            assert.strictEqual(sorts[3].sortString, 'name', 'a further shift-click drops it from the sort');
+            assert.strictEqual(sorts[1].sortString, 'state', 'one column at a time (QMS)');
         });
 
         test('it seeds a single sort column from @sortBy', async function (assert) {
@@ -250,7 +236,7 @@ module('Integration | Component | table', function (hooks) {
             await render(TEMPLATE);
             await click(sortLink('Name'));
 
-            assert.strictEqual(sorts[0].sortString, '', 'a seeded descending sort clears on first click');
+            assert.strictEqual(sorts[0].sortString, 'name', 'a seeded descending sort turns ascending');
         });
 
         test('@sortOrder sets the direction of a seeded sort', async function (assert) {
@@ -260,17 +246,18 @@ module('Integration | Component | table', function (hooks) {
             await render(TEMPLATE);
             await click(sortLink('Name'));
 
-            assert.strictEqual(sorts[0].sortString, '', 'a seeded desc sort clears on first click');
+            assert.strictEqual(sorts[0].sortString, 'name', 'a seeded desc sort turns ascending');
         });
 
         test('a comma-delimited @sortBy seeds several columns', async function (assert) {
             this.set('sortBy', 'name,-state');
 
             await render(TEMPLATE);
-            await click(sortLink('Name'), { shiftKey: true });
+            assert.dom('th[aria-sort="ascending"]').exists({ count: 1 });
+            assert.dom('th[aria-sort="descending"]').exists({ count: 1 });
+            await click(sortLink('Name'));
 
-            assert.strictEqual(sorts[0].sortString, '-name,-state', 'both seeded columns are present and Name flipped to descending');
-            assert.strictEqual(sorts[0].sortColumns.length, 2);
+            assert.strictEqual(sorts[0].sortString, 'name', 'a click starts over with that column alone');
         });
 
         test('it sorts without an onSort handler', async function (assert) {
@@ -594,20 +581,19 @@ module('Integration | Component | table imperative api', function (hooks) {
             assert.deepEqual(sorts, [], 'nothing is reported');
         });
 
-        test('clicking a column cycles ascending, descending, then off', async function (assert) {
+        test('clicking a column toggles ascending and descending', async function (assert) {
             await render(TEMPLATE);
 
             table.handleSort(columnFor('name'));
             assert.deepEqual(table.sortColumns, [{ param: 'name', direction: 'asc' }]);
-            assert.strictEqual(sorts[0].sortString, 'name');
-
             table.handleSort(columnFor('name'));
             assert.deepEqual(table.sortColumns, [{ param: 'name', direction: 'desc' }]);
-            assert.strictEqual(sorts[1].sortString, '-name');
-
             table.handleSort(columnFor('name'));
-            assert.deepEqual(table.sortColumns, [], 'a third click clears the sort');
-            assert.strictEqual(sorts[2].sortString, '');
+            assert.deepEqual(table.sortColumns, [{ param: 'name', direction: 'asc' }]);
+            assert.deepEqual(
+                sorts.map((sort) => sort.sortString),
+                ['name', '-name', 'name']
+            );
         });
 
         test('a column can declare its own sort parameter', async function (assert) {
@@ -625,32 +611,6 @@ module('Integration | Component | table imperative api', function (hooks) {
             table.handleSort(columnFor('status'));
 
             assert.deepEqual(table.sortColumns, [{ param: 'state', direction: 'asc' }]);
-        });
-
-        test('shift-clicking accumulates sort columns', async function (assert) {
-            await render(TEMPLATE);
-
-            table.handleSort(columnFor('name'), { shiftKey: true });
-            table.handleSort(columnFor('status'), { shiftKey: true });
-
-            assert.deepEqual(table.sortColumns, [
-                { param: 'name', direction: 'asc' },
-                { param: 'state', direction: 'asc' },
-            ]);
-            assert.strictEqual(sorts[sorts.length - 1].sortString, 'name,state');
-        });
-
-        test('shift-clicking an existing column flips it and then drops it', async function (assert) {
-            await render(TEMPLATE);
-
-            table.handleSort(columnFor('name'), { shiftKey: true });
-            table.handleSort(columnFor('status'), { shiftKey: true });
-
-            table.handleSort(columnFor('name'), { shiftKey: true });
-            assert.deepEqual(table.sortColumns[0], { param: 'name', direction: 'desc' });
-
-            table.handleSort(columnFor('name'), { shiftKey: true });
-            assert.deepEqual(table.sortColumns, [{ param: 'state', direction: 'asc' }], 'the column is dropped from the sort');
         });
 
         test('sorting works without an onSort handler', async function (assert) {

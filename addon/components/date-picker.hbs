@@ -4,10 +4,11 @@
         value={{this.displayValue}}
         placeholder={{@placeholder}}
         autocomplete="off"
-        class="fleetbase-date-picker form-input {{@class}}"
+        class="fleetbase-date-picker sc-date-text form-input {{@class}}"
         ...attributes
         {{did-insert this.setupComponent}}
         {{did-update this.syncValue @value}}
         {{on "change" this.handleTypedValue}}
+        {{on "keydown" this.onKeydown}}
     />
 </div>

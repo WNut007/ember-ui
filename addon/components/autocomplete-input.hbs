@@ -8,6 +8,7 @@
             {{on "input" this.onInput}}
             {{on "blur" this.onBlur}}
             {{on "focus" this.onFocus}}
+            {{on "keydown" this.onKeydown}}
             autocomplete="nope"
             autofill="nope"
             ...attributes
@@ -35,7 +36,7 @@
             <a
                 href="javascript:;"
                 {{on "click" (fn this.selectResult result)}}
-                class="{{if (eq index 0) 'rounded-t'}}
+                class="{{if (eq index this.highlighted) 'on'}} {{if (eq index 0) 'rounded-t'}}
                     {{if (eq (add index 1) this.results.length) 'rounded-b border-b-0' 'border-b'}}
                     fleetbase-autocomplete-input--results-result flex px-4 py-2 text-gray-700 dark:text-gray-100 dark:hover:bg-gray-700 hover:bg-gray-50 border-gray-200 dark:border-gray-700"
             >

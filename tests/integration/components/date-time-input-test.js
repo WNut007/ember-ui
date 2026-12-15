@@ -192,7 +192,10 @@ module('Integration | Component | date-time-input', function (hooks) {
         await fillIn('[data-test-dti-text]', '31/02/2026 10:00');
         assert.deepEqual(calls, ['2026-12-05 18:30'], 'an impossible date is not sent');
         await blur('[data-test-dti-text]');
-        assert.dom('[data-test-dti-text]').hasValue('5 Dec 2026 18:30');
+        assert.dom('[data-test-dti-text]').hasValue('31/02/2026 10:00').hasClass('bad', 'it stays to be fixed');
+        await fillIn('[data-test-dti-text]', '6/12/2569 7.05');
+        assert.strictEqual(calls[1], '2026-12-06 07:05', 'a พ.ศ. year is read');
+        assert.dom('[data-test-dti-text]').doesNotHaveClass('bad');
     });
 
     test('a typed date without time keeps the time already set', async function (assert) {

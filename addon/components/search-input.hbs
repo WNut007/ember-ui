@@ -16,6 +16,7 @@
         class="form-input sc-search-input-field {{@inputClass}}"
         disabled={{@disabled}}
         {{on "input" this.onInput}}
+        {{on "keydown" this.onKeydown}}
     />
     {{#if this.statusText}}
         <span class="sc-search-input-status" role="status" aria-live="polite" data-test-search-status>{{this.statusText}}</span>

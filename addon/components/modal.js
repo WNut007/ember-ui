@@ -12,6 +12,7 @@ import arg from '../utils/decorators/arg';
 import { tracked } from '@glimmer/tracking';
 import { ref } from 'ember-ref-bucket';
 import window from 'ember-window-mock';
+import { firstField } from '../utils/active-row';
 
 function nextRunloop() {
     return new Promise((resolve) => next(resolve));
@@ -480,6 +481,11 @@ export default class Modal extends Component {
 
         this.showModal = true;
         this.args.onShow?.();
+
+        // QMS: a dialog starts in its first field, unless its content already took the focus
+        await afterRender();
+        const body = modalElement.querySelector('.flb--modal-body');
+        if (!this.isDestroyed && !body?.contains(document.activeElement)) firstField(body)?.focus({ preventScroll: true });
 
         if (this.usesTransition) {
             await transitionEnd(modalElement, this.transitionDuration);

@@ -4,6 +4,7 @@ import { action, get } from '@ember/object';
 import { getOwner } from '@ember/application';
 import { inject as service } from '@ember/service';
 import { getResourceDescriptor, resolveResourceKey, canOpenResource, openResource, resourceComponentName } from '../../../utils/resource-registry';
+import { isNewTabClick } from '../../../utils/row-drawer';
 import { unwrapRecord, resourceTitle } from '../../../utils/resource-identity';
 
 /**
@@ -117,6 +118,13 @@ export default class TableCellIdentityComponent extends Component {
 
     get wrapperClass() {
         return this.column.wrapperClass ?? 'max-w-md';
+    }
+
+    /** The record's own link: a plain click opens it here, Ctrl / middle click in a new tab. */
+    @action onLinkClick(event) {
+        if (isNewTabClick(event)) return;
+        event.preventDefault();
+        this.onClick(event);
     }
 
     @action onClick(event) {

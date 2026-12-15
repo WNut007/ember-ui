@@ -6,6 +6,7 @@ import { action, set } from '@ember/object';
 import { isArray } from '@ember/array';
 import { assert } from '@ember/debug';
 import { timeout, restartableTask } from 'ember-concurrency';
+import pickOnTab from '../utils/pick-on-tab';
 
 /**
  * FetchSelectComponent is a Glimmer component responsible for rendering a
@@ -187,6 +188,10 @@ export default class FetchSelectComponent extends Component {
      * Called when the select input is opened.
      * @action
      */
+    @action onKeydown(select, event) {
+        return pickOnTab(this.args.onKeydown, select, event);
+    }
+
     @action onOpen() {
         const { onOpen } = this.args;
 

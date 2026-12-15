@@ -58,6 +58,19 @@ module('Integration | Component | layout/resource/panel', function (hooks) {
         });
     });
 
+    test('an unsaved change shows in the footer, until it is saved', async function (assert) {
+        this.set('save', { perform: () => ({ isSuccessful: true, value: true }), isRunning: false });
+        await render(hbs`<Layout::Resource::Panel @resource={{this.resource}} @saveTask={{this.save}} @pojoResource={{true}}><input class="field" /></Layout::Resource::Panel>`);
+        assert.dom('[data-test-panel-footer]').doesNotHaveClass('is-unsaved');
+
+        await fillIn('.field', 'x');
+        assert.dom('[data-test-panel-footer]').hasClass('is-unsaved');
+        assert.dom('[data-test-panel-footer-unsaved]').hasText('Unsaved changes');
+
+        await click('[data-test-panel-footer-save]');
+        assert.dom('[data-test-panel-footer]').doesNotHaveClass('is-unsaved');
+    });
+
     module('rendering', function () {
         test('it renders a right-hand, full-height, backdrop-less overlay', async function (assert) {
             await render(hbs`<Layout::Resource::Panel @resource={{this.resource}} />`);

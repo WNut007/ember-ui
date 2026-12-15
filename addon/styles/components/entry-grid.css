@@ -1,0 +1,213 @@
+/* Line-item grids and bulk keying sheets: values from ShipCode QMS app.css (table.entry, .grid-foot, .cell-in). */
+body .sc-entry-grid {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+body .sc-entry-wrap {
+    overflow-x: auto;
+}
+body table.sc-entry {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    color: var(--text);
+}
+body table.sc-entry th {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+    font: 500 10.5px/1.2 var(--mono);
+    letter-spacing: 0.1em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--text-muted);
+    user-select: none;
+}
+body table.sc-entry th button {
+    all: unset;
+    cursor: pointer;
+}
+body table.sc-entry th button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+body table.sc-entry th.sortable button::after {
+    content: ' ↕';
+    opacity: 0.35;
+}
+body table.sc-entry th.sort-asc button::after {
+    content: ' ↑';
+    opacity: 1;
+    color: var(--accent);
+}
+body table.sc-entry th.sort-desc button::after {
+    content: ' ↓';
+    opacity: 1;
+    color: var(--accent);
+}
+body table.sc-entry td {
+    height: 44px;
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+body table.sc-entry .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+body table.sc-entry td.num input {
+    text-align: right;
+}
+body table.sc-entry td.handle {
+    width: 28px;
+    text-align: center;
+    color: var(--text-muted);
+    cursor: grab;
+}
+body table.sc-entry td.rownum,
+body table.sc-entry th.rownum {
+    width: 36px;
+    text-align: right;
+}
+body table.sc-entry td.rownum {
+    font: 12px var(--mono);
+    color: var(--text-muted);
+}
+body table.sc-entry .actions {
+    width: 44px;
+    text-align: center;
+}
+body table.sc-entry tbody tr:not(.empty):hover {
+    background: var(--surface-2);
+}
+body table.sc-entry tbody tr.active {
+    background: var(--accent-bg);
+}
+body table.sc-entry tbody tr.dragging {
+    opacity: 0.4;
+}
+body table.sc-entry tbody tr.drop-before td {
+    box-shadow: inset 0 2px 0 var(--accent);
+}
+body table.sc-entry tr.empty td {
+    padding: 28px;
+    text-align: center;
+    color: var(--text-muted);
+}
+body table.sc-entry tr.empty td > svg {
+    margin: 0 auto 6px;
+}
+body table.sc-entry tr.empty td > span {
+    display: block;
+}
+body table.sc-entry .form-input {
+    height: var(--control-h-sm);
+    min-height: var(--control-h-sm);
+    font-size: 13.5px;
+}
+body table.sc-entry tfoot td {
+    height: auto;
+    padding: 6px 8px;
+    border-bottom: 0;
+}
+body .sc-entry-delete {
+    all: unset;
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius);
+    color: var(--danger);
+    cursor: pointer;
+}
+body .sc-entry-delete:hover {
+    background: var(--danger-bg);
+}
+body .sc-entry-delete:focus-visible {
+    outline: 2px solid var(--accent);
+}
+body .sc-entry-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-top: 1px solid var(--border);
+}
+body .sc-entry-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--control-h-sm);
+    padding: 0 10px;
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: 13px;
+    color: var(--text);
+    cursor: pointer;
+}
+body .sc-entry-add:hover {
+    background: var(--surface-2);
+}
+body .sc-entry-hint {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* one input per cell, typed down a column */
+body table.sc-sheet tbody input.form-input {
+    height: 30px;
+    min-height: 30px;
+    padding: 0 6px;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+body table.sc-sheet tbody input:is([type='tel'], [type='number']) {
+    text-align: right;
+    font: 12px var(--mono);
+}
+body table.sc-sheet tbody input.form-input:hover {
+    border-color: var(--border);
+}
+body table.sc-sheet tbody tr.focus {
+    background: var(--surface-2);
+}
+body table.sc-sheet tbody tr.focus input.form-input,
+body table.sc-sheet tbody input.form-input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+}
+body table.sc-sheet tbody input.form-input.bad,
+body input.sc-date-text.bad.form-input,
+body .sc-dti:has(.sc-date-text.bad) {
+    border-color: var(--danger);
+}
+
+/* unsaved changes in an edit panel's footer (QMS .savebar.dirty) */
+body .sc-unsaved-note {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pending);
+}
+body .sc-panel-footer.is-unsaved {
+    border-top-color: var(--pending);
+    background: var(--pending-bg);
+}
+body .sc-unsaved-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--pending);
+}
+body .fleetbase-autocomplete-input--results-result.on {
+    background: var(--accent-bg);
+}

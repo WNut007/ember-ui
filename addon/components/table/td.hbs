@@ -8,11 +8,11 @@
             {{! An ExtensionComponent: a cell an extension registered from its own engine. }}
             {{#let (lazy-engine-component @column.cellComponent) as |cellComponent|}}
                 {{#if cellComponent}}
-                    {{component cellComponent column=@column row=@row value=@value}}
+                    {{component cellComponent column=@column row=@row value=@value href=@href}}
                 {{/if}}
             {{/let}}
         {{else if @column.cellComponent}}
-            {{component @column.cellComponent column=@column row=@row value=@value}}
+            {{component @column.cellComponent column=@column row=@row value=@value href=@href}}
         {{else}}
             <Table::Cell::Base @column={{@column}} @row={{@row}} @value={{@value}} />
         {{/if}}

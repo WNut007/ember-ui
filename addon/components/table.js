@@ -8,7 +8,7 @@ import { registerDestructor } from '@ember/destroyable';
 import { filter, alias } from '@ember/object/computed';
 import { getOwner } from '@ember/application';
 import DelayedFlag from '../utils/delayed-flag';
-import { primaryRowAction, openRowKeys, rowKey, closeOpenEditForm, neighbourRow } from '../utils/row-drawer';
+import { primaryColumn, primaryRowAction, rowHref, openRowKeys, rowKey, closeOpenEditForm, neighbourRow } from '../utils/row-drawer';
 
 // Removes every occurrence of the given items from `list`, in place.
 // Native equivalent of Ember's `removeObject(s)` array prototype extension,
@@ -104,6 +104,12 @@ export default class TableComponent extends Component {
         const panel = this.lookupService('resource-context-panel');
         return openRowKeys({ overlays: panel?.overlays ?? [], url: this.currentUrl }, this.rows);
     }
+
+    /** The primary cell of a page's own list (@linkRows) is a real link to the record. */
+    hrefFor = (row, column) => {
+        if (!this.args.linkRows || column !== primaryColumn(this.visibleColumns)) return null;
+        return rowHref(this.lookupService('host-router') ?? this.lookupService('router'), row);
+    };
 
     isRowOpen = (row) => {
         if (!this.primaryRowAction) return false;
@@ -580,52 +586,15 @@ export default class TableComponent extends Component {
         return this.selectedRows.map((_) => _.id);
     }
 
-    @action handleSort(column, event) {
+    /** As in QMS: one sorted column at a time; the first click ascending, every next one the other way round. */
+    @action handleSort(column) {
         if (!column.sortable) {
             return;
         }
 
-        const sortParam = column.sortParam || column.valuePath;
-        const isMultiSort = event?.shiftKey || false;
-
-        // Find existing sort for this column
-        const existingIndex = this.sortColumns.findIndex((col) => col.param === sortParam);
-
-        if (isMultiSort) {
-            // Multi-column sort mode (Shift+Click)
-            if (existingIndex >= 0) {
-                // Column already sorted - toggle direction or remove
-                const currentSort = this.sortColumns[existingIndex];
-                if (currentSort.direction === 'asc') {
-                    // Change to descending
-                    this.sortColumns[existingIndex] = { param: sortParam, direction: 'desc' };
-                } else {
-                    // Remove from sort
-                    this.sortColumns.splice(existingIndex, 1);
-                }
-            } else {
-                // Add new sort column
-                this.sortColumns.push({ param: sortParam, direction: 'asc' });
-            }
-        } else {
-            // Single column sort mode (Regular Click)
-            if (existingIndex >= 0 && this.sortColumns.length === 1) {
-                // Only this column is sorted - toggle direction
-                const currentSort = this.sortColumns[0];
-                if (currentSort.direction === 'asc') {
-                    this.sortColumns = [{ param: sortParam, direction: 'desc' }];
-                } else {
-                    // Remove sort
-                    this.sortColumns = [];
-                }
-            } else {
-                // Replace all sorts with this column
-                this.sortColumns = [{ param: sortParam, direction: 'asc' }];
-            }
-        }
-
-        // Trigger reactivity
-        this.sortColumns = [...this.sortColumns];
+        const param = column.sortParam || column.valuePath;
+        const current = this.sortColumns.length === 1 ? this.getSortColumn(param) : null;
+        this.sortColumns = [{ param, direction: current?.direction === 'asc' ? 'desc' : 'asc' }];
 
         // Build sort string and call callback
         const sortString = this.buildSortString();

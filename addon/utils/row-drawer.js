@@ -55,13 +55,37 @@ export function shouldOpenFromClick(event) {
  * cells, e.g. the order ID) function — not the ⋮ actions column.
  */
 export function primaryRowAction(columns = []) {
+    const column = primaryColumn(columns);
+    return column?.action ?? column?.onLinkClick ?? null;
+}
+
+/** The column primaryRowAction takes its action from: its cell is the record's link. */
+export function primaryColumn(columns = []) {
     for (const column of columns ?? []) {
-        if (!column || column.hidden) continue;
-        if (Array.isArray(column.actions)) continue;
-        if (typeof column.action === 'function') return column.action;
-        if (typeof column.onLinkClick === 'function') return column.onLinkClick;
+        if (!column || column.hidden || Array.isArray(column.actions)) continue;
+        if (typeof column.action === 'function' || typeof column.onLinkClick === 'function') return column;
     }
     return null;
+}
+
+/**
+ * The address of a row's record on the list page that is open ("….places.index" -> "….places.index.details"), so the
+ * record can be opened in a new tab. Null where the list has no such page.
+ */
+export function rowHref(router, row) {
+    const key = rowKey(row);
+    const list = /^(.*?\.index)(\.|$)/.exec(router?.currentRouteName ?? '')?.[1];
+    if (!key || !list || typeof router.urlFor !== 'function') return null;
+    try {
+        return router.urlFor(`${list}.details`, String(key));
+    } catch {
+        return null;
+    }
+}
+
+/** A click the browser should handle itself: open the link in a new tab or window, or download it. */
+export function isNewTabClick(event) {
+    return Boolean(event && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0));
 }
 
 /** Keys of the records whose drawer is open: context-panel overlays + the record id in the current URL. */

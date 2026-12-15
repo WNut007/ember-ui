@@ -55,6 +55,7 @@
         <Table
             @rows={{@data}}
             @columns={{this.columns}}
+            @linkRows={{true}}
             {{! These three default to true but must remain switchable off: `or` would treat
                 an explicit `false` exactly like an omitted argument. }}
             @selectable={{if (is-empty @selectable) true @selectable}}

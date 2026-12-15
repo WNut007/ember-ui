@@ -3,17 +3,23 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { parse, parseISO, format, isValid } from 'date-fns';
+import parseTypedDate from '../utils/typed-date';
+import installSaveGuard from '../utils/save-guard';
+import sayBadField from '../utils/say-bad-field';
 
-/** "24/11/2026 06:46", "24/11/2026", "1/2/2026 6:05", also with - or . between the date parts. */
-const TYPED = /^\s*(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})(?:[\sT,]+(\d{1,2})[:.](\d{2}))?\s*$/;
+/** A time at the end of the text, after the date: " 06:46", ", 6.05". */
+const TIME = /[\sT,]+(\d{1,2})[:.](\d{2})\s*$/;
 
-export function parseTyped(text) {
-    const match = TYPED.exec(text ?? '');
-    if (!match) return null;
-    const [, d, m, y, hh = '0', mm = '0'] = match;
-    const date = new Date(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm));
-    if (date.getDate() !== Number(d) || date.getMonth() !== Number(m) - 1 || Number(hh) > 23 || Number(mm) > 59) return null;
-    return { date, hasTime: match[4] !== undefined };
+/** "24/11/2026 06:46", "24/11/2569", "1-2-26 6:05": a date as utils/typed-date reads it, with an optional time. */
+export function parseTyped(text, options) {
+    const time = /[/.-].*[/.-]/.test(text ?? '') || /[:]/.test(text ?? '') ? TIME.exec(text) : null;
+    const date = parseTypedDate(time ? text.slice(0, time.index) : text, options);
+    if (!date) return null;
+    if (!time) return { date, hasTime: false };
+    const [hours, minutes] = [Number(time[1]), Number(time[2])];
+    if (hours > 23 || minutes > 59) return null;
+    date.setHours(hours, minutes);
+    return { date, hasTime: true };
 }
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -21,6 +27,7 @@ const pad = (n) => String(n).padStart(2, '0');
 export default class DateTimeInputComponent extends Component {
     @service intl;
     @tracked editing = false;
+    @tracked bad = false;
     @tracked timeFormat = 'HH:mm';
     @tracked dateFormat = 'yyyy-MM-dd';
     @tracked dateTimeFormat = 'yyyy-MM-dd HH:mm';
@@ -31,6 +38,7 @@ export default class DateTimeInputComponent extends Component {
         super(...arguments);
 
         this.syncValue(this.args.value);
+        installSaveGuard(sayBadField(this));
     }
 
     syncValue(value) {
@@ -74,21 +82,41 @@ export default class DateTimeInputComponent extends Component {
     }
 
     @action endEdit() {
-        this.editing = false;
+        // wrong text stays to be fixed; the readable text comes back with a good date
+        if (!this.bad) this.editing = false;
     }
 
-    /** Typed text: dd/mm/yyyy [HH:mm]. Invalid text is put back to the last good value. */
+    /** Typed text: dd/mm/yyyy [HH:mm]. Text that is no date stays, with a red border, and blocks saving (as QMS). */
     @action commitText({ target }) {
         const text = (target.value ?? '').trim();
-        if (!text) return;
-        const typed = parseTyped(text);
+        this.bad = false;
+        if (!text || text === this.displayValue) return;
+        const typed = parseTyped(text, { thai: this.locale.startsWith('th') });
         if (!typed) {
-            target.value = this.displayValue;
+            this.bad = true;
             return;
         }
         this.date = format(typed.date, this.dateFormat);
         if (typed.hasTime || !this.time) this.time = format(typed.date, this.timeFormat);
         this.emit();
+    }
+
+    /** Enter checks the typed date (a wrong one keeps Enter from saving); Alt+↓ opens the calendar. */
+    @action onKeydown(event) {
+        if (event.key === 'Enter') {
+            this.commitText(event);
+            if (this.bad) event.preventDefault();
+        } else if (event.key === 'ArrowDown' && event.altKey) {
+            event.preventDefault();
+            this.openPicker();
+        }
+    }
+
+    /** A day chosen in the calendar: the focus goes back to the text. */
+    @action onPicked(event) {
+        this.bad = false;
+        this.update('date', event);
+        this.textInput?.focus();
     }
 
     @action openPicker() {

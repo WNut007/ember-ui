@@ -4,7 +4,9 @@
 <div class="ui-date-time-input sc-dti {{if @disabled 'is-disabled'}}" ...attributes>
     <input
         type="text"
-        class="sc-dti-text"
+        class="sc-dti-text sc-date-text {{if this.bad 'bad'}}"
+        aria-invalid={{if this.bad "true"}}
+        title={{if this.bad (t "ember-ui.components.date-picker.type-as")}}
         value={{this.displayValue}}
         placeholder={{t "ember-ui.components.date-time-input.placeholder"}}
         aria-label={{t "ember-ui.components.date-time-input.date-time"}}
@@ -14,6 +16,8 @@
         {{on "focus" this.startEdit}}
         {{on "change" this.commitText}}
         {{on "blur" this.endEdit}}
+        {{on "keydown" this.onKeydown}}
+        {{did-insert (fn this.setNode "textInput")}}
     />
     <button type="button" class="sc-dti-btn" aria-label={{t "ember-ui.components.date-time-input.open-picker"}} disabled={{@disabled}} data-test-dti-picker {{on "click" this.openPicker}}>
         <PhIcon @name="calendar-blank" @size="16" />
@@ -29,7 +33,7 @@
             tabindex="-1"
             disabled={{@disabled}}
             {{did-insert (fn this.setNode "dateInput")}}
-            {{on "input" (fn this.update "date")}}
+            {{on "input" this.onPicked}}
         />
         <Input
             @type="time"

@@ -3,10 +3,13 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { getOwner } from '@ember/application';
+import { later } from '@ember/runloop';
+import { registerDestructor } from '@ember/destroyable';
 import contextComponentCallback from '@fleetbase/ember-core/utils/context-component-callback';
 import applyContextComponentArguments from '@fleetbase/ember-core/utils/apply-context-component-arguments';
 import { getResourceDescriptor, resolveResourceKey, readDescriptor } from '../../../utils/resource-registry';
 import { resourceTitle, resourceIdentifier, resourceImage } from '../../../utils/resource-identity';
+import { firstField } from '../../../utils/active-row';
 import lookupResourceView, { mergeHeaderButtons } from '../../../utils/resource-view';
 
 export default class LayoutResourcePanelComponent extends Component {
@@ -29,7 +32,9 @@ export default class LayoutResourcePanelComponent extends Component {
     @tracked overlayContext;
 
     /** Unsaved-changes guard (9a-2 review 4): set once the user types/toggles in the form, baseline at first touch. */
-    _touched = false;
+    @tracked _touched = false;
+    @tracked _saving = null;
+    _openedAt = Date.now();
     _baseline = null;
 
     snapshot() {
@@ -44,16 +49,42 @@ export default class LayoutResourcePanelComponent extends Component {
 
     /** First pointer/focus inside the body: remember the form as it was set up (defaults, onOpen setup). */
     @action takeBaseline() {
-        if (this._baseline === null) this._baseline = this.snapshot();
+        if (this._baseline === null || this.wasSaved) this._baseline = this.snapshot();
     }
 
-    @action markTouched() {
+    /** Not while the form is still filling itself in, nor for a search box inside it (QMS trackDirty). */
+    @action markTouched(event) {
+        if ((this._touched && !this.wasSaved) || (event?.isTrusted && Date.now() - this._openedAt < 800)) return;
+        if (event?.target?.matches?.('input[type="search"], .ember-power-select-search-input, .sc-search-input-field')) return;
+        this._saving = null;
         this._touched = true;
+    }
+
+    /** "มีการแก้ไขที่ยังไม่บันทึก" in the footer. */
+    get showsUnsaved() {
+        return this._touched && !this.wasSaved && !this.args.noUnsavedGuard;
+    }
+
+    /** The save task, remembered while it runs: a panel that stays open after a save has nothing unsaved. */
+    get saveTask() {
+        const { saveTask } = this.args;
+        if (!saveTask) return saveTask;
+        const component = this;
+        return {
+            get isRunning() {
+                return saveTask.isRunning;
+            },
+            perform: (...args) => (component._saving = saveTask.perform(...args)),
+        };
+    }
+
+    get wasSaved() {
+        return Boolean(this._saving?.isSuccessful && this._saving.value);
     }
 
     /** A form panel (save task) whose record or fields changed since it opened. Details drawers are never dirty. */
     get isDirty() {
-        if (!this.args.saveTask || this.args.noUnsavedGuard) return false;
+        if (!this.args.saveTask || this.args.noUnsavedGuard || this.wasSaved) return false;
         if (this._touched) return true;
         const resource = this.resource;
         if (resource && !resource.isNew && resource.hasDirtyAttributes) return true;
@@ -123,6 +154,14 @@ export default class LayoutResourcePanelComponent extends Component {
     constructor() {
         super(...arguments);
         applyContextComponentArguments(this);
+        if (typeof window === 'undefined') return;
+        const onBeforeUnload = (event) => {
+            if (!this.hasFooter || !this.showsUnsaved) return;
+            event.preventDefault();
+            event.returnValue = '';
+        };
+        window.addEventListener('beforeunload', onBeforeUnload);
+        registerDestructor(this, () => window.removeEventListener('beforeunload', onBeforeUnload));
     }
 
     @action setOverlayContext(overlayContext) {
@@ -159,6 +198,17 @@ export default class LayoutResourcePanelComponent extends Component {
                 return contextComponentCallback(this, 'onPressCancel', resource);
             },
         });
+    }
+
+    /** A new record starts in its first field. */
+    #focusFirst() {
+        const body = this.bodyNode;
+        if (body && !body.contains(document.activeElement)) firstField(body)?.focus({ preventScroll: true });
+    }
+
+    @action setBody(element) {
+        this.bodyNode = element;
+        if (this.args.saveTask && this.resource?.isNew) later(this, this.#focusFirst, 60);
     }
 
     @action onOpen() {

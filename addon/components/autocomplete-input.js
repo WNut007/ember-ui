@@ -15,6 +15,7 @@ export default class AutocompleteInputComponent extends Component {
     @tracked queryParams = {};
     @tracked results = [];
     @tracked shouldHideResults = false;
+    @tracked highlighted = 0;
     @tracked selected;
 
     @computed('results.length', 'shouldHideResults') get hideResults() {
@@ -33,6 +34,29 @@ export default class AutocompleteInputComponent extends Component {
     overrideDefaultValue(key, value) {
         if (!isBlank(value)) {
             this[key] = value;
+        }
+    }
+
+    /** QMS lists: ↓ opens, ↑ / ↓ move, Enter or Tab (with text typed) pick, Esc closes the list only. */
+    @action onKeydown(event) {
+        const last = this.results.length - 1;
+        if (last < 0) return;
+        if (this.hideResults) {
+            if (event.key !== 'ArrowDown') return;
+            event.preventDefault();
+            this.highlighted = 0;
+            this.shouldHideResults = false;
+        } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            this.highlighted = Math.min(last, Math.max(0, this.highlighted + (event.key === 'ArrowDown' ? 1 : -1)));
+        } else if (event.key === 'Enter' || (event.key === 'Tab' && !event.shiftKey && event.target.value.trim())) {
+            event.preventDefault();
+            this.selectResult(this.results[this.highlighted]);
+            this.shouldHideResults = true;
+        } else if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            this.shouldHideResults = true;
         }
     }
 
@@ -100,6 +124,7 @@ export default class AutocompleteInputComponent extends Component {
         // check results
         if (isArray(results)) {
             this.results = results;
+            this.highlighted = 0;
             this.shouldHideResults = false;
         } else {
             this.results = [];

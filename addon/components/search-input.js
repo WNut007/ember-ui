@@ -66,6 +66,13 @@ export default class SearchInputComponent extends Component {
         if (typeof this.args.onSearch === 'function') this.args.onSearch(event);
     }
 
+    /** Enter searches with what is typed. */
+    @action onKeydown(event) {
+        if (event.key !== 'Enter' || event.isComposing) return;
+        event.preventDefault();
+        if (typeof this.args.onSearch === 'function') this.args.onSearch(event);
+    }
+
     @action onRouteWillChange() {
         if (this.pending) this._transitionSinceKey = true;
     }

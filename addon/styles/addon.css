@@ -60,6 +60,7 @@
 @import 'components/card-grid.css';
 @import 'components/report-builder.css';
 @import 'components/query-builder.css';
+@import 'components/entry-grid.css';
 @import 'components/activity-log.css';
 @import 'components/smart-nav-menu.css';
 @import 'components/template-builder.css';
