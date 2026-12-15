@@ -312,15 +312,6 @@ body[data-theme='dark'] .fleetbase-next-container {
     @apply transform transition ease-in-out duration-500 pointer-events-auto bg-white shadow-next-nav;
 }
 
-.next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel .next-content-overlay-panel-cancel-button {
-    @apply rounded-full flex items-center justify-center w-7 h-7 bg-gray-100 ml-2;
-    cursor: default;
-}
-
-.next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel .next-content-overlay-panel-cancel-button:hover {
-    @apply bg-gray-200;
-}
-
 .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel .next-content-overlay-panel-maximize-button,
 .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel .next-content-overlay-panel-minimize-button {
     @apply rounded flex items-center justify-center w-8 h-7 bg-gray-100 ml-2;
@@ -385,14 +376,6 @@ body[data-theme='dark'] .next-content-overlay.minimized .next-content-overlay-pa
 
 body[data-theme='dark'] .next-content-overlay .next-content-overlay-panel-container .next-content-overlay-panel {
     @apply bg-gray-900;
-}
-
-body[data-theme='dark'] .next-content-overlay .next-content-overlay-panel-container .next-content-overlay-panel .next-content-overlay-panel-cancel-button {
-    @apply bg-gray-700;
-}
-
-body[data-theme='dark'] .next-content-overlay .next-content-overlay-panel-container .next-content-overlay-panel .next-content-overlay-panel-cancel-button:hover {
-    @apply bg-gray-500;
 }
 
 body[data-theme='dark'] .next-content-overlay .next-content-overlay-panel-container .next-content-overlay-panel .next-content-overlay-panel-maximize-button,
@@ -1368,7 +1351,7 @@ body[data-theme='dark'] .next-view-header .next-view-header-right .next-user-but
 .next-view-section-subheader {
     display: grid;
     /* the buttons are never cut off: the title and the search box give way first */
-    grid-template-columns: minmax(100px, auto) minmax(min-content, 1fr);
+    grid-template-columns: fit-content(50%) minmax(0, 1fr);
 }
 
 .next-view-section-footer.next-view-section-footer-grid {

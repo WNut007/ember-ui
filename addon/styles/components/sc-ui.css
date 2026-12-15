@@ -215,7 +215,7 @@ body[data-theme] .sc-kpi-card {
     vertical-align: -0.125em;
 }
 
-/* The drawer close button keeps its old class (tests, custom headers): beat next.css's round grey style. */
+/* Every header button of a drawer is full size, the close button included. */
 body[data-theme] .next-content-overlay .next-content-overlay-panel-container .next-content-overlay-panel .sc-header-btn,
 .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel .sc-header-btn {
     width: var(--control-h);

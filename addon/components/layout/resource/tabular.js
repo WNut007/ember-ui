@@ -134,7 +134,7 @@ export default class LayoutResourceTabularComponent extends Component {
         if (!isBlank(bulkSearchValue) && typeof onClearBulkSearch === 'function') onClearBulkSearch();
         if (!controller) return;
         this.filters.reset(controller);
-        if (get(controller, 'page') > 1) set(controller, 'page', 1);
+        if (controller.page > 1) set(controller, 'page', 1);
     }
 
     @action setColumns(columns) {

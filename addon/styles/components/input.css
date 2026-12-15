@@ -473,10 +473,11 @@ body[data-theme='dark'] .iti__divider {
  * Checkbox + radio = ShipCode QMS design A ("solid"): 18x18, 1.5px --text-muted border, square checkbox / round radio,
  * checked = --accent with a tick, indeterminate = a bar. Opt out with data-native. The selectors stay one element + one
  * attribute (what it takes to beat @tailwindcss/forms, which console.css loads later); everything else is in :where(),
- * so a component rule that hides its input (switches, choice cards, chips) still wins.
+ * so a component rule that hides its input (switches, choice cards, chips) still wins. [class~='hidden'], not .hidden:
+ * Tailwind copies every rule that names the class into each `@apply hidden`.
  */
-input[type='checkbox']:where(:not([data-native], [hidden], .hidden, .sr-only)),
-input[type='radio']:where(:not([data-native], [hidden], .hidden, .sr-only)) {
+input[type='checkbox']:where(:not([data-native], [hidden], [class~='hidden'], [class~='sr-only'])),
+input[type='radio']:where(:not([data-native], [hidden], [class~='hidden'], [class~='sr-only'])) {
     -webkit-appearance: none;
     appearance: none;
     display: inline-grid;
@@ -498,11 +499,11 @@ input[type='radio']:where(:not([data-native], [hidden], .hidden, .sr-only)) {
         background-color 0.12s,
         border-color 0.12s;
 }
-input[type='radio']:where(:not([data-native], [hidden], .hidden, .sr-only)) {
+input[type='radio']:where(:not([data-native], [hidden], [class~='hidden'], [class~='sr-only'])) {
     border-radius: 50%;
 }
-input[type='checkbox']:where(:not([data-native], [hidden], .hidden, .sr-only))::before,
-input[type='radio']:where(:not([data-native], [hidden], .hidden, .sr-only))::before {
+input[type='checkbox']:where(:not([data-native], [hidden], [class~='hidden'], [class~='sr-only']))::before,
+input[type='radio']:where(:not([data-native], [hidden], [class~='hidden'], [class~='sr-only']))::before {
     content: '';
     width: 12px;
     height: 12px;
@@ -511,7 +512,7 @@ input[type='radio']:where(:not([data-native], [hidden], .hidden, .sr-only))::bef
     transform: scale(0);
     transition: transform 0.12s;
 }
-input[type='radio']:where(:not([data-native], [hidden], .hidden, .sr-only))::before {
+input[type='radio']:where(:not([data-native], [hidden], [class~='hidden'], [class~='sr-only']))::before {
     width: 8px;
     height: 8px;
     border-radius: 50%;

@@ -59,24 +59,24 @@
 .sc-ov-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    height: 40px;
+    gap: 6px;
+    height: var(--control-h);
     padding: 0 14px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-bright);
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--text);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
     white-space: nowrap;
 }
 
 .sc-ov-btn:hover {
-    background: var(--surface-3);
+    border-color: var(--text-muted);
 }
 
 .sc-ov-btn-icon {
-    width: 40px;
+    width: var(--control-h);
     justify-content: center;
     padding: 0;
 }
@@ -115,7 +115,7 @@
     font-weight: 600;
 }
 
-/* Overview header: brand tile, and the dashboard switcher / ⋯ as 40px icon buttons beside the refresh button */
+/* Overview header: brand tile, and the dashboard switcher / ⋯ as 38px icon buttons beside the refresh button */
 .sc-ov-logo {
     display: inline-flex;
     flex-shrink: 0;
@@ -128,19 +128,19 @@
 }
 
 .sc-ov-header .sc-ov-dashboard-actions .btn-wrapper > .btn {
-    width: 40px;
-    height: 40px;
+    width: var(--control-h);
+    height: var(--control-h);
     padding: 0;
     justify-content: center;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-bright);
     border-radius: var(--radius);
     background: var(--surface);
-    color: var(--text-dim);
+    color: var(--text);
     box-shadow: none;
 }
 
 .sc-ov-header .sc-ov-dashboard-actions .btn-wrapper > .btn:hover {
-    background: var(--surface-3);
+    border-color: var(--text-muted);
 }
 
 .sc-ov-header .sc-ov-dashboard-actions .btn-wrapper > .btn svg {

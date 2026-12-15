@@ -1361,6 +1361,11 @@ body .next-table-wrapper.has-floating-pagination {
 
 body .next-table-wrapper.has-floating-pagination > table {
     align-self: start;
+    height: auto; /* rows keep their own height, also when there is only one */
+}
+
+body .next-table-wrapper.has-floating-pagination > table:has(.next-table-empty-state-row) {
+    height: 100%;
 }
 
 body .next-table-wrapper.has-floating-pagination > .floating-pagination {
@@ -1369,7 +1374,7 @@ body .next-table-wrapper.has-floating-pagination > .floating-pagination {
 }
 
 /* an empty list fills the card down to the pager, whose top border is the line between them */
-body[data-theme] .next-table-wrapper table tbody tr > td:has(> .es) {
+body[data-theme] .next-table-wrapper table tbody tr.next-table-empty-state-row > td {
     border-bottom: 0;
 }
 

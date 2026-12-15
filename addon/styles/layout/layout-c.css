@@ -308,7 +308,8 @@ body[data-theme] .emberTagInput.form-input,
 body[data-theme] .ember-power-select-trigger.form-input,
 body[data-theme] .ember-power-select-trigger.form-select,
 /* the date + time field is a <div class="form-input"> around its text input: same surface as the other fields */
-body[data-theme] .ui-date-time-input.sc-dti.form-input {
+body[data-theme] .ui-date-time-input.sc-dti.form-input,
+body[data-theme] .click-to-copy.form-input {
     border: 1px solid var(--border-bright);
     border-radius: var(--radius);
     background-color: var(--surface);
@@ -324,16 +325,26 @@ body[data-theme] select.form-input,
 body[data-theme] button.form-input,
 body[data-theme] .ember-power-select-trigger.form-input:not(.ember-power-select-multiple-trigger),
 body[data-theme] .ember-power-select-trigger.form-select:not(.ember-power-select-multiple-trigger),
-body[data-theme] .ui-date-time-input.sc-dti.form-input {
+body[data-theme] .ui-date-time-input.sc-dti.form-input,
+body[data-theme] .click-to-copy.form-input {
     height: var(--sc-field-h, var(--control-h));
     min-height: var(--sc-field-h, var(--control-h));
     padding-top: 0;
     padding-bottom: 0;
 }
 
+body[data-theme] .click-to-copy.form-input,
 body[data-theme] .ember-power-select-trigger:is(.form-input, .form-select):not(.ember-power-select-multiple-trigger) {
     display: flex;
     align-items: center;
+}
+/* a currency field on its own is a field; only the one inside a money input has no padding */
+body[data-theme] .money-input-currency-selector.ember-power-select-trigger:is(.form-input, .form-select) {
+    padding-left: 10px !important;
+}
+/* the trigger's own 10px is the only left padding */
+body[data-theme] .ember-power-select-trigger:is(.form-input, .form-select):not(.ember-power-select-multiple-trigger) :is(.ember-power-select-selected-item, .ember-power-select-placeholder) {
+    margin-left: 0;
 }
 
 body[data-theme] .ember-power-select-multiple-trigger.ember-power-select-multiple-trigger:is(.form-input, .form-select),
@@ -345,12 +356,12 @@ body[data-theme] .emberTagInput.form-input {
 }
 
 /* 10px sides, unless the field makes room for an icon or a button with its own pl-* / pr-* class */
-body[data-theme] :is(input, select, button).form-input:not([class*='pl-'], [class*='px-'], [type='checkbox'], [type='radio']),
+body[data-theme] :is(input, select, button).form-input:where(:not([class*='pl-'], [class*='px-'], [type='checkbox'], [type='radio'])),
 body[data-theme] select.form-select,
 body[data-theme] .ember-power-select-trigger:is(.form-input, .form-select) {
     padding-left: 10px;
 }
-body[data-theme] :is(input, button).form-input:not([class*='pr-'], [class*='px-'], [type='checkbox'], [type='radio']) {
+body[data-theme] :is(input, button).form-input:where(:not([class*='pr-'], [class*='px-'], [type='checkbox'], [type='radio'])) {
     padding-right: 10px;
 }
 
@@ -408,10 +419,10 @@ body[data-theme] .has-error :is(.form-input, .form-select) {
 }
 
 /* form grid: 14px between rows, 16px between columns */
-body[data-theme] .grid:has(> .input-group) {
+body[data-theme] [class~='grid']:has(> .input-group) {
     gap: 14px 16px;
 }
-body[data-theme] .grid > .input-group {
+body[data-theme] [class~='grid'] > .input-group {
     margin-bottom: 0;
 }
 
@@ -423,6 +434,14 @@ body[data-theme] .input-group .input-label {
     font-size: 12px;
     font-weight: 500;
     line-height: 18px;
+}
+
+/* the help icon sits on the label's own line */
+.sc-label-help {
+    display: flex;
+    align-items: center;
+    height: 18px;
+    margin-left: 8px;
 }
 
 body[data-theme] .input-error,
@@ -580,15 +599,6 @@ body .sc-settings-row-control > .fleetbase-select,
 body .sc-settings-row-control > .sc-settings-select {
     width: 300px;
     max-width: 100%;
-}
-
-/* the shared select's trigger (settings pages, Filter::Select in the filters panel, modals) on the theme tokens: the
-   PowerSelect trigger has no .form-input, so without this it keeps the default white fill in Midnight. Disabled
-   triggers keep the read-only look; toolbar triggers keep their own, more specific rule. */
-body[data-theme] .sc-settings-select-trigger:not([aria-disabled='true']) {
-    background-color: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
 }
 
 body .sc-unit-input {

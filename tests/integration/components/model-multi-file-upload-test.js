@@ -245,14 +245,14 @@ module('Integration | Component | model-multi-file-upload', function (hooks) {
             await settled();
 
             assert.dom('.dropzone').containsText('Uploading...', 'the dropzone is replaced by a progress state');
-            assert.strictEqual(find('.file-dropzone'), null, 'no further files can be dropped mid-upload');
+            assert.dom('input[type="file"]').doesNotExist('no further files can be dropped mid-upload');
             assert.dom('.bg-blue-100').containsText('big-video.mp4', 'the queued file is listed by name');
             assert.dom('.bg-blue-100').containsText('%', 'with its progress');
 
             pending.resolve();
             await settled();
 
-            assert.dom('.file-dropzone').exists('the dropzone comes back once the upload settles');
+            assert.dom('.file-dropzone').doesNotContainText('Uploading...', 'the dropzone comes back once the upload settles');
         });
     });
 

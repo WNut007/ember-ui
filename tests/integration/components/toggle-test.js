@@ -50,12 +50,12 @@ module('Integration | Component | toggle', function (hooks) {
             probe.remove();
         });
 
-        test('the switch is 40 x 22 with an 18px knob', async function (assert) {
+        test('the switch is 40 x 22 with a 16px knob', async function (assert) {
             await render(hbs`<Toggle />`);
 
             assert.strictEqual(track().offsetWidth, 40);
             assert.strictEqual(track().offsetHeight, 22);
-            assert.strictEqual(find('.sc-toggle-knob').offsetWidth, 18);
+            assert.strictEqual(find('.sc-toggle-knob').offsetWidth, 16);
         });
 
         test('a label is rendered beside the switch', async function (assert) {
@@ -80,7 +80,7 @@ module('Integration | Component | toggle', function (hooks) {
         test('a disabled toggle is dimmed and flagged', async function (assert) {
             await render(hbs`<Toggle @disabled={{true}} />`);
 
-            assert.dom(SWITCH).hasClass('opacity-50');
+            assert.strictEqual(getComputedStyle(find(SWITCH)).opacity, '0.5', 'the switch is dimmed');
             // Glimmer renders a `true` attribute value as a valueless attribute.
             assert.dom(SWITCH).hasAttribute('data-disabled', '', 'the switch is flagged disabled');
         });
@@ -173,7 +173,7 @@ module('Integration | Component | toggle', function (hooks) {
             await render(hbs`<Toggle @permission="forbidden" @onToggle={{this.onToggle}} />`);
             await click(SWITCH);
 
-            assert.dom(SWITCH).hasClass('opacity-50');
+            assert.strictEqual(getComputedStyle(find(SWITCH)).opacity, '0.5', 'the switch is dimmed');
             assert.dom('.ember-attacher').exists('an unauthorized tooltip is attached');
             assert.deepEqual(toggles, []);
         });

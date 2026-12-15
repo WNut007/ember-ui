@@ -18,7 +18,7 @@ function kindOf(column) {
     const path = typeof column.valuePath === 'string' ? column.valuePath : '';
     if (column.cellComponent === 'table/cell/currency' || NUMBER.test(path)) return 'number';
     if (DATE.test(path)) return 'date';
-    if (CODE.test(path) && path !== 'phone_number') return 'code';
+    if (CODE.test(path) && !/(phone_number|postal_code)$/.test(path)) return 'code';
     return null;
 }
 

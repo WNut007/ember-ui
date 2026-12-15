@@ -14,6 +14,7 @@ module('Unit | Utility | table-cell-kind', function () {
             ['name', null],
             ['status', null],
             ['phone_number', null],
+            ['postal_code', null],
             [undefined, null],
         ]) {
             assert.strictEqual(tableCellKind({ valuePath }), kind, String(valuePath));

@@ -196,7 +196,8 @@ module('Integration | Component | table/cell', function (hooks) {
 
             assert.dom('th').hasClass('is-sorted');
             assert.dom('th').hasAttribute('aria-sort', 'descending');
-            assert.dom('.sort-icon.ph-arrow-down-bold').exists('one bold arrow for the active direction');
+            assert.dom('.sort-icon').exists({ count: 1 });
+            assert.dom('.sort-icon.is-descending').hasText('↓', 'one arrow for the active direction');
         });
 
         test('an unsortable header is not a control', async function (assert) {
