@@ -273,7 +273,7 @@ module('Integration | Component | layout/header', function (hooks) {
             await click(USER_TRIGGER);
 
             assert.dom('[data-test-theme-picker]').exists('the theme picker is rendered');
-            assert.dom('[data-test-theme-option]').exists({ count: 3 });
+            assert.dom('[data-test-theme-option]').exists({ count: 4 });
             assert.dom('.next-header-menu-item-dd-content [role="checkbox"]').doesNotExist('no dark mode switch');
         });
 

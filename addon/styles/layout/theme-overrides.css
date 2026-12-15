@@ -254,6 +254,12 @@ body[data-theme] .fleet-ops-kpi-tile-pop:hover {
 .sc-theme-swatch-slate > span:last-child {
     background: #2563eb;
 }
+.sc-theme-swatch-green > span:first-child {
+    background: #f6f5f1;
+}
+.sc-theme-swatch-green > span:last-child {
+    background: #1f4d2b;
+}
 .sc-theme-swatch-midnight > span:first-child {
     background: #0e1116;
 }

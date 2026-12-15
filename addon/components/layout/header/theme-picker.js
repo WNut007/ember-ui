@@ -3,7 +3,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 
 /**
- * Profile menu theme picker: Light Paper / Slate / Midnight (tokens in styles/layout/themes.css).
+ * Profile menu theme picker: Light Paper / Slate / Midnight / QMS Green (tokens in styles/layout/themes.css).
  * A host theme service that supports the named themes (`supportsUiThemes`, Ship Code console) gets the name;
  * otherwise the choice falls back to Fleetbase's light / dark modes.
  */
@@ -11,6 +11,7 @@ export const UI_THEMES = [
     { id: 'light', label: 'Light Paper' },
     { id: 'slate', label: 'Slate' },
     { id: 'midnight', label: 'Midnight' },
+    { id: 'green', label: 'QMS Green' },
 ];
 
 export default class LayoutHeaderThemePickerComponent extends Component {
