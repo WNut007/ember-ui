@@ -1098,3 +1098,49 @@ body .sc-page-subtitle {
     text-overflow: ellipsis;
     max-width: 100%;
 }
+
+/* ── Drawer layout: the header, the tab bar and the footer stay; only the body scrolls, down to its last line ─────── */
+body[data-theme] .next-content-overlay.full-height > .next-content-overlay-panel-container > .next-content-overlay-panel {
+    display: flex;
+    flex-direction: column;
+}
+body[data-theme] .next-content-overlay.full-height > .next-content-overlay-panel-container > .next-content-overlay-panel > .next-content-overlay-panel-body {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+}
+body[data-theme] .next-content-overlay-panel-body-inner-wrapper:has(> .tab-navigation) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+body[data-theme] .next-content-overlay-panel-body-inner-wrapper > .tab-navigation {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+}
+body[data-theme] .next-content-overlay-panel-body-inner-wrapper > .tab-navigation > .tab-list {
+    flex: none;
+}
+body[data-theme] .next-content-overlay-panel-body-inner-wrapper > .tab-navigation > .tab-content {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+    overflow: hidden auto;
+}
+
+/* section bars line up with the 16px of the section body under them */
+body[data-theme] .next-content-overlay .next-content-panel > .next-content-panel-header {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+/* panel head inside forms and drawers: 14px / 600 (QMS .panel-head h2); required * 2px after the label */
+body[data-theme] .next-content-panel > .next-content-panel-header .next-content-panel-title,
+body[data-theme] .next-content-panel > .next-content-panel-header .panel-title {
+    font-size: 14px;
+    font-weight: 600;
+}

@@ -69,6 +69,28 @@
                 {{/each}}
             </:meta>
         </Layout::Resource::Panel::Identity>
+    {{else if this.editIdentity}}
+        {{! An edit panel: photo + name + code, above the scrolling body, so it stays in view while the form scrolls. }}
+        <Layout::Resource::Panel::Identity
+            @resource={{this.resource}}
+            @title={{or @headerTitle this.editIdentity.title}}
+            @icon={{this.editIdentity.icon}}
+            @image={{this.editIdentity.image}}
+            @fallbackSrc={{this.editIdentity.fallback}}
+            @round={{this.editIdentity.round}}
+            @authSchema={{this.authSchema}}
+            @saveTask={{unless this.hasFooter @saveTask}}
+            @saveDisabled={{@saveDisabled}}
+            @pojoResource={{@pojoResource}}
+            @saveOptions={{@saveOptions}}
+            @onPressCancel={{this.onPressCancel}}
+            @actionButtons={{this.actionButtons}}
+            class="is-compact resource-panel-header {{@headerClass}}"
+        >
+            <:meta>
+                {{#if this.editIdentity.code}}<span class="sc-drawer-header-code" data-test-drawer-header-code>{{this.editIdentity.code}}</span>{{/if}}
+            </:meta>
+        </Layout::Resource::Panel::Identity>
     {{else}}
         <Layout::Resource::Panel::Header
             @authSchema={{this.authSchema}}

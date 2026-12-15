@@ -5,6 +5,8 @@ import { action } from '@ember/object';
 import { getOwner } from '@ember/application';
 import contextComponentCallback from '@fleetbase/ember-core/utils/context-component-callback';
 import applyContextComponentArguments from '@fleetbase/ember-core/utils/apply-context-component-arguments';
+import { getResourceDescriptor, resolveResourceKey, readDescriptor } from '../../../utils/resource-registry';
+import { resourceTitle, resourceIdentifier, resourceImage } from '../../../utils/resource-identity';
 import lookupResourceView, { mergeHeaderButtons } from '../../../utils/resource-view';
 
 export default class LayoutResourcePanelComponent extends Component {
@@ -61,6 +63,32 @@ export default class LayoutResourcePanelComponent extends Component {
     // Mirror args (reactive)
     get resource() {
         return this.args.resource;
+    }
+
+    /**
+     * Photo, name and code for the header of an edit panel (a save task on a saved, registered resource). Null for a
+     * new record and for resources without a descriptor: they keep the plain title header.
+     */
+    get editIdentity() {
+        const resource = this.resource;
+        if (!this.args.saveTask || !resource || resource.isNew) return null;
+
+        const owner = getOwner(this);
+        const descriptor = getResourceDescriptor(owner, resolveResourceKey(owner, resource));
+        if (!descriptor) return null;
+
+        const image = resourceImage(descriptor, resource);
+        const code = resource.internal_id || resourceIdentifier(descriptor, resource) || resource.public_id || null;
+        const title = resourceTitle(descriptor, resource);
+
+        return {
+            title,
+            code: code === title ? null : code,
+            image: image.url,
+            fallback: image.fallback,
+            round: image.shape === 'round',
+            icon: image.icon ?? readDescriptor(descriptor, 'icon') ?? 'cube',
+        };
     }
 
     get width() {

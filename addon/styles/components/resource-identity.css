@@ -151,6 +151,24 @@ body[data-theme='dark'] .resource-hover-card .resource-hover-card-inner {
     @apply flex justify-end border-t border-gray-100 pt-2 dark:border-gray-800;
 }
 
+/* icon + label side by side; as wide as its label needs (the global svg-only button rule must not apply) */
+.resource-summary-actions > .btn.resource-summary-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: auto;
+    min-width: 72px;
+    padding: 0 12px;
+    white-space: nowrap;
+}
+
+.resource-summary-actions > .btn.resource-summary-view > svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+}
+
 /* ── Pill icon tile ── */
 .resource-pill-icon {
     @apply flex h-7 w-7 items-center justify-center rounded-full border border-gray-200 bg-gray-100 text-gray-500 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400;

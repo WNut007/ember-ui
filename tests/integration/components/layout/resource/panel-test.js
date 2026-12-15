@@ -4,6 +4,7 @@ import { render, click, find, findAll, settled, fillIn } from '@ember/test-helpe
 import { hbs } from 'ember-cli-htmlbars';
 import { task } from 'ember-concurrency';
 import EmberObject from '@ember/object';
+import { registerResourceDescriptor } from '@fleetbase/ember-ui/utils/resource-registry';
 
 const OVERLAY = '.next-content-overlay';
 const PANEL = '.next-content-overlay-panel';
@@ -17,6 +18,44 @@ module('Integration | Component | layout/resource/panel', function (hooks) {
 
     hooks.beforeEach(function () {
         this.set('resource', resource());
+    });
+
+    module('edit header', function (hooks) {
+        hooks.beforeEach(function () {
+            registerResourceDescriptor(this.owner, {
+                key: 'panel-driver',
+                modelNames: ['panel-driver'],
+                title: (driver) => driver.name,
+                identifier: (driver) => driver.internal_id,
+                image: (driver) => ({ url: driver.photo_url, shape: 'round' }),
+                icon: 'id-card',
+            });
+            this.save = { perform() {}, isRunning: false };
+            this.driver = (overrides) => ({ id: 'drv_1', resourceType: 'panel-driver', name: 'Somchai', internal_id: 'DRV-02', photo_url: '/images/driver.png', isNew: false, ...overrides });
+        });
+
+        test('an edit panel shows photo, name and code above the form', async function (assert) {
+            this.set('resource', this.driver());
+
+            await render(hbs`<Layout::Resource::Panel @resource={{this.resource}} @saveTask={{this.save}} @headerTitle="Edit: Somchai" />`);
+
+            assert.dom('.sc-drawer-header').hasClass('is-compact');
+            assert.dom('[data-test-drawer-header-tile]').hasClass('is-round');
+            assert.dom('[data-test-drawer-header-tile] img').hasAttribute('src', '/images/driver.png');
+            assert.dom('[data-test-drawer-header-title]').hasText('Edit: Somchai');
+            assert.dom('[data-test-drawer-header-code]').hasText('DRV-02');
+            assert.dom('.next-content-overlay-panel-body .sc-drawer-header').doesNotExist('outside the scrolling body');
+        });
+
+        test('a new record and a details panel keep the plain header', async function (assert) {
+            this.set('resource', this.driver({ isNew: true }));
+            await render(hbs`<Layout::Resource::Panel @resource={{this.resource}} @saveTask={{this.save}} @headerTitle="New driver" />`);
+            assert.dom('.sc-drawer-header').doesNotExist();
+
+            this.set('resource', this.driver());
+            await render(hbs`<Layout::Resource::Panel @resource={{this.resource}} @headerTitle="Somchai" />`);
+            assert.dom('.sc-drawer-header').doesNotExist();
+        });
     });
 
     module('rendering', function () {

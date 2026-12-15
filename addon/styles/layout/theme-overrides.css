@@ -485,6 +485,34 @@ body .sc-drawer-header-tile.is-round {
     border-radius: 50%;
 }
 
+/* edit panels: photo + name + code on one compact row above the scrolling form */
+body .sc-drawer-header.is-compact {
+    align-items: center;
+    padding: 10px 16px;
+}
+
+body .sc-drawer-header.is-compact .sc-drawer-header-tile {
+    width: 36px;
+    height: 36px;
+}
+
+body .sc-drawer-header.is-compact .sc-drawer-header-body {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 0 10px;
+    padding-top: 0;
+}
+
+body .sc-drawer-header.is-compact .sc-drawer-header-title {
+    font-size: 16px;
+}
+
+body .sc-drawer-header-code {
+    color: var(--text-muted);
+    font-family: var(--font-mono, monospace);
+    font-size: 12px;
+}
+
 body .sc-drawer-header-img {
     width: 100%;
     height: 100%;

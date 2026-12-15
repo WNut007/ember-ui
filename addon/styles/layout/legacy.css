@@ -223,8 +223,14 @@ body[data-theme='dark'] .overlay-panel-section-title {
     @apply relative;
 }
 
+/* above the value, ending where the value ends, so the ID stays readable */
 .click-to-copy .click-to-copy--tooltip {
-    @apply absolute top-0 right-0 px-2 py-1 -mt-1 text-xs font-semibold text-center text-white transition-all duration-200 scale-0 bg-gray-800 rounded shadow-md opacity-0;
+    --tw-translate-x: -100%;
+    bottom: 100%;
+    z-index: 10;
+    width: max-content;
+    pointer-events: none;
+    @apply absolute px-2 py-1 mb-1 text-xs font-semibold text-center text-white transition-all duration-200 scale-0 bg-gray-800 rounded shadow-md opacity-0;
 }
 
 .click-to-copy:hover > .click-to-copy--tooltip {

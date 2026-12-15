@@ -49,8 +49,8 @@
     {{#if this.showView}}
         <div class="resource-summary-actions">
             <button type="button" class="btn btn-default btn-xs resource-summary-view" {{on "click" this.view}} data-test-resource-summary-view>
-                <FaIcon @icon="eye" class="mr-1" />
-                {{this.viewLabel}}
+                <FaIcon @icon="eye" />
+                <span>{{this.viewLabel}}</span>
             </button>
         </div>
     {{/if}}
