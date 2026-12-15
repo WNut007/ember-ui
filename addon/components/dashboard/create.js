@@ -139,6 +139,8 @@ export default class DashboardCreateComponent extends Component {
             disableResize: !this.args.isEdit,
             resizable: { handles: 'all' },
             cellHeight: 30,
+            // 8px around each widget = 16px between widgets (QMS dashboard gap)
+            margin: 8,
         };
     }
 

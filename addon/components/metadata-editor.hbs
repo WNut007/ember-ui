@@ -1,4 +1,4 @@
-{{! ข้อมูลเพิ่มเติม (round 2 M.59–60, meta.png). Toolbar: filter + "+ เพิ่มรายการ" (outline) left; "ดูแบบ JSON" and
+{{! ข้อมูลเพิ่มเติม (round 2 M.59–60, meta.png). Toolbar: filter + "+ เพิ่มรายการ" (primary) left; "ดูแบบ JSON" and
     "ล้างทั้งหมด" (ghost, red text, asks first) right; no filled red buttons. Rows: key / value / type / delete, every
     control 36px, the value column shrinks and truncates, booleans are a switch, delete is a grey trash icon. }}
 <div class="sc-meta-editor" ...attributes>
@@ -20,7 +20,7 @@
                     data-test-meta-filter
                 />
             </label>
-            <button type="button" class="sc-meta-btn is-outline" {{on "click" this.addRow}} data-test-meta-add>
+            <button type="button" class="sc-btn sc-btn--primary" {{on "click" this.addRow}} data-test-meta-add>
                 <PhIcon @name="plus-bold" @size="14" />
                 <span>{{t "ember-ui.components.metadata-editor.add-row"}}</span>
             </button>

@@ -6,7 +6,7 @@
                 {{t "ember-ui.components.query-builder.computed-columns.computed-columns"}}
             </div>
         </div>
-        <Button @text={{t "ember-ui.components.query-builder.computed-columns.add-computed-column"}} @icon="plus" @type="default" @size="xs" @onClick={{this.addComputedColumn}} />
+        <Button @text={{t "ember-ui.components.query-builder.computed-columns.add-computed-column"}} @icon="plus" @type="primary" @size="xs" @onClick={{this.addComputedColumn}} />
     </div>
 
     {{#if this.hasComputedColumns}}
@@ -62,7 +62,7 @@
                     <p class="text-xs text-gray-500 dark:text-gray-500 mt-1 mb-2">
                         {{t "ember-ui.components.query-builder.computed-columns.computed-columns-allow-you-to-create"}}
                     </p>
-                    <Button @text={{t "ember-ui.components.query-builder.computed-columns.add-the-first-computed-column"}} @icon="plus" @size="xs" @onClick={{this.addComputedColumn}} />
+                    <Button @text={{t "ember-ui.components.query-builder.computed-columns.add-the-first-computed-column"}} @type="primary" @icon="plus" @size="xs" @onClick={{this.addComputedColumn}} />
                 </div>
             </div>
         </div>

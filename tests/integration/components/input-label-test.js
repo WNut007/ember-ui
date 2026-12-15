@@ -25,18 +25,12 @@ module('Integration | Component | input-label', function (hooks) {
         assert.strictEqual(find('svg'), null, 'nothing extra is rendered');
     });
 
-    test('help text adds an icon', async function (assert) {
+    test('help text is the tooltip of the label, without an icon', async function (assert) {
         await render(hbs`<InputLabel @labelText="Driver name" @helpText="The name shown on the manifest" />`);
 
-        assert.ok(find('svg'), 'an info icon is offered');
-        assert.dom('svg').hasClass('fa-circle-info', 'the default info icon is used');
-    });
-
-    test('the help icon can be replaced', async function (assert) {
-        await render(hbs`<InputLabel @labelText="Driver name" @helpText="Help" @icon="circle-question" @iconClass="text-red-500" />`);
-
-        assert.dom('svg').hasClass('fa-circle-question');
-        assert.dom('svg').hasClass('text-red-500');
+        assert.dom('.sc-has-help > label').hasText('Driver name');
+        assert.dom('.sc-has-help > svg').doesNotExist('no icon next to the label');
+        assert.dom('.ember-attacher').exists('the help is its tooltip');
     });
 
     test('the wrapper accepts extra classes and the label takes splattributes', async function (assert) {

@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { render, click, findAll } from '@ember/test-helpers';
+import { render, click } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import Service from '@ember/service';
 import ObjectProxy from '@ember/object/proxy';
@@ -8,11 +8,6 @@ import { registerResourceDescriptor, setResourceOpener } from '@fleetbase/ember-
 
 const CELL = '[data-test-identity-cell]';
 const LABEL = '[data-test-identity-label]';
-const DOT = '[data-test-resource-identity-status-dot]';
-
-function badgeLabels() {
-    return findAll('[data-test-resource-identity-meta-badge]').map((node) => node.textContent.trim());
-}
 
 module('Integration | Component | table/cell/identity', function (hooks) {
     setupRenderingTest(hooks);
@@ -156,255 +151,15 @@ module('Integration | Component | table/cell/identity', function (hooks) {
         });
     });
 
-    module('the image', function () {
-        test('column.mediaPath names where the photo comes from', async function (assert) {
-            registerWidget(this.owner);
-            this.set('row', { resourceType: 'widget', name: 'Widget One', photo: '/img/a.png' });
-            this.set('column', { mediaPath: 'photo' });
-
-            await render(TEMPLATE);
-
-            assert.dom('[data-test-resource-identity-image]').hasAttribute('src', '/img/a.png');
-        });
-
-        test('with nothing to show it falls back to the descriptor icon', async function (assert) {
-            registerWidget(this.owner, { icon: 'wrench', image: () => ({}) });
-
-            await render(TEMPLATE);
-
-            assert.dom('[data-test-identity-icon]').exists();
-        });
-
-        test('with no descriptor at all there is still an icon', async function (assert) {
-            this.set('row', { name: 'Plain' });
-
-            await render(TEMPLATE);
-
-            assert.dom('[data-test-identity-icon]').exists();
-        });
-    });
-
-    module('the status dot', function () {
-        test('it is shown when the resource reports an online state', async function (assert) {
-            registerWidget(this.owner, { online: (record) => record.connected });
-            this.set('row', { resourceType: 'widget', name: 'Widget One', connected: true });
-
-            await render(TEMPLATE);
-
-            assert.dom(DOT).hasClass('text-status-online');
-        });
-
-        test('it is withheld when nothing reports one', async function (assert) {
-            registerWidget(this.owner);
-
-            await render(TEMPLATE);
-
-            assert.dom(DOT).doesNotExist();
-        });
-
-        test('column.showStatusDot and showOnlineIndicator decide outright', async function (assert) {
-            registerWidget(this.owner);
-
-            this.set('column', { showStatusDot: true });
-            await render(TEMPLATE);
-            assert.dom(DOT).exists();
-
-            this.set('column', { showOnlineIndicator: true });
-            assert.dom(DOT).exists('the older spelling is accepted too');
-
-            registerWidget(this.owner, { online: () => true });
-            this.set('column', { showStatusDot: false });
-            assert.dom(DOT).doesNotExist('and it can be refused');
-        });
-
-        test('column.onlinePath asks for the dot and reads the flag', async function (assert) {
-            registerWidget(this.owner);
-            this.set('row', { resourceType: 'widget', name: 'Widget One', up: true });
-            this.set('column', { onlinePath: 'up' });
-
-            await render(TEMPLATE);
-            assert.dom(DOT).hasClass('text-status-online');
-
-            this.set('row', { resourceType: 'widget', name: 'Widget One', up: false });
-            assert.dom(DOT).hasClass('text-status-offline');
-        });
-
-        test('an onlinePath with nothing at it falls through to the status', async function (assert) {
-            registerWidget(this.owner, { status: () => 'active' });
-            this.set('row', { resourceType: 'widget', name: 'Widget One' });
-            this.set('column', { onlinePath: 'missing' });
-
-            await render(TEMPLATE);
-
-            assert.dom(DOT).hasClass('text-green-500', 'the descriptor status tones the dot instead');
-        });
-
-        test('column.statusPath may be a path or a function', async function (assert) {
-            registerWidget(this.owner);
-            this.set('row', { resourceType: 'widget', name: 'Widget One', state: 'failed' });
-
-            this.set('column', { statusPath: 'state' });
-            await render(TEMPLATE);
-            assert.dom(DOT).hasClass('text-red-500');
-
-            this.set('column', { statusPath: () => 'pending' });
-            assert.dom(DOT).hasClass('text-yellow-500');
-        });
-
-        test('column.statusToneMap and the descriptor tones colour the dot', async function (assert) {
-            registerWidget(this.owner, { statusTones: { bespoke: 'text-purple-500' } });
-            this.set('row', { resourceType: 'widget', name: 'Widget One', state: 'bespoke' });
-
-            this.set('column', { statusPath: 'state' });
-            await render(TEMPLATE);
-            assert.dom(DOT).hasClass('text-purple-500', 'the descriptor tones apply');
-
-            this.set('column', { statusPath: 'state', statusToneMap: { bespoke: 'text-blue-500' } });
-            assert.dom(DOT).hasClass('text-blue-500', 'and the column overrides them');
-        });
-
-        test('a dot on a resource with no descriptor still tones itself', async function (assert) {
-            this.set('row', { name: 'Plain', state: 'failed' });
-            this.set('column', { statusPath: 'state' });
-
-            await render(TEMPLATE);
-
-            assert.dom(DOT).hasClass('text-red-500', 'the default tone map applies with no descriptor behind it');
-        });
-
-        test('column.statusToneClass may compute the class outright', async function (assert) {
-            registerWidget(this.owner);
-            this.set('column', { showStatusDot: true, statusToneClass: () => 'text-pink-500' });
-
-            await render(TEMPLATE);
-
-            assert.dom(DOT).hasClass('text-pink-500');
-        });
-    });
-
-    module('the badges', function () {
-        test('descriptor badges are shown, capped at two', async function (assert) {
-            registerWidget(this.owner, {
-                badges: () => [{ label: 'One' }, { label: 'Two' }, { label: 'Three' }],
-            });
-
-            await render(TEMPLATE);
-
-            assert.deepEqual(badgeLabels(), ['One', 'Two'], 'the default limit is two');
-        });
-
-        test('badges are a muted second line under the name, joined by " · ", not pill chips', async function (assert) {
-            registerWidget(this.owner, {
-                badges: () => [
-                    { key: 'plate', label: 'กข 1234' },
-                    { key: 'driver', label: 'สมชาย' },
-                ],
-            });
-
-            await render(TEMPLATE);
-
-            assert.dom('.sc-identity-lines [data-test-identity-label]').exists('the name is line 1');
-            assert.dom('.sc-identity-lines [data-test-identity-sub]').hasText('กข 1234 · สมชาย', 'secondary info on line 2');
-            assert.dom('[data-test-resource-identity-meta-badge].rounded').doesNotExist('no pill chips');
-        });
-
-        test('no second line without badges', async function (assert) {
-            registerWidget(this.owner, { badges: () => [] });
-
-            await render(TEMPLATE);
-
-            assert.dom('[data-test-identity-sub]').doesNotExist();
-        });
-
-        test('column.badgeLimit raises or lowers the cap', async function (assert) {
-            registerWidget(this.owner, { badges: () => [{ label: 'One' }, { label: 'Two' }, { label: 'Three' }] });
-            this.set('column', { badgeLimit: 3 });
-
-            await render(TEMPLATE);
-
-            assert.deepEqual(badgeLabels(), ['One', 'Two', 'Three']);
-        });
-
-        test('column.badges may be a list or a function', async function (assert) {
-            registerWidget(this.owner);
-
-            this.set('column', { badges: [{ label: 'Listed' }] });
-            await render(TEMPLATE);
-            assert.deepEqual(badgeLabels(), ['Listed']);
-
-            this.set('column', { badges: (resource) => [{ label: `Fn ${resource.name}` }] });
-            assert.deepEqual(badgeLabels(), ['Fn Widget One']);
-        });
-
-        test('a badges function that returns nothing shows none', async function (assert) {
-            registerWidget(this.owner);
-            this.set('column', { badges: () => null });
-
-            await render(TEMPLATE);
-
-            assert.deepEqual(badgeLabels(), []);
-        });
-
-        test('badges are resolved when the resource came from @value and there is no row', async function (assert) {
-            registerWidget(this.owner, { badges: () => [{ label: 'One', relatedId: 'x' }] });
-            this.set('row', undefined);
-            this.set('value', { resourceType: 'widget', name: 'From value' });
-
-            await render(hbs`<Table::Cell::Identity @value={{this.value}} @column={{this.column}} />`);
-
-            assert.dom(LABEL).hasText('From value');
-            assert.deepEqual(badgeLabels(), ['One'], 'a cell with no row still resolves its badges');
-        });
-
-        test('column.hideBadges withholds them', async function (assert) {
-            registerWidget(this.owner, { badges: () => [{ label: 'One' }] });
-            this.set('column', { hideBadges: true });
-
-            await render(TEMPLATE);
-
-            assert.deepEqual(badgeLabels(), []);
-        });
-
-        test('a row identified by uuid is still recognised as itself', async function (assert) {
-            registerWidget(this.owner, {
-                badges: () => [
-                    { label: 'Itself', relatedId: 'u-1' },
-                    { label: 'Other', relatedId: 'u-2' },
-                ],
-            });
-            this.set('row', { resourceType: 'widget', uuid: 'u-1', name: 'Widget One' });
-
-            await render(TEMPLATE);
-
-            assert.deepEqual(badgeLabels(), ['Other'], 'uuid stands in for id');
-        });
-
-        test('a row with neither id nor uuid keeps every badge', async function (assert) {
-            registerWidget(this.owner, {
-                badges: () => [
-                    { label: 'One', relatedId: 'x' },
-                    { label: 'Two', relatedId: 'y' },
-                ],
-            });
-            this.set('row', { resourceType: 'widget', name: 'Widget One' });
-
-            await render(TEMPLATE);
-
-            assert.deepEqual(badgeLabels(), ['One', 'Two'], 'with no self id nothing is self-referential');
-        });
-
-        test('a badge pointing back at the row itself is dropped', async function (assert) {
-            registerWidget(this.owner, {
-                badges: () => [
-                    { label: 'Itself', relatedId: 'w1' },
-                    { label: 'Other', relatedId: 'w2' },
-                ],
-            });
-
-            await render(TEMPLATE);
-
-            assert.deepEqual(badgeLabels(), ['Other']);
-        });
+    test('a row is one line: the name, without a photo, dot or badges, whatever the column asks for', async function (assert) {
+        registerWidget(this.owner, { online: () => true, badges: () => [{ key: 'plate', label: 'กข 1234' }], image: () => ({ url: '/img/a.png' }) });
+        this.set('column', { mediaPath: 'photo', showOnlineIndicator: true, badges: [{ label: 'Listed' }] });
+
+        await render(TEMPLATE);
+
+        assert.dom(CELL).hasText('Widget One');
+        assert.dom(`${CELL} img, ${CELL} i, ${CELL} svg`).doesNotExist();
+        assert.dom(LABEL).hasClass('truncate').hasAttribute('data-sc-tooltip-overflow');
     });
 
     module('clicking', function () {

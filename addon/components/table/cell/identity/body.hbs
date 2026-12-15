@@ -1,35 +1,6 @@
-{{! Related object cell (part 9a.3, mockup issues.png): image or icon tile with the status dot, the name on line 1,
-    secondary info (plate · driver ...) on line 2 in 12px muted text with small icons; no pill chips. }}
-<div class="relative flex h-5 w-5 flex-shrink-0 items-center justify-center">
-    {{#if @image.component}}
-        {{component @image.component resource=@resource}}
-    {{else if @image.icon}}
-        <div class="table-cell-identity-icon flex h-5 w-5 items-center justify-center rounded-full border border-gray-200 bg-gray-100 text-gray-500 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 {{@image.iconClass}}" data-test-identity-icon>
-            <FaIcon @icon={{@image.icon}} @size="xs" />
-        </div>
-    {{else}}
-        <Image src={{@image.url}} @fallbackSrc={{or @image.fallback (config "defaultValues.placeholderImage")}} alt="" class="h-5 w-5 rounded-full border border-gray-200 object-cover shadow-sm dark:border-gray-700" data-test-resource-identity-image />
-    {{/if}}
-    {{#if @hasStatusDot}}
-        {{! A CSS dot the size of the 2xs circle icon: an icon component per identity cell was the costliest part of it. }}
-        <span class="fa-2xs absolute left-0 top-0 -ml-1 -mt-1 inline-block h-[1em] w-[1em] rounded-full bg-current {{@statusDotClass}}" data-test-resource-identity-status-dot></span>
-    {{/if}}
-</div>
-<div class="sc-identity-lines min-w-0 flex-1">
-    <div class="sc-identity-label min-w-0 truncate text-sm leading-4 text-gray-900 group-hover:text-blue-600 dark:text-gray-200 dark:group-hover:text-blue-300" data-test-identity-label data-sc-tooltip-overflow>{{n-a @label "—"}}</div>
-    {{#if @badges.length}}
-        <div class="sc-identity-sub" data-test-identity-sub data-sc-tooltip-overflow>
-            {{#each @badges as |badge index|}}
-                {{#if index}}<span class="sc-identity-sep" aria-hidden="true"> · </span>{{/if}}
-                <span data-test-resource-identity-meta-badge data-badge-key={{badge.key}} class="sc-identity-meta {{badge.class}}">
-                    {{#if badge.icon}}
-                        <FaIcon @icon={{badge.icon}} @prefix={{or badge.iconPrefix "fas"}} class="sc-identity-meta-icon {{badge.iconClass}}" />
-                    {{/if}}{{badge.label}}
-                </span>
-            {{/each}}
-        </div>
-    {{/if}}
-</div>
+{{! Related object cell (QMS table rows): the name on one line, cut with an ellipsis (full text as a tooltip when cut).
+    The photo, state and secondary details are on the hover card and in the record's own columns. }}
+<div class="sc-identity-label min-w-0 flex-1 truncate" data-test-identity-label data-sc-tooltip-overflow>{{n-a @label "—"}}</div>
 {{#if @showPopover}}
     <Resource::HoverCard @resource={{@resource}} @resourceType={{@resourceType}} @placement="bottom-start" />
 {{/if}}

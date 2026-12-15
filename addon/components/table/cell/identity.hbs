@@ -5,31 +5,23 @@
                 type="button"
                 disabled={{this.isDisabled}}
                 {{on "click" this.onClick}}
-                class="group flex w-full min-w-0 cursor-pointer items-center gap-2 py-0.5 text-left disabled:cursor-not-allowed disabled:opacity-60"
+                class="group flex w-full min-w-0 cursor-pointer items-center text-left disabled:cursor-not-allowed disabled:opacity-60"
                 data-test-identity-cell
                 data-test-identity-button
             >
                 <Table::Cell::Identity::Body
                     @resource={{this.resource}}
                     @resourceType={{this.key}}
-                    @image={{this.image}}
                     @label={{this.label}}
-                    @badges={{this.badges}}
-                    @hasStatusDot={{this.hasStatusDot}}
-                    @statusDotClass={{this.statusDotClass}}
                     @showPopover={{this.showPopover}}
                 />
             </button>
         {{else}}
-            <div class="group flex w-full min-w-0 items-center gap-2 py-0.5 text-left" data-test-identity-cell data-test-identity-static>
+            <div class="group flex w-full min-w-0 items-center text-left" data-test-identity-cell data-test-identity-static>
                 <Table::Cell::Identity::Body
                     @resource={{this.resource}}
                     @resourceType={{this.key}}
-                    @image={{this.image}}
                     @label={{this.label}}
-                    @badges={{this.badges}}
-                    @hasStatusDot={{this.hasStatusDot}}
-                    @statusDotClass={{this.statusDotClass}}
                     @showPopover={{this.showPopover}}
                 />
             </div>

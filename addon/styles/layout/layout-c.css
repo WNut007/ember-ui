@@ -1,21 +1,19 @@
 /*
  * Layout C (9b, docs/cc-9b-layout-c.md, mockup docs/ui-mockups/layout-c.png): Outlook-style floating cards.
- * The app body (main.next-view-container, below the top nav) is the --bg page; the sidebar, the page toolbar and the
- * page content are separate --surface cards with a 10px gap and 10px around. No full-width divider lines inside the
+ * The app body (main.next-view-container, below the top nav) is the --bg page; the page toolbar and the page content
+ * are --surface panels spaced as in the ShipCode QMS (app.css .content / .panel): 16px above, 28px at the sides, 16px
+ * between panels, a 1px --border and no shadow. No full-width divider lines inside the
  * body: a 1px --border only between table rows and between a card header and its scrolling body.
  * Shared shell classes only (next-view-container / next-sidebar / next-view-section-*), so every engine follows.
  * Opt out for a page: add `sc-layout-flush` to its section (full-bleed pages such as the public tracking page).
  */
 
 :root {
-    --sc-card-gap: 10px;
+    --sc-card-gap: 16px;
     --sc-card-radius: var(--radius);
     --sc-page-x: 28px;
-    --sc-card-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
-}
-
-html[data-theme='midnight'] {
     --sc-card-shadow: none;
+    --sc-card-border: 1px solid var(--border);
 }
 
 /* ── page background + gaps ─────────────────────────────────────────────────────────────────────────────────── */
@@ -28,6 +26,7 @@ body[data-theme] main.next-view-container {
 
 /* the live map keeps its edge to edge room: only the card gap around it */
 body[data-theme] main.next-view-container:has(.fleetops-layout-pane:not(.is-hidden) .next-map-container-layout-map) {
+    --sc-card-gap: 10px;
     padding: var(--sc-card-gap);
 }
 
@@ -88,7 +87,7 @@ body[data-theme] main.next-view-container .next-view-section-container > .fleeto
 body[data-theme] main.next-view-container .next-view-section-container .next-view-section-subheader,
 body[data-theme] main.next-view-container .next-view-section-container > .next-map-container-topbar {
     background-color: var(--surface);
-    border: 0;
+    border: var(--sc-card-border);
     border-radius: var(--sc-card-radius);
     box-shadow: var(--sc-card-shadow);
     min-width: 0;
@@ -104,10 +103,15 @@ body[data-theme] main.next-view-container .next-view-section-container .next-vie
     padding: 10px 14px;
 }
 
+body[data-theme] main.next-view-container .next-view-section-subheader .next-view-section-subheader-title {
+    font-weight: 600;
+}
+
 /* content card */
 body[data-theme] main.next-view-container .next-view-section-container .next-view-section-body,
 body[data-theme] main.next-view-container .next-view-section-container > .fleet-ops-control-hub {
     background-color: var(--surface);
+    border: var(--sc-card-border);
     border-radius: var(--sc-card-radius);
     box-shadow: var(--sc-card-shadow);
     min-width: 0;
@@ -115,17 +119,35 @@ body[data-theme] main.next-view-container .next-view-section-container > .fleet-
     flex: 1 1 auto;
 }
 
+/* a list page is one panel: toolbar (with a line under it), table, pager */
+body[data-theme] main.next-view-container .next-view-section-container:has(> .next-view-section-body > .next-table-wrapper),
+body[data-theme] main.next-view-container .next-view-section-container:has(> .fleetops-layout-pane:not(.is-hidden) > .next-view-section-body > .next-table-wrapper) {
+    --sc-card-gap: 0px;
+    gap: 0;
+}
+body[data-theme] main.next-view-container .next-view-section-container:has(> .next-view-section-body > .next-table-wrapper) > .next-view-section-body,
+body[data-theme]
+    main.next-view-container
+    .next-view-section-container:has(> .fleetops-layout-pane:not(.is-hidden) > .next-view-section-body > .next-table-wrapper)
+    > .fleetops-layout-pane
+    > .next-view-section-body {
+    border-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
 /* a body that holds its own dashboard grid of cards (engine dashboards, console home) stays on the page bg */
 body[data-theme] main.next-view-container .next-view-section-body:has(> .fleetbase-dashboard-grid),
 body[data-theme] main.next-view-container .next-view-section-body:has(> .x-fleetbase-spacer) {
     background-color: transparent;
+    border: 0;
     box-shadow: none;
 }
 
 /* sticky dashboard header strip → its own toolbar card */
 body[data-theme] main.next-view-container .next-view-section-body > .fleetbase-dashboard-grid--sticky {
     background-color: var(--surface);
-    border: 0;
+    border: var(--sc-card-border);
     border-radius: var(--sc-card-radius);
     box-shadow: var(--sc-card-shadow);
     margin-bottom: var(--sc-card-gap);
@@ -141,7 +163,7 @@ body[data-theme] main.next-view-container .next-view-section-body .floating-pagi
 /* section footer card (forms with sticky save bars) */
 body[data-theme] main.next-view-container .next-view-section-container > .next-view-section-footer {
     background-color: var(--surface);
-    border: 0;
+    border: var(--sc-card-border);
     border-radius: var(--sc-card-radius);
     box-shadow: var(--sc-card-shadow);
 }
@@ -436,12 +458,9 @@ body[data-theme] .input-group .input-label {
     line-height: 18px;
 }
 
-/* the help icon sits on the label's own line */
-.sc-label-help {
-    display: flex;
-    align-items: center;
-    height: 18px;
-    margin-left: 8px;
+/* a label or switch with help text: the help is its tooltip, no icon (the QMS has none) */
+.sc-has-help {
+    cursor: help;
 }
 
 body[data-theme] .input-error,
@@ -482,8 +501,6 @@ body .sc-settings-form {
 }
 
 body .sc-settings-column {
-    max-width: 860px;
-    margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: var(--sc-card-gap, 10px);
@@ -505,7 +522,7 @@ body .sc-settings-section-head {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 16px 20px 14px;
+    padding: 12px 16px;
     border-bottom: 1px solid var(--border);
 }
 
@@ -518,9 +535,9 @@ body .sc-settings-section-icon {
 
 body .sc-settings-section-title {
     margin: 0;
-    font-size: 15.5px;
+    font-size: 14px;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.5;
     color: var(--text);
 }
 
@@ -536,8 +553,8 @@ body .sc-settings-section-body > .sc-settings-row + .sc-settings-row {
 }
 
 body .sc-settings-section-body.has-icon > :not(.sc-settings-row) {
-    margin-left: 50px;
-    margin-right: 20px;
+    margin-left: 46px;
+    margin-right: 16px;
 }
 
 body .sc-settings-section-body > :not(.sc-settings-row):last-child {
@@ -553,12 +570,12 @@ body .sc-settings-row {
     grid-template-columns: minmax(0, 1fr) 300px;
     align-items: center;
     gap: 16px;
-    padding: 14px 20px 14px 50px;
-    min-height: 60px;
+    padding: 10px 16px 10px 46px;
+    min-height: 58px;
 }
 
 body .sc-settings-section-body:not(.has-icon) .sc-settings-row {
-    padding-left: 20px;
+    padding-left: 16px;
 }
 
 body .sc-settings-row.is-wide {
@@ -634,8 +651,7 @@ body .sc-settings-savebar {
     display: flex;
     align-items: center;
     gap: 10px;
-    max-width: 860px;
-    margin: 12px auto 0;
+    margin: 12px 0 0;
     padding: 10px 12px 10px 16px;
     border-radius: var(--radius);
     background-color: var(--text);
@@ -675,14 +691,12 @@ body .sc-settings-savebar-cancel:hover:not(:disabled) {
 /* with an aside (live preview): settings column + a sticky 340px column; one column below 1200px */
 body .sc-settings-form.has-aside .sc-settings-layout {
     display: grid;
-    grid-template-columns: minmax(0, 860px) 340px;
-    justify-content: center;
+    grid-template-columns: minmax(0, 1fr) 320px;
     align-items: start;
-    gap: 20px;
+    gap: 16px;
 }
 
 body .sc-settings-form.has-aside .sc-settings-column {
-    max-width: none;
     margin: 0;
 }
 
@@ -691,7 +705,7 @@ body .sc-settings-aside {
     top: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 16px;
 }
 
 @media (max-width: 1200px) {
@@ -704,16 +718,18 @@ body .sc-settings-aside {
     }
 }
 
-/* settings pages: the content card has room around the column */
+/* settings pages: the sections are the panels, directly on the page */
 body[data-theme] main.next-view-container .next-view-section-body:has(> .sc-settings-form) {
-    padding: 16px 16px 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
     overflow-y: auto;
 }
 
 @media (max-width: 760px) {
     body .sc-settings-row {
         grid-template-columns: minmax(0, 1fr);
-        padding-left: 20px;
+        padding-left: 16px;
     }
     body .sc-settings-row-control {
         justify-content: flex-start;
@@ -832,6 +848,7 @@ body .sc-modal-discard-text {
 /* ── cc-review-1 §2: one toolbar card per tabbed page. The tab bar is the card: tabs (= the page title) on the left,
    the active page's controls on the right (TabNavigation @pageToolbar + Section::Header @tabToolbar). ───────────── */
 body[data-theme] .tab-navigation--page-toolbar > .tab-list {
+    border: var(--sc-card-border);
     align-items: center;
     gap: 12px;
 }
@@ -1042,34 +1059,35 @@ body .sc-recipient-dropdown {
 
 /* ── cc-review-1 §9: a section after the form whose buttons act at once (not dirty-tracked), and a muted note ── */
 body .sc-settings-after-form {
-    max-width: 860px;
-    margin: var(--sc-card-gap, 10px) auto 0;
+    margin: var(--sc-card-gap, 16px) 0 0;
 }
 
 body .sc-settings-section .sc-settings-note {
     margin: 0;
-    padding: 12px 20px 0;
+    padding: 12px 16px 0;
     color: var(--text-muted);
     font-size: 12.5px;
     line-height: 1.5;
 }
 
 body .sc-settings-section-body > .flex.justify-end {
-    padding: 0 20px 16px;
+    padding: 0 16px 16px;
 }
 
 /* action-only settings pages (บัญชีของฉัน → ความปลอดภัย): the column without the form, padded blocks inside sections */
 body[data-theme] main.next-view-container .next-view-section-body:has(> .sc-settings-column) {
-    padding: 16px 16px 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
     overflow-y: auto;
 }
 
 body .sc-settings-section-body > .sc-settings-pad {
-    padding: 12px 20px;
+    padding: 12px 16px;
 }
 
 body .sc-settings-section-body > form > .flex.justify-end {
-    padding: 0 20px 16px;
+    padding: 0 16px 16px;
 }
 
 /* cc-review-1 §9 toolbar card: title + one muted line under it (Layout::Section::Header @subtitleClass="sc-page-subtitle") */

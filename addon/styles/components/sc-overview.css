@@ -18,17 +18,17 @@
 }
 
 .sc-ov-title {
-    font-size: 24px;
+    font-size: 22px;
     line-height: 1.3;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text);
 }
 
 .sc-ov-card-title {
     flex-shrink: 0;
     margin-bottom: 12px;
-    font-size: 16px;
-    line-height: 1.4;
+    font-size: 14px;
+    line-height: 1.5;
     font-weight: 600;
     color: var(--text);
 }

@@ -716,6 +716,11 @@ body[data-theme] .next-map-container.next-map-container-layout-map .sc-map-contr
     transition: background-color 0.15s;
 }
 
+/* off: the knob is white on a light track, so the switch also gets an edge */
+.sc-toggle:not(.is-on) {
+    box-shadow: inset 0 0 0 1px var(--text-muted);
+}
+
 .sc-toggle.is-on {
     background-color: var(--product);
 }

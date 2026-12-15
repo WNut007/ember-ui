@@ -359,12 +359,19 @@ body[data-theme] .sc-row-actions .ember-basic-dropdown-trigger {
     justify-content: flex-end;
 }
 
+/* no text line around the button, so it does not make the row taller */
+body[data-theme] .next-table-wrapper tbody td .cell-dropdown-button > div {
+    display: flex;
+}
+
 body[data-theme] .sc-row-actions-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: var(--control-h-sm);
     height: var(--control-h-sm);
+    /* taller than the text line: let it use the cell's padding, so the row stays 39px */
+    margin: -5px 0;
     padding: 0;
     background: transparent;
     border: 1px solid transparent;
@@ -403,6 +410,24 @@ body[data-theme] .sc-row-actions-btn:disabled {
 /* ── Table content rules (phase 3 part 9a.3, mockup issues.png) ─────────────────────────────────────────────────
    Text cells: one line, sensible min width, ellipsis (full text as a tooltip only when cut, sc-tooltip.js).
    Empty cells "—" muted. Dates tabular. Related object cells: name + a 12px muted second line, no pill chips. */
+/* third-party boxes that bring their own 3px corner: the toast and the phone country list */
+body .c-notification,
+body .iti .iti__dropdown-content,
+body .iti--container .iti__dropdown-content {
+    border-radius: var(--radius);
+}
+
+/* one text line per row: the cell's own 9px is the only vertical padding, a status tag uses a little of it */
+body[data-theme] .next-table-wrapper tbody td .py-1 {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+body[data-theme] .next-table-wrapper tbody td .sc-status-tag {
+    margin-top: -1px;
+    margin-bottom: -1px;
+}
+
 body .sc-cell-text {
     display: block;
     min-width: 4rem;
@@ -422,38 +447,12 @@ body .sc-cell-date {
     max-width: none;
 }
 
-body .sc-identity-lines {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 2px;
-    max-width: 18rem;
+body .table-cell-identity {
+    color: var(--text);
 }
 
-body .sc-identity-label {
-    line-height: 1.3;
-}
-
-body .sc-identity-sub {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 12px;
-    line-height: 1.35;
-    color: var(--text-muted);
-}
-
-body .sc-identity-meta {
-    white-space: nowrap;
-}
-
-body .sc-identity-meta-icon {
-    width: 12px;
-    height: 12px;
-    margin-right: 3px;
-    vertical-align: -1px;
-    opacity: 0.85;
+body .table-cell-identity button:hover:not(:disabled) .sc-identity-label {
+    color: var(--accent);
 }
 
 /* ── Drawer header + detail lists (phase 3 part 9a.4, badges.png) ──────────────────────────────────────────── */

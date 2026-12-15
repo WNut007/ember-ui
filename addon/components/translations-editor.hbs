@@ -26,7 +26,7 @@
     <div class="translation-editor-input-body rounded-b px-3 py-2 border border-t-0 border-gray-200 dark:border-gray-700">
         {{#if this.language}}
             <div class="flex items-center justify-end mb-4">
-                <Button @size="sm" @text={{t "ember-ui.components.translations-editor.add-new-translation"}} @icon="plus" @iconPrefix="fas" @onClick={{this.addTranslation}} />
+                <Button @size="sm" @text={{t "ember-ui.components.translations-editor.add-new-translation"}} @type="primary" @icon="plus" @iconPrefix="fas" @onClick={{this.addTranslation}} />
             </div>
         {{/if}}
         <div class="space-y-2">
