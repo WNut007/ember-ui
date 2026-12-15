@@ -40,7 +40,7 @@
             {{else}}
                 <Button
                     title={{@text}}
-                    class="{{@buttonClass}} {{if dd.isOpen 'dd-is-open'}}"
+                    class="{{@buttonClass}} {{unless (or @text @img) 'btn-icon-only'}} {{if dd.isOpen 'dd-is-open'}}"
                     @wrapperClass={{@buttonWrapperClass}}
                     @type={{this.type}}
                     @active={{@active}}
@@ -51,7 +51,7 @@
                     ...attributes
                 >
                     {{#if @icon}}
-                        <FaIcon @icon={{@icon}} @prefix={{@iconPrefix}} @size={{@iconSize}} class="{{@iconClass}} {{if @text 'mr-2'}}" />
+                        <FaIcon @icon={{@icon}} @prefix={{@iconPrefix}} @size={{@iconSize}} class={{@iconClass}} />
                     {{/if}}
                     {{#if @img}}
                         <img src={{@img}} class={{@imgClass}} alt={{or @alt "image"}} />
@@ -65,9 +65,11 @@
                             <InputInfo @text={{@helpText}} />
                         </Attach::Tooltip>
                     {{/if}}
-                    <div class="{{@textClass}} truncate">
-                        {{@text}}
-                    </div>
+                    {{#if @text}}
+                        <div class="{{@textClass}} truncate">
+                            {{@text}}
+                        </div>
+                    {{/if}}
                 </Button>
             {{/if}}
         </dd.Trigger>

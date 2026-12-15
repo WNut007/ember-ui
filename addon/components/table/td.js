@@ -1,5 +1,6 @@
 import TableCellComponent from './cell';
 import { htmlSafe } from '@ember/template';
+import { tableCellKindClass } from '../../utils/table-cell-kind';
 import isRowActionsColumn, { ROW_ACTIONS_WIDTH } from '../../utils/is-row-actions-column';
 
 export default class TableTdComponent extends TableCellComponent {
@@ -34,6 +35,11 @@ export default class TableTdComponent extends TableCellComponent {
         const { column } = this.args;
         // Body cells have lower z-index than header cells
         return column?._stickyZIndex || 15;
+    }
+
+    /** Mono for record numbers, dates and amounts; amounts on the right. */
+    get kindClass() {
+        return tableCellKindClass(this.args.column);
     }
 
     get isRowActions() {

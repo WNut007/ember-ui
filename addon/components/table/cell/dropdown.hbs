@@ -48,7 +48,7 @@
                 {{#if this.isRowActions}}
                     <Table::Cell::RowActionsTrigger />
                 {{else}}
-                    <span class="btn-wrapper inline-flex rounded-md shadow-sm">
+                    <span class="btn-wrapper inline-flex rounded shadow-sm">
                         <button class="btn btn-default btn-xs" type="button">
                             {{#if @column.ddButtonIcon}}
                                 <FaIcon @icon={{@column.ddButtonIcon}} @prefix={{@column.ddButtonIconPrefix}} class={{if this.buttonText "mr-2"}} />

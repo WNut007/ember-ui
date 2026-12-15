@@ -6,10 +6,10 @@
     data-sc-tooltip={{this.tooltip}}
     data-sc-tooltip-placement={{@tooltipPlacement}}
     disabled={{@disabled}}
-    data-test-icon-button={{this.icon}}
+    data-test-icon-button={{@icon}}
     {{on "click" this.click}}
     ...attributes
 >
-    <PhIcon @name={{this.icon}} @size={{this.iconSize}} />
+    <PhIcon @name={{@icon}} @size="16" />
     {{yield}}
 </button>

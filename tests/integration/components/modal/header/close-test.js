@@ -15,11 +15,11 @@ module('Integration | Component | modal/header/close', function (hooks) {
         assert.dom('button').hasClass('close');
     });
 
-    test('the times glyph is hidden from assistive tech', async function (assert) {
+    test('the cross icon is hidden from assistive tech', async function (assert) {
         await render(hbs`<Modal::Header::Close />`);
 
-        assert.dom('button span').hasAttribute('aria-hidden', 'true', 'the decorative glyph is not announced');
-        assert.dom('button span').hasText('×');
+        assert.dom('button svg').hasClass('bi-x-lg');
+        assert.dom('button svg').hasAttribute('aria-hidden', 'true', 'the decorative icon is not announced');
     });
 
     test('clicking invokes onClick', async function (assert) {

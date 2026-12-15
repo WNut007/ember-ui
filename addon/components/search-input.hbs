@@ -3,7 +3,7 @@
         {{#if this.busy.visible}}
             <span class="sc-inline-spinner" data-test-search-spinner></span>
         {{else}}
-            <FaIcon @icon="search" @size="xs" />
+            <FaIcon @icon="search" />
         {{/if}}
     </span>
     {{! one-way: the built-in <Input @value> wrote every keystroke straight into the controller's query (a route
@@ -13,7 +13,7 @@
         value={{@value}}
         aria-label={{or @ariaLabel (t "common.search-input")}}
         placeholder={{@placeholder}}
-        class="form-input form-input-sm sc-search-input-field {{@inputClass}}"
+        class="form-input sc-search-input-field {{@inputClass}}"
         disabled={{@disabled}}
         {{on "input" this.onInput}}
     />

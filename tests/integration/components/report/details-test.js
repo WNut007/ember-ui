@@ -53,7 +53,7 @@ module('Integration | Component | report/details', function (hooks) {
         await render(TEMPLATE);
 
         assert.deepEqual(
-            findAll('.field-value .rounded-xl').map((chip) => chip.textContent.trim()),
+            findAll('.field-value .rounded').map((chip) => chip.textContent.trim()),
             ['finance', 'quarterly']
         );
     });
@@ -63,7 +63,7 @@ module('Integration | Component | report/details', function (hooks) {
 
         await render(TEMPLATE);
 
-        assert.deepEqual(findAll('.field-value .rounded-xl'), []);
+        assert.deepEqual(findAll('.field-value .rounded'), []);
         assert.true(fieldValues().includes('-'), 'the tags field falls back to a dash');
     });
 

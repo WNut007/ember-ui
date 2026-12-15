@@ -1,113 +1,48 @@
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
-import window from 'ember-window-mock';
 
+/**
+ * Table::EmptyState — the one row a list shows when it has nothing to list.
+ *
+ * `@context` comes from the table: { searchQuery, isFiltered, onClearSearch, resourceLabel }. `@icon` is the entity's
+ * icon; `@title` is the text of a list that has no resource label.
+ */
 export default class TableEmptyStateComponent extends Component {
     @service intl;
-    @service docsPanel;
 
-    get isCompact() {
-        return this.args.variant === 'compact';
+    get query() {
+        const query = this.args.context?.searchQuery;
+        return typeof query === 'string' ? query.trim() : '';
     }
 
-    get hasSearchOrFilter() {
-        const searchQuery = this.args.context?.searchQuery;
-
-        return Boolean(this.args.context?.isFiltered || (typeof searchQuery === 'string' && searchQuery.trim().length > 0));
+    get isFiltered() {
+        return Boolean(this.query || this.args.context?.isFiltered);
     }
 
-    /** "ล้างคำค้น" under the no-match message while a search is active (review fix 7.5). */
-    get canClearSearch() {
-        const searchQuery = this.args.context?.searchQuery;
-        return typeof searchQuery === 'string' && searchQuery.trim().length > 0 && typeof this.args.context?.onClearSearch === 'function';
-    }
-
-    @action clearSearch() {
-        this.args.context?.onClearSearch?.();
-    }
-
-    get title() {
-        if (this.hasSearchOrFilter && this.args.filteredTitle) {
-            return this.args.filteredTitle;
-        }
-
-        return this.args.title ?? this.intl.t('ember-ui.js.components.table.empty-state.no-records-yet');
-    }
-
-    get description() {
-        if (this.hasSearchOrFilter && this.args.filteredDescription) {
-            return this.args.filteredDescription;
-        }
-
-        return this.args.description;
-    }
-
-    get note() {
-        if (this.hasSearchOrFilter && this.args.filteredNote) {
-            return this.args.filteredNote;
-        }
-
-        return this.args.note;
+    get resourceLabel() {
+        return this.args.context?.resourceLabel || null;
     }
 
     get icon() {
-        if (this.hasSearchOrFilter && this.args.filteredIcon) {
-            return this.args.filteredIcon;
-        }
-
-        return this.args.icon ?? 'inbox';
+        return this.isFiltered ? 'magnifying-glass' : (this.args.icon ?? 'inbox');
     }
 
-    get wrapperClass() {
-        if (this.isCompact) {
-            return 'next-table-empty-state next-table-empty-state-compact';
-        }
-
-        return 'next-table-empty-state';
+    /** "ไม่พบคนขับที่ตรงกับ “สมชาย”" · "ไม่พบคนขับที่ตรงกับตัวกรอง" · "ยังไม่มีคนขับ" */
+    get text() {
+        const prefix = 'ember-ui.components.table.empty-state';
+        const resource = this.resourceLabel ?? this.intl.t(`${prefix}.records`);
+        if (this.query) return this.intl.t(`${prefix}.no-match`, { resource, query: this.query });
+        if (this.isFiltered) return this.intl.t(`${prefix}.no-filter-match`, { resource });
+        if (!this.resourceLabel && this.args.title) return this.args.title;
+        return this.intl.t(`${prefix}.none-yet`, { resource });
     }
 
-    get actionButtonSize() {
-        return this.isCompact ? 'sm' : 'md';
+    get canClear() {
+        return typeof this.args.context?.onClearSearch === 'function';
     }
 
-    get docsText() {
-        return this.args.docsText ?? this.intl.t('ember-ui.js.components.table.empty-state.read-guide');
-    }
-
-    get docsTitle() {
-        /* istanbul ignore next -- `title` always returns a string, so it is never nullish */
-        return this.args.docsTitle ?? this.title ?? this.intl.t('ember-ui.js.components.table.empty-state.documentation');
-    }
-
-    get docsSource() {
-        return this.args.docsSource ?? 'table-empty-state';
-    }
-
-    get docsTarget() {
-        return this.args.docsSlug ?? this.args.docsUrl;
-    }
-
-    @action openDocs() {
-        const docsTarget = this.docsTarget;
-
-        /* istanbul ignore if -- empty-state.hbs wraps the button that calls this in
-           {{#if this.docsTarget}}, so there is nothing to press without one */
-        if (!docsTarget) {
-            return;
-        }
-
-        if (this.docsPanel?.open) {
-            return this.docsPanel.open(docsTarget, {
-                title: this.docsTitle,
-                source: this.docsSource,
-            });
-        }
-
-        /* istanbul ignore else -- this addon only runs in a browser; the guard is for a
-           FastBoot render, where there is no window to open anything in */
-        if (typeof window !== 'undefined') {
-            return window.open(docsTarget, '_docs');
-        }
+    @action clear() {
+        this.args.context.onClearSearch();
     }
 }

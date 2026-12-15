@@ -43,8 +43,7 @@
 
 .fleetbase-attribution-link:hover,
 .fleetbase-attribution-legal-link:hover {
-    color: rgb(14 165 233);
-    text-decoration: underline;
+    color: var(--accent);
 }
 
 .fleetbase-attribution-legal-link {

@@ -2,7 +2,7 @@ import { onePrimary } from 'dummy/components/layout/resource/action-buttons';
 import { module, test } from 'qunit';
 
 module('Unit | Component | layout/resource/action-buttons | onePrimary', function () {
-    test('New stays primary; import / export and a second primary become secondary', function (assert) {
+    test('New stays primary and goes last; import / export and a second primary become secondary', function (assert) {
         const out = onePrimary([
             { id: 'new', type: 'primary' },
             { id: 'import', type: 'magic' },
@@ -13,7 +13,7 @@ module('Unit | Component | layout/resource/action-buttons | onePrimary', functio
         ]);
         assert.deepEqual(
             out.map((b) => `${b.id}:${b.type ?? '-'}`),
-            ['new:primary', 'import:default', 'export:default', 'other:default', 'refresh:-']
+            ['import:default', 'export:default', 'other:default', 'refresh:-', 'new:primary']
         );
     });
 

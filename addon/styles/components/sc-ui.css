@@ -91,34 +91,62 @@ body[data-theme] .sc-kpi-card {
     color: var(--over);
 }
 
-/* Segmented toggles (7d / 30d / 90d, Orders / On-time / Distance): selected = accent tint, never a solid fill. */
+/* Segmented toggle (QMS .seg): one bordered strip, 38px, items split by 1px lines; the selected one is inverted
+   (--text background, --surface text). Dashboard widget headers use the 28px strip (layout unchanged there). */
 .sc-seg {
     display: inline-flex;
-    align-items: center;
-    gap: 2px;
+    flex: none;
+    height: var(--control-h);
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
 }
 
 .sc-seg-btn {
-    font-size: 13px;
-    line-height: 1.4;
-    padding: 2px 8px;
-    border-radius: var(--radius);
-    color: var(--text-muted);
-    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 14px;
     border: 0;
+    border-right: 1px solid var(--border-bright);
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1;
+    white-space: nowrap;
     cursor: pointer;
 }
 
+.sc-seg-btn:last-child {
+    border-right: 0;
+}
+
 .sc-seg-btn:hover {
-    color: var(--text);
-    background: var(--surface-3);
+    background: var(--surface-2);
+}
+
+.sc-seg-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
 }
 
 .sc-seg-btn.is-selected,
 .sc-seg-btn[aria-pressed='true'] {
-    color: var(--accent);
-    background: var(--accent-bg);
+    background: var(--text);
+    color: var(--surface);
     font-weight: 600;
+}
+
+.sc-seg--fill {
+    display: flex;
+    width: 100%;
+}
+
+.sc-seg--fill .sc-seg-btn {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 /* ── Header icon buttons (drawers, panels, map cards) ──────────────────────────────────────────────── */
@@ -134,10 +162,10 @@ body[data-theme] .sc-kpi-card {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 34px;
-    height: 34px;
+    width: var(--control-h);
+    height: var(--control-h);
     padding: 0;
-    border-radius: var(--radius); /* 4px corners everywhere */
+    border-radius: var(--radius);
     border: 1px solid transparent;
     background: transparent;
     color: var(--text-dim);
@@ -158,7 +186,7 @@ body[data-theme] .sc-kpi-card {
 
 .sc-header-btn:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 1px;
+    outline-offset: 2px;
 }
 
 .sc-header-btn:disabled {
@@ -167,8 +195,8 @@ body[data-theme] .sc-kpi-card {
 }
 
 .sc-header-btn svg {
-    width: 18px; /* header / toolbar icon buttons: 18px icons */
-    height: 18px;
+    width: 16px;
+    height: 16px;
 }
 
 /* Thin vertical divider before the close button */
@@ -180,7 +208,7 @@ body[data-theme] .sc-kpi-card {
     background: var(--border);
 }
 
-/* Phosphor icons inherit the text colour */
+/* Icons inherit the text colour */
 .ph-icon {
     display: inline-block;
     flex-shrink: 0;
@@ -190,8 +218,8 @@ body[data-theme] .sc-kpi-card {
 /* The drawer close button keeps its old class (tests, custom headers): beat next.css's round grey style. */
 body[data-theme] .next-content-overlay .next-content-overlay-panel-container .next-content-overlay-panel .sc-header-btn,
 .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel .sc-header-btn {
-    width: 34px;
-    height: 34px;
+    width: var(--control-h);
+    height: var(--control-h);
     margin-left: 0;
     border-radius: var(--radius);
     border: 1px solid transparent;
@@ -265,43 +293,39 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     background: var(--surface);
 }
 
-/* ── Ship Code: shared status pill (order status, colour categories = the status tokens) ─────────────────── */
+/* ── Status tag drawn without the Badge component (map cards, tooltips, widgets): the same QMS .tag; the labels
+   are translated text, so Anuphan 12px ─────────────────────────────────────────────────────────────────────── */
 .sc-status-pill {
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
-    padding: 0 8px;
-    border: 1px solid var(--closed-border, var(--border));
-    border-radius: var(--radius-sm);
-    background: var(--closed-bg, var(--surface-3));
+    padding: 2px 7px;
+    border-radius: var(--radius);
+    background: var(--closed-bg);
     color: var(--closed);
     font-size: 12px;
-    font-weight: 600;
-    line-height: 1.6;
+    font-weight: 500;
+    line-height: 1.5;
     white-space: nowrap;
 }
 .sc-status-pill--pending {
-    border-color: var(--pending-border, var(--border));
     background: var(--pending-bg);
     color: var(--pending);
 }
 .sc-status-pill--progress {
-    border-color: var(--progress-border, var(--border));
     background: var(--progress-bg);
     color: var(--progress);
 }
 .sc-status-pill--complete {
-    border-color: var(--complete-border, var(--border));
     background: var(--complete-bg);
     color: var(--complete);
 }
 .sc-status-pill--over {
-    border-color: color-mix(in srgb, var(--over) 35%, transparent);
-    background: color-mix(in srgb, var(--over) 12%, transparent);
-    color: var(--over);
+    background: var(--danger-bg);
+    color: var(--danger);
 }
 
-/* ── filter pills (selected = accent tint) ─────────────────────────────────────────────────────────────── */
+/* ── filter chips (QMS .chip: 32px; the selected one accent border + progress tint) ─────────────────────────── */
 .sc-pills {
     display: flex;
     flex-wrap: wrap;
@@ -310,94 +334,85 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
 .sc-pill {
     display: inline-flex;
     align-items: center;
-    height: 28px;
+    gap: 6px;
+    height: 32px;
     padding: 0 12px;
     border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     background: var(--surface);
-    color: var(--text-dim);
+    color: var(--text);
     font-size: 13px;
-    font-weight: 500;
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
 }
 .sc-pill:hover {
-    background: var(--surface-3);
-    color: var(--text);
+    border-color: var(--text-muted);
 }
 .sc-pill.is-selected,
 .sc-pill[aria-pressed='true'] {
-    border-color: transparent;
-    background: var(--accent-bg);
-    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--progress-bg);
+    color: var(--progress);
     font-weight: 600;
 }
 .sc-pill:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 1px;
+    outline-offset: 2px;
 }
 
-/* ── buttons (primary = accent, secondary = surface + border) ──────────────────────────────────────────── */
+/* ── buttons drawn without <Button>: the same look as button.css ────────────────────────────────────────────── */
 .sc-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    height: 34px;
-    padding: 0 12px;
-    border: 1px solid var(--border);
+    height: var(--control-h);
+    padding: 0 14px;
+    border: 1px solid var(--border-bright);
     border-radius: var(--radius);
     background: var(--surface);
-    color: var(--text-dim);
+    color: var(--text);
     font-size: 13px;
     font-weight: 500;
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
 }
-.sc-btn:hover {
-    background: var(--surface-3);
-    color: var(--text);
+.sc-btn:hover:not(:disabled) {
+    border-color: var(--text-muted);
 }
 .sc-btn:disabled {
-    opacity: 0.6;
-    cursor: default;
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 .sc-btn:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 1px;
+    outline-offset: 2px;
 }
 .sc-btn svg,
 .sc-btn .ph-icon {
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
     flex-shrink: 0;
 }
 .sc-btn--primary {
     border-color: var(--accent);
     background: var(--accent);
     color: var(--accent-fg);
-    font-weight: 600;
 }
-.sc-btn--primary:hover {
+.sc-btn--primary:hover:not(:disabled) {
     border-color: var(--accent-hover);
     background: var(--accent-hover);
-    color: var(--accent-fg);
-}
-.sc-btn--34 {
-    height: 34px;
 }
 /* cc-review-1 §6: panel / drawer header actions next to ✕ are ghost (icon + text, no border, no fill) */
-.sc-btn--ghost {
+.sc-btn--ghost,
+.sc-btn--ghost:hover:not(:disabled) {
     border-color: transparent;
     background: transparent;
-    color: var(--text-dim);
 }
-.sc-btn--ghost:hover {
-    border-color: transparent;
+.sc-btn--ghost:hover:not(:disabled) {
     background: var(--surface-2);
-    color: var(--text);
 }
 
 /* cc-review-1 §6: header actions and ✕ sit 4px apart in every panel / drawer header */
@@ -405,32 +420,32 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     gap: 4px;
 }
 
-/* ── IconButton: the one icon-only button (square, 4px corners) ─────────────────────────────────────
-   sm 28 (row actions, chips) · md 34 (headers, toolbars, search bars) · lg 40 (map control stack).
-   default: 1px border, surface, dim icon · hover surface-3 · active accent-bg + accent icon · danger --over. */
+/* ── IconButton: the one icon-only button (square, 16px icon) ─────────────────────────────────────────────────
+   sm 30 (row actions, chips) · md 38 (headers, toolbars, search bars) · lg 40 (map control stack).
+   default: 1px --border-bright on the surface, hover darkens the border · active accent tint · danger red. */
 .sc-icon-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 34px;
-    height: 34px;
+    width: var(--control-h);
+    height: var(--control-h);
     padding: 0;
     border-radius: var(--radius);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-bright);
     background: var(--surface);
-    color: var(--text-dim);
+    color: var(--text);
     line-height: 1;
     cursor: pointer;
     transition:
-        background-color 0.12s ease,
-        color 0.12s ease,
-        border-color 0.12s ease;
+        background-color 0.15s,
+        color 0.15s,
+        border-color 0.15s;
 }
 
 .sc-icon-btn--sm {
-    width: 28px;
-    height: 28px;
+    width: var(--control-h-sm);
+    height: var(--control-h-sm);
 }
 
 .sc-icon-btn--lg {
@@ -439,55 +454,60 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
 }
 
 .sc-icon-btn:hover:not(:disabled) {
-    background: var(--surface-3);
-    color: var(--text);
+    border-color: var(--text-muted);
 }
 
 .sc-icon-btn:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 1px;
+    outline-offset: 2px;
 }
 
 .sc-icon-btn.is-active,
 .sc-icon-btn:active:not(:disabled) {
     background: var(--accent-bg);
-    border-color: var(--accent-bg);
+    border-color: var(--accent);
     color: var(--accent);
 }
 
-.sc-icon-btn--ghost {
+.sc-icon-btn--ghost,
+.sc-icon-btn--ghost:hover:not(:disabled) {
     border-color: transparent;
     background: transparent;
 }
 
-.sc-icon-btn--primary {
+.sc-icon-btn--ghost:hover:not(:disabled) {
+    background: var(--surface-2);
+}
+
+.sc-icon-btn--primary,
+.sc-icon-btn--primary:hover:not(:disabled) {
     border-color: var(--accent);
     background: var(--accent);
     color: var(--accent-fg);
 }
 
 .sc-icon-btn--primary:hover:not(:disabled) {
+    border-color: var(--accent-hover);
     background: var(--accent-hover);
-    color: var(--accent-fg);
 }
 
 .sc-icon-btn--danger {
-    color: var(--over);
+    color: var(--danger);
 }
 
 .sc-icon-btn--danger:hover:not(:disabled) {
-    color: var(--over);
+    border-color: var(--danger);
 }
 
 .sc-icon-btn:disabled {
-    opacity: 0.4;
+    opacity: 0.5;
     cursor: not-allowed;
 }
 
 .sc-icon-btn-group {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
 }
 
 .sc-icon-btn-stack {
@@ -544,19 +564,19 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     border-right: 0;
 }
 
-/* Phosphor glyphs drawn by <FaIcon> (components/fa-icon.js): square, same box as FontAwesome's */
-.svg-inline--fa.sc-ph-fa {
+/* Bootstrap icons drawn by <FaIcon> (components/fa-icon.js): square, same box as FontAwesome's */
+.svg-inline--fa.sc-bi-fa {
     width: 1em;
 }
 
-.svg-inline--fa.sc-ph-fa.fa-fw {
+.svg-inline--fa.sc-bi-fa.fa-fw {
     width: 1.25em;
 }
 
-/* Small header icon button (28x28, 16px icon): tree rows, table row actions */
+/* Small header icon button (30x30, 16px icon): tree rows, table row actions */
 .sc-header-btn.sc-header-btn--sm {
-    width: 28px;
-    height: 28px;
+    width: var(--control-h-sm);
+    height: var(--control-h-sm);
 }
 
 .sc-header-btn.sc-header-btn--sm svg {
@@ -564,7 +584,7 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
     height: 16px;
 }
 
-/* Sidebar menu: 18px Phosphor icons; section carets 14px bold */
+/* Sidebar menu: 18px icon column, 15px icons; section carets 14px */
 .next-sidebar .next-nav-item .next-nav-item-icon-container,
 .next-sidebar-navigator-item .next-sidebar-navigator-item-icon {
     display: inline-flex;
@@ -577,9 +597,9 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
 
 .next-sidebar .next-nav-item .next-nav-item-icon-container svg,
 .next-sidebar-navigator-item .next-sidebar-navigator-item-icon svg {
-    width: 18px;
-    height: 18px;
-    font-size: 18px;
+    width: 15px;
+    height: 15px;
+    font-size: 15px;
 }
 
 .next-sidebar .icon-container svg.sc-panel-caret {
@@ -597,7 +617,7 @@ body[data-theme] .next-content-overlay .next-content-overlay-panel-container .ne
 }
 
 /* Map controls (fleetops map/toolbar, part 9a-2 maptoolbar.png): two vertical groups of 40x40 buttons at the top left
-   of the map, 12px from its edges and 12px apart, 4px corners, Phosphor icons. The container itself draws nothing. */
+   of the map, 12px from its edges and 12px apart. The container itself draws nothing. */
 .next-map-container.next-map-container-layout-map .next-map-container-toolbar-container.sc-map-controls:not(.toolbar-container-horizontal) {
     top: 12px;
     left: 12px;
@@ -681,4 +701,50 @@ body[data-theme] .next-map-container.next-map-container-layout-map .sc-map-contr
     text-align: center;
     font-variant-numeric: tabular-nums;
     pointer-events: none;
+}
+
+/* ── Toggle / switch (QMS .switch): 40x22 track, 2px; 16px white knob, 1px; on = the TMS product colour ─────── */
+.sc-toggle {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 40px;
+    height: 22px;
+    border-radius: var(--radius);
+    background-color: var(--border-bright);
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.sc-toggle.is-on {
+    background-color: var(--product);
+}
+
+.sc-toggle-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 1px;
+    background-color: #ffffff;
+    transition: transform 0.15s;
+}
+
+.sc-toggle.is-on > .sc-toggle-knob {
+    transform: translateX(18px);
+}
+
+.sc-toggle:focus {
+    outline: none;
+}
+
+.sc-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.sc-toggle[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
 }

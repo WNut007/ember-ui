@@ -103,7 +103,7 @@
             </DropdownButton>
         </div>
         <div class="tip-tap-editor-control-group">
-            <FileUpload @name="image" @for="image" @accept="jpg,png,gif,webp" @multiple={{false}} @onFileAdded={{this.insertImage}} @labelClass="btn-wrapper rounded-md shadow-sm">
+            <FileUpload @name="image" @for="image" @accept="jpg,png,gif,webp" @multiple={{false}} @onFileAdded={{this.insertImage}} @labelClass="btn-wrapper rounded shadow-sm">
                 <a type="button" class="btn btn-default tip-tap-control-button cursor-pointer">
                     <FaIcon @icon="image" />
                     {{#if this.file}}

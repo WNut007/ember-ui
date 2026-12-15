@@ -1,17 +1,17 @@
-{{#if this.path}}
+{{#if this.shapes}}
     <svg
         xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 256 256"
+        viewBox="0 0 16 16"
         fill="currentColor"
         class={{this.classNames}}
         data-icon={{this.faName}}
-        data-ph={{this.phosphorName}}
+        data-bi={{this.bootstrapName}}
         focusable="false"
         aria-hidden={{if @title "false" "true"}}
         role={{if @title "img"}}
         aria-label={{@title}}
         ...attributes
-    >{{#if @title}}<title>{{@title}}</title>{{/if}}<path d={{this.path}} /></svg>
+    >{{#if @title}}<title>{{@title}}</title>{{/if}}{{#each this.shapes as |shape|}}<path d={{shape.d}} fill-rule={{shape.rule}} />{{/each}}</svg>
 {{else}}
     <this.FontAwesomeIcon
         @icon={{@icon}}

@@ -1,6 +1,6 @@
 {{#if this.shown}}
     <span
-        class="btn-wrapper {{@wrapperClass}} inline-flex rounded-md {{if this.isNotSecondary 'shadow-sm'}} {{if @isLoading 'is-loading'}}"
+        class="btn-wrapper {{@wrapperClass}} inline-flex {{if @isLoading 'is-loading'}}"
         {{did-insert this.setupComponent}}
     >
         <button
@@ -24,7 +24,7 @@
                         @rotation={{@iconRotation}}
                         @flip={{@iconFlip}}
                         @spin={{@iconSpin}}
-                        class="{{if @text 'mr-2'}} {{@iconClass}}"
+                        class={{@iconClass}}
                     />
                 </span>
             {{/if}}

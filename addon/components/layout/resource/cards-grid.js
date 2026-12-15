@@ -38,7 +38,7 @@ export default class LayoutResourceCardGridComponent extends Component {
     }
 
     get cardClass() {
-        const baseClasses = 'bg-white dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow duration-200';
+        const baseClasses = 'bg-white dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow duration-200';
         return this.args.cardClass ? `${baseClasses} ${this.args.cardClass}` : baseClasses;
     }
 

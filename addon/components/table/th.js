@@ -1,4 +1,5 @@
 import TableCellComponent from './cell';
+import tableCellKind from '../../utils/table-cell-kind';
 import isRowActionsColumn, { ROW_ACTIONS_WIDTH } from '../../utils/is-row-actions-column';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
@@ -89,6 +90,9 @@ export default class TableThComponent extends TableCellComponent {
         } else if (column?.width) {
             tableCellNode.style.width = typeof column.width === 'number' ? `${column.width}px` : column.width;
         }
+
+        // an amount's header sits over its right-aligned values
+        if (tableCellKind(column) === 'number') tableCellNode.classList.add('sc-cell-number');
 
         if (width) {
             tableCellNode.style.width = typeof width === 'number' ? `${width}px` : width;

@@ -562,6 +562,11 @@ body[data-theme='dark'] .contenteditable-placeholder:empty:before {
     padding-left: 0px !important;
 }
 
+/* beside a 15px search icon at left 10px */
+.pl-8i {
+    padding-left: 32px !important;
+}
+
 .pr-0i {
     padding-right: 0px !important;
 }

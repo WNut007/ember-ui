@@ -27,7 +27,7 @@
 }
 
 .kanban-board .kanban-column {
-    @apply flex flex-col bg-gray-100 dark:bg-gray-800 rounded-lg min-w-80 max-w-80 h-full;
+    @apply flex flex-col bg-gray-100 dark:bg-gray-800 rounded min-w-80 max-w-80 h-full;
     flex-shrink: 0;
     align-self: flex-start;
     height: auto !important;
@@ -46,7 +46,7 @@
 }
 
 .kanban-board .kanban-column-count {
-    @apply px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded-full;
+    @apply px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded;
 }
 
 .kanban-board .kanban-column-body {
@@ -66,11 +66,11 @@
 }
 
 .kanban-board .kanban-add-card-button {
-    @apply w-full px-3 py-2 text-left text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors;
+    @apply w-full px-3 py-2 text-left text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded border-2 border-dashed border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors;
 }
 
 .kanban-board .kanban-card {
-    @apply bg-white dark:bg-gray-700 rounded-lg shadow-sm border border-gray-200 dark:border-gray-600 cursor-pointer hover:shadow-md transition-shadow duration-200;
+    @apply bg-white dark:bg-gray-700 rounded shadow-sm border border-gray-200 dark:border-gray-600 cursor-pointer hover:shadow-md transition-shadow duration-200;
 }
 
 .kanban-board .kanban-card:hover {

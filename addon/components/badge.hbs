@@ -1,14 +1,11 @@
-<div class="status-badge sc-status-tag sc-status-{{this.category}} {{safe-dasherize (or @type @status 'info')}}-status-badge {{this.sizeClass}} {{@wrapperClass}}" data-status-category={{this.category}} ...attributes>
+<div class="status-badge sc-status-tag sc-status-{{this.category}} {{if this.isThai 'is-thai'}} {{safe-dasherize (or @type @status 'info')}}-status-badge {{this.sizeClass}} {{@wrapperClass}}" data-status-category={{this.category}} ...attributes>
     <span
-        class="status-badge-inner-wrap inline-flex items-center
-            {{unless @roundedFull 'px-2 py-px rounded' 'badge-rounded-full'}}
-            text-xs font-medium leading-[18px] whitespace-no-wrap
-            {{@spanClass}}"
+        class="status-badge-inner-wrap inline-flex items-center {{@spanClass}}"
     >
         {{#unless (or @hideStatusDot @hideIcon)}}
             {{#if @icon}}
-                <FaIcon @icon={{or @icon "circle"}} @size={{this.iconSize}} @prefix={{or @iconPrefix "fas"}} class="{{@iconClass}} {{unless @hideText 'mr-1.5'}}" />
-            {{else}}
+                <FaIcon @icon={{or @icon "circle"}} @size={{this.iconSize}} @prefix={{or @iconPrefix "fas"}} class="{{@iconClass}} " />
+            {{else if @hideText}}
                 <span class="sc-status-dot {{@iconClass}}" aria-hidden="true"></span>
             {{/if}}
         {{/unless}}

@@ -16,87 +16,14 @@ body {
     @apply h-screen overflow-hidden antialiased text-gray-900;
 }
 
+/* Everything inherits the body's font, so a mono cell or tag is mono all the way down; Thai is never letter-spaced. */
 .font-default,
-div,
-span,
-applet,
-object,
-iframe,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-blockquote,
-pre,
-a,
-abbr,
-acronym,
-address,
-big,
-cite,
-code,
-del,
-dfn,
-em,
-img,
-ins,
-kbd,
-q,
-s,
-samp,
-small,
-strike,
-strong,
-sub,
-sup,
-tt,
-var,
-b,
-u,
-i,
-center,
-dl,
-dt,
-dd,
-ol,
-ul,
-li,
-fieldset,
-form,
-label,
-legend,
-table,
-caption,
-tbody,
-tfoot,
-thead,
-tr,
-th,
-td,
-article,
-aside,
-canvas,
-details,
-embed,
-figure,
-figcaption,
-footer,
-header,
-hgroup,
-menu,
-nav,
-output,
-ruby,
-section,
-summary,
-time,
-mark,
-audio,
-video {
+.leaflet-container {
     font-family: var(--sc-font-sans, 'Inter UI', Arial, Helvetica, sans-serif);
+}
+
+/* the sign-in page keeps the spacing it was approved with */
+:where(.sc-login) :is(div, span, h1, h2, h3, h4, h5, h6, footer, header, nav, section) {
     letter-spacing: 0.02rem;
 }
 
@@ -328,7 +255,7 @@ body[data-theme='dark'] .overlay-panel-section-title {
     margin-right: 2rem;
     padding: 1rem;
     z-index: 30;
-    @apply rounded-md bg-gray-900 shadow;
+    @apply rounded bg-gray-900 shadow;
 }
 
 .live-map-component {
@@ -414,7 +341,7 @@ body[data-theme='dark'] .overloader {
 }
 
 .waypoint-label {
-    @apply bg-green-500 rounded-full px-3 py-2;
+    @apply bg-green-500 rounded px-3 py-2;
 }
 
 .order-route-list {
@@ -484,7 +411,7 @@ body[data-theme='dark'] .overloader {
 }
 
 .radio-group-condensed {
-    @apply bg-white rounded-md;
+    @apply bg-white rounded;
 }
 
 .radio-group-condensed .radio-group-item {
@@ -512,11 +439,11 @@ body[data-theme='dark'] .overloader {
 }
 
 .radio-group-condensed .radio-group-item:first-child {
-    @apply rounded-tl-md rounded-tr-md;
+    @apply rounded-tl rounded-tr;
 }
 
 .radio-group-condensed .radio-group-item:last-child {
-    @apply rounded-bl-md rounded-br-md;
+    @apply rounded-bl rounded-br;
 }
 
 body[data-theme='dark'] .radio-group-condensed {
@@ -550,7 +477,7 @@ body[data-theme='dark'] .radio-group-condensed .radio-group-item input[type='rad
 .ui-input-info-block.info,
 .ui-input-info-block.base,
 .ui-input-info-block {
-    @apply bg-blue-800 border border-blue-600 text-blue-100 rounded-md text-sm p-2;
+    @apply bg-blue-800 border border-blue-600 text-blue-100 rounded text-sm p-2;
 }
 
 .ui-input-info-block .ui-input-info-block-inner,
@@ -839,7 +766,7 @@ body[data-theme='dark'] .ui-input-info-block.magic > .ui-input-info-block-inner 
 }
 
 .ui-combo-box .selected-list a.combo-box-option:first-child {
-    @apply rounded-t-md;
+    @apply rounded-t;
 }
 
 .ui-combo-box .options-list a.combo-box-option:hover {
@@ -867,12 +794,20 @@ body[data-theme='dark'] .ui-combo-box .options-list a.combo-box-option:hover {
 }
 
 .file-dropzone {
-    @apply w-full rounded-lg px-4 py-8 bg-gray-50 text-gray-800 text-center flex flex-col items-center justify-center border-2 border-dashed border-gray-200;
+    @apply w-full rounded px-4 py-8 text-center flex flex-col items-center justify-center;
     min-height: 10rem;
+    border: 1px dashed var(--border-bright);
+    background-color: var(--surface-2);
+    color: var(--text);
 }
 
-body[data-theme='dark'] .file-dropzone {
-    @apply text-white bg-gray-900 border-gray-700;
+/* the icon of a drop zone: 24px */
+.svg-inline--fa.sc-dropzone-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+    vertical-align: middle;
+    color: var(--accent);
 }
 
 .aside-item-link.active {
@@ -908,7 +843,7 @@ body.fleetbase-console .container {
 }
 
 .store-boolean-settings {
-    @apply border border-gray-200 bg-gray-50 rounded-md;
+    @apply border border-gray-200 bg-gray-50 rounded;
 }
 
 .store-boolean-settings > .input-group {
@@ -932,7 +867,7 @@ body[data-theme='dark'] li.iti__country > span {
 }
 
 .ui-input-info {
-    @apply border bg-blue-900 border-blue-800 dark:bg-gray-900 dark:border-gray-800 text-blue-100 px-3 py-1.5 text-sm leading-4 rounded-md shadow-md flex flex-row;
+    @apply border bg-blue-900 border-blue-800 dark:bg-gray-900 dark:border-gray-800 text-blue-100 px-3 py-1.5 text-sm leading-4 rounded shadow-md flex flex-row;
 }
 
 .ui-input-info > svg {
@@ -977,7 +912,7 @@ body[data-theme='light'] .ui-input-info.danger {
 }
 
 .anchor-button {
-    @apply px-2 py-0.5 rounded-md border border-gray-200 flex flex-row items-center shadow-sm;
+    @apply px-2 py-0.5 rounded border border-gray-200 flex flex-row items-center shadow-sm;
 }
 
 .anchor-button:hover {

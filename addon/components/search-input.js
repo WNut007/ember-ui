@@ -12,7 +12,7 @@ import DelayedFlag from '../utils/delayed-flag';
  *
  * @onSearch gets the input event (it reads event.target.value, like the keyup it used to get) (ember-core's controllerSearchTask waits 300 ms after typing stops and
  * restarts on every key, so only the latest query loads). While the search's route refresh runs, the magnifier turns
- * into a spinner and the status reads "กำลังค้นหา…"; afterwards "พบ N รายการ" when @resultCount is known. Feedback
+ * into a spinner and the status reads "กำลังค้นหา…"; afterwards "N รายการ" when @resultCount is known. Feedback
  * follows utils/delayed-flag (shown after 300 ms, kept at least 300 ms). A list that searches without a route
  * transition passes @isSearching instead.
  */
@@ -42,9 +42,10 @@ export default class SearchInputComponent extends Component {
 
     get statusText() {
         if (this.busy.visible) return this.intl.t('ember-ui.components.search-input.searching');
-        const count = Number(this.args.resultCount);
-        if (this.args.value && this.args.resultCount !== undefined && this.args.resultCount !== null && Number.isFinite(count)) {
-            return this.intl.t('ember-ui.components.search-input.found-count', { count });
+        const { resultCount } = this.args;
+        const count = Number(resultCount);
+        if (resultCount !== undefined && resultCount !== null && Number.isFinite(count)) {
+            return this.intl.t('ember-ui.components.pagination.count', { total: new Intl.NumberFormat('en-US').format(count) });
         }
         return null;
     }

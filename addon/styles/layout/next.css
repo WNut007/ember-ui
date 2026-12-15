@@ -163,7 +163,7 @@ body[data-theme='dark'] .fleetbase-next-container {
 }
 
 .next-content-overlay.minimized .next-content-overlay-panel-container .next-content-overlay-panel .next-content-overlay-panel-header {
-    @apply bg-white h-60 rounded-tl-md rounded-bl-md flex-col px-1 border-t border-l border-r border-gray-200 shadow-md justify-start items-start pointer-events-auto;
+    @apply bg-white h-60 rounded-tl rounded-bl flex-col px-1 border-t border-l border-r border-gray-200 shadow-md justify-start items-start pointer-events-auto;
     transform: translateY(50px);
 }
 
@@ -323,7 +323,7 @@ body[data-theme='dark'] .fleetbase-next-container {
 
 .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel .next-content-overlay-panel-maximize-button,
 .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel .next-content-overlay-panel-minimize-button {
-    @apply rounded-lg flex items-center justify-center w-8 h-7 bg-gray-100 ml-2;
+    @apply rounded flex items-center justify-center w-8 h-7 bg-gray-100 ml-2;
 }
 
 .next-content-overlay > .next-content-overlay-panel-container > .next-content-overlay-panel .next-content-overlay-panel-maximize-button:hover,
@@ -554,11 +554,11 @@ body[data-theme='light'] .next-map-container-topbar {
 }
 
 .next-map-container.next-map-container-layout-map .leaflet-draw > .leaflet-draw-section .leaflet-draw-actions li:first-child a {
-    @apply rounded-l-md;
+    @apply rounded-l;
 }
 
 .next-map-container.next-map-container-layout-map .leaflet-draw > .leaflet-draw-section .leaflet-draw-actions li:last-child a {
-    @apply rounded-r-md;
+    @apply rounded-r;
 }
 
 body[data-theme='dark'] .next-map-container.next-map-container-layout-map .leaflet-draw > .leaflet-draw-section > .leaflet-draw-toolbar {
@@ -762,7 +762,7 @@ body[data-theme='dark'] .fleetbase-leaflet-map-container .leaflet-control-contai
  */
 html .leaflet-container .leaflet-control-attribution {
     padding: 1px 6px;
-    border-radius: var(--radius-sm, 3px) 0 0 0;
+    border-radius: var(--radius-sm) 0 0 0;
     background: rgb(255 255 255 / 92%);
     color: #374151;
     font-size: 11px;
@@ -773,7 +773,7 @@ html .leaflet-container .leaflet-control-attribution {
 html body .leaflet-container .leaflet-control-attribution.leaflet-control a,
 html body .leaflet-container .leaflet-control-attribution.leaflet-control a:hover {
     color: #1d4ed8;
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 .next-map-search-bar-container {
@@ -786,7 +786,7 @@ html body .leaflet-container .leaflet-control-attribution.leaflet-control a:hove
 }
 
 .next-map-search-bar-container .next-map-search-bar {
-    @apply rounded-xl bg-white flex items-center justify-center w-70 shadow-next-nav;
+    @apply rounded bg-white flex items-center justify-center w-70 shadow-next-nav;
 }
 
 .next-map-search-bar-container .next-map-search-bar > input {
@@ -799,7 +799,7 @@ html body .leaflet-container .leaflet-control-attribution.leaflet-control a:hove
 }
 
 .next-map-search-bar-container .next-map-search-results {
-    @apply mt-2 rounded-xl bg-white flex items-center justify-center w-96 shadow-next-nav py-3 transition-all duration-300 opacity-0;
+    @apply mt-2 rounded bg-white flex items-center justify-center w-96 shadow-next-nav py-3 transition-all duration-300 opacity-0;
 }
 
 .next-map-search-bar-container .next-map-search-results.has-results {
@@ -998,7 +998,7 @@ body[data-theme='dark'] .next-map-container-table-container {
 }
 
 .next-map-container-view-switch > button {
-    @apply bg-gray-200 text-gray-900 rounded-xl m-1 outline-none text-sm px-6 py-0.5;
+    @apply bg-gray-200 text-gray-900 rounded m-1 outline-none text-sm px-6 py-0.5;
 }
 
 .next-map-container-view-switch > button:hover,
@@ -1060,7 +1060,7 @@ body[data-theme='dark'] .next-map-container-view-switch > button:active {
 }
 
 .next-view-header-item {
-    @apply rounded-md text-sm px-3 py-1 flex items-center justify-center border border-transparent cursor-default mr-2;
+    @apply rounded text-sm px-3 py-1 flex items-center justify-center border border-transparent cursor-default mr-2;
     max-height: 31px;
 }
 
@@ -1101,19 +1101,19 @@ body[data-theme='dark'] .next-view-header-item.is-open {
 
 /** bordered classic styling panel header */
 .next-content-panel-wrapper.bordered-classic .next-content-panel-container .next-content-panel > .next-content-panel-header {
-    @apply border rounded-t-md px-3;
+    @apply border rounded-t px-3;
     background-color: var(--surface);
     border-color: var(--border);
 }
 
 .next-content-panel-wrapper.bordered-classic .next-content-panel-container .next-content-panel > .next-content-panel-body {
-    @apply border-b border-x rounded-b-md px-3 py-2;
+    @apply border-b border-x rounded-b px-3 py-2;
     background-color: var(--surface);
     border-color: var(--border);
 }
 
 .next-content-panel-wrapper.bordered-classic.is-closed .next-content-panel-container .next-content-panel > .next-content-panel-header {
-    @apply rounded-md;
+    @apply rounded;
 }
 
 body[data-theme='dark'] .next-content-panel-wrapper.bordered .next-content-panel-container .next-content-panel > .next-content-panel-header {
@@ -1122,7 +1122,7 @@ body[data-theme='dark'] .next-content-panel-wrapper.bordered .next-content-panel
 
 /** bordered styling panel header */
 .next-content-panel-wrapper.bordered .next-content-panel-container .next-content-panel > .next-content-panel-header {
-    @apply border rounded-lg px-3 mb-2;
+    @apply border rounded px-3 mb-2;
     background-color: var(--surface);
     border-color: var(--border);
 }
@@ -1242,7 +1242,7 @@ body[data-theme='light']
 
 /* .next-content-panel-wrapper .next-content-panel-container .next-content-panel.next-content-panel-is-closed > .next-content-panel-header,
 .next-content-panel-wrapper .next-content-panel-container .next-content-panel.cp-is-closed > .next-content-panel-header {
-    @apply rounded-md;
+    @apply rounded;
 } */
 
 .next-content-panel-wrapper .next-content-panel-container .next-content-panel.next-content-panel-is-closed > .next-content-panel-body,
@@ -1251,7 +1251,7 @@ body[data-theme='light']
 }
 
 /* .next-content-panel-wrapper .next-content-panel-container .next-content-panel > .next-content-panel-body {
-    @apply rounded-b-md border border-gray-200 border-t-0;
+    @apply rounded-b border border-gray-200 border-t-0;
 } */
 
 /* body[data-theme='dark'] .next-content-panel-wrapper .next-content-panel-container .next-content-panel > .next-content-panel-header {
@@ -1360,12 +1360,6 @@ body[data-theme='dark'] .next-view-header .next-view-header-right .next-user-but
     height: 57px !important;
 }
 
-/** fix heights of subheader actions */
-.next-view-section-subheader > .next-view-section-subheader-actions input.form-input,
-.next-view-section-subheader > .next-view-section-subheader-actions span.btn-wrapper > button.btn {
-    height: 28px;
-}
-
 .next-view-section-subheader.is-mobile {
     display: flex;
     flex-direction: row;
@@ -1373,7 +1367,8 @@ body[data-theme='dark'] .next-view-header .next-view-header-right .next-user-but
 
 .next-view-section-subheader {
     display: grid;
-    grid-template-columns: 1fr 3fr;
+    /* the buttons are never cut off: the title and the search box give way first */
+    grid-template-columns: minmax(100px, auto) minmax(min-content, 1fr);
 }
 
 .next-view-section-footer.next-view-section-footer-grid {
@@ -1410,8 +1405,6 @@ body[data-theme='dark'] .next-view-header .next-view-header-right .next-user-but
 
 .next-view-section-subheader .next-view-section-subheader-actions button.btn {
     white-space: nowrap;
-    padding-top: 0.375rem !important;
-    padding-bottom: 0.375rem !important;
 }
 
 .next-view-section-subheader .next-view-section-subheader-actions .ember-basic-dropdown-trigger {
@@ -1593,7 +1586,7 @@ nav.next-sidebar {
 }
 
 .next-sidebar .next-nav-item {
-    @apply text-sm flex flex-row items-center px-3 py-0.5 rounded-md mb-1;
+    @apply text-sm flex flex-row items-center px-3 py-0.5 rounded mb-1;
 }
 
 .next-sidebar .next-nav-item:hover {
@@ -1635,7 +1628,7 @@ body[data-theme='light'] .next-sidebar .next-content-panel-wrapper .next-content
 .next-sidebar .next-sidebar-panel-container > .next-sidebar-panel > .next-content-panel > .next-sidebar-panel-toggle {
     min-height: auto;
     border-color: transparent;
-    @apply flex flex-row items-center justify-between px-3 py-0.5 rounded-md text-sm mb-1 border border-transparent;
+    @apply flex flex-row items-center justify-between px-3 py-0.5 rounded text-sm mb-1 border border-transparent;
 }
 
 .next-sidebar
@@ -1768,7 +1761,7 @@ body[data-theme='dark']
 }
 
 .next-org-button-trigger {
-    @apply flex flex-row items-center px-3 py-1.5 rounded-md cursor-default truncate;
+    @apply flex flex-row items-center px-3 py-1.5 rounded cursor-default truncate;
     max-height: 31px;
 }
 
@@ -1845,7 +1838,7 @@ body[data-theme='dark']
 }
 
 .next-user-button-trigger {
-    @apply flex flex-row items-center justify-center px-3 py-1.5 rounded-md cursor-default;
+    @apply flex flex-row items-center justify-center px-3 py-1.5 rounded cursor-default;
     max-height: 31px;
 }
 
@@ -1855,7 +1848,7 @@ body[data-theme='dark']
 }
 
 .next-catalog-button-trigger {
-    @apply rounded-md px-3 py-1.5 flex items-center justify-center border border-transparent cursor-default;
+    @apply rounded px-3 py-1.5 flex items-center justify-center border border-transparent cursor-default;
 }
 
 .next-catalog-button-trigger:hover,
@@ -1872,7 +1865,7 @@ body[data-theme='dark']
 }
 
 .next-catalog-menu .next-catalog-item {
-    @apply text-sm flex flex-row items-center px-3 py-1 rounded-md mb-1;
+    @apply text-sm flex flex-row items-center px-3 py-1 rounded mb-1;
 }
 
 .next-catalog-menu .next-catalog-item:hover {
@@ -1933,7 +1926,7 @@ body[data-theme='dark']
 }
 
 .next-dd-menu .next-dd-item {
-    @apply text-sm flex flex-row items-center px-3 py-0.5 rounded-md my-1;
+    @apply text-sm flex flex-row items-center px-3 py-0.5 rounded my-1;
 }
 
 .next-dd-menu .next-dd-item.xs-text {
@@ -1945,7 +1938,7 @@ body[data-theme='dark']
 }
 
 .next-dd-menu .next-dd-title {
-    @apply text-sm flex flex-row items-center px-3 py-0.5 rounded-md my-1 text-gray-800;
+    @apply text-sm flex flex-row items-center px-3 py-0.5 rounded my-1 text-gray-800;
 }
 
 .next-dd-menu .next-dd-session-user-wrapper {
@@ -2067,7 +2060,7 @@ section.next-view-section {
     min-height: 0;
     overflow-x: auto;
     overflow-y: auto;
-    scrollbar-gutter: stable both-edges;
+    scrollbar-gutter: stable;
 }
 
 .next-table-wrapper > table {
@@ -2101,7 +2094,7 @@ section.next-view-section {
     bottom: 53px;
     min-width: 100%;
     width: 100%;
-    background-color: black;
+    background-color: var(--surface);
 }
 
 .next-table-wrapper table tfoot tr {
@@ -2115,12 +2108,6 @@ section.next-view-section {
     align-items: center;
     justify-content: end;
     margin: 0 0.5rem;
-}
-
-.next-table-wrapper table tbody tr td .cell-dropdown-button span.btn-wrapper > button.btn,
-.next-table-wrapper table tbody tr td span.btn-wrapper > button.btn {
-    height: 21px;
-    cursor: default;
 }
 
 .next-table-wrapper .tfoot-row {
@@ -2153,19 +2140,6 @@ body[data-theme='dark'] .next-table-wrapper .tfoot-row > td {
     right: 0;
 }
 
-.next-table-wrapper
-    .tfoot-wrapper
-    > .fleetbase-pagination
-    > .fleetbase-pagination-meta-info-wrapper
-    > .fleetbase-pagination-meta-info-paging-wrapper
-    > .fleetbase-pagination-meta-info-paging-inner {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    padding-bottom: 11px;
-    padding-right: 24px;
-}
-
 .next-table-wrapper .lt-body-wrap > .lt-scrollable .tse-scroll-content .tse-content table {
     margin-bottom: 170px;
 }
@@ -2174,74 +2148,57 @@ body[data-theme='dark'] .next-table-wrapper .tfoot-row > td {
     @apply fixed bottom-0;
 }
 
+/* Header cells (QMS table.grid th): --surface-2, Anuphan 600 11.5px, muted, one line, as written */
 .next-table-wrapper table thead tr th {
-    cursor: default !important;
-}
-
-.next-table-wrapper table thead tr th {
-    @apply px-2 py-2.5 text-xs text-left font-medium leading-4 tracking-wider text-gray-900 whitespace-nowrap uppercase border-b border-gray-200 bg-white;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-align: left;
     text-overflow: ellipsis;
-}
-
-.next-table-wrapper table thead tr th.lt-column.is-draggable,
-.next-table-wrapper table thead tr th.lt-column.is-sortable {
-    @apply cursor-default;
-}
-
-.next-table-wrapper table thead tr th.is-resizing,
-.next-table-wrapper table thead tr th:hover {
-    @apply text-gray-500;
-}
-
-.next-table-wrapper table tbody tr:hover td {
-    @apply text-gray-400;
-}
-
-.next-table-wrapper table tbody tr:hover td span a,
-.next-table-wrapper table tbody tr:hover td a {
-    @apply text-gray-400;
-}
-
-@media (max-width: 767px) {
-    .next-table-wrapper table tbody tr:hover td {
-        @apply text-gray-800;
-    }
-
-    .next-table-wrapper table tbody tr:hover td span a,
-    .next-table-wrapper table tbody tr:hover td a {
-        @apply text-gray-800;
-    }
-}
-
-.next-table-wrapper table tbody tr,
-.next-table-wrapper table tbody tr td {
-    height: 37px;
-    max-height: 40px;
+    text-transform: none;
+    white-space: nowrap;
+    user-select: none;
+    cursor: default;
 }
 
 .next-table-wrapper table tfoot {
     z-index: 30;
 }
 
+/* Cells: 9px 12px, 13.5px, a 1px --border line under every row, middle aligned */
 .next-table-wrapper table tfoot tr td,
 .next-table-wrapper table tbody tr td {
-    @apply px-2 py-1 text-sm font-medium leading-5 tracking-wider text-gray-800 truncate whitespace-nowrap select-none border-b border-gray-200 tabular-nums;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: 13.5px;
+    line-height: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+    white-space: nowrap;
 }
 
-.next-table-wrapper table tfoot tr td span a,
 .next-table-wrapper table tfoot tr td a,
-.next-table-wrapper table tbody tr td span a,
 .next-table-wrapper table tbody tr td a {
-    @apply text-gray-800;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.next-table-wrapper table tfoot tr td a:hover,
+.next-table-wrapper table tbody tr td a:hover {
+    color: var(--accent);
 }
 
 .next-table-wrapper table tfoot tr td.overflow-visible,
 .next-table-wrapper table tbody tr td.overflow-visible {
     overflow: visible !important;
-}
-
-.next-table-wrapper > table > tbody > tr:last-child > td {
-    border-bottom: 0;
 }
 
 .next-table-wrapper > table > tbody > tr:first-child > td {
@@ -2252,7 +2209,6 @@ body[data-theme='dark'] .next-table-wrapper .tfoot-row > td {
 .next-table-wrapper table thead th.is-sticky,
 .next-table-wrapper table tbody td.is-sticky {
     position: sticky;
-    @apply bg-white;
 }
 
 .next-table-wrapper table thead th.is-sticky {
@@ -2267,80 +2223,29 @@ body[data-theme='dark'] .next-table-wrapper .tfoot-row > td {
 .next-table-wrapper table thead th.is-sticky.sticky-left {
     left: 0;
     top: 0;
-    box-shadow:
-        4px 0 8px -2px rgba(0, 0, 0, 0.15),
-        2px 0 4px -1px rgba(0, 0, 0, 0.1);
+    box-shadow: 1px 0 0 var(--border);
 }
 
 .next-table-wrapper table tbody td.is-sticky.sticky-left {
     left: 0;
-    box-shadow:
-        4px 0 8px -2px rgba(0, 0, 0, 0.15),
-        2px 0 4px -1px rgba(0, 0, 0, 0.1);
+    box-shadow: 1px 0 0 var(--border);
 }
 
 .next-table-wrapper table thead th.is-sticky.sticky-right {
     right: 0;
     top: 0;
-    box-shadow:
-        -4px 0 8px -2px rgba(0, 0, 0, 0.15),
-        -2px 0 4px -1px rgba(0, 0, 0, 0.1);
+    box-shadow: -1px 0 0 var(--border);
 }
 
 .next-table-wrapper table tbody td.is-sticky.sticky-right {
     right: 0;
-    box-shadow:
-        -4px 0 8px -2px rgba(0, 0, 0, 0.15),
-        -2px 0 4px -1px rgba(0, 0, 0, 0.1);
+    box-shadow: -1px 0 0 var(--border);
 }
 
-/* Hide shadows when sticky columns are at their natural position */
+/* No line when a sticky column is at its natural position */
 .next-table-wrapper table thead th.is-sticky.at-natural-position,
 .next-table-wrapper table tbody td.is-sticky.at-natural-position {
     box-shadow: none !important;
-}
-
-/* Ensure sticky columns have proper background on hover */
-.next-table-wrapper table tbody tr:hover td.is-sticky {
-    @apply bg-white;
-}
-
-/* Dark theme support for sticky columns */
-body[data-theme='dark'] .next-table-wrapper table thead th.is-sticky,
-body[data-theme='dark'] .next-table-wrapper table tbody td.is-sticky {
-    @apply bg-gray-900;
-}
-
-body[data-theme='dark'] .next-table-wrapper table tbody tr:hover td.is-sticky {
-    @apply bg-gray-900;
-}
-
-body[data-theme='dark'] .next-table-wrapper table thead th.is-sticky.sticky-left,
-body[data-theme='dark'] .next-table-wrapper table tbody td.is-sticky.sticky-left {
-    box-shadow:
-        4px 0 8px -2px rgba(0, 0, 0, 0.4),
-        2px 0 4px -1px rgba(0, 0, 0, 0.3);
-}
-
-body[data-theme='dark'] .next-table-wrapper table thead th.is-sticky.sticky-right,
-body[data-theme='dark'] .next-table-wrapper table tbody td.is-sticky.sticky-right {
-    box-shadow:
-        -4px 0 8px -2px rgba(0, 0, 0, 0.4),
-        -2px 0 4px -1px rgba(0, 0, 0, 0.3);
-}
-
-/* Dark theme - hide shadows when at natural position */
-body[data-theme='dark'] .next-table-wrapper table thead th.is-sticky.at-natural-position,
-body[data-theme='dark'] .next-table-wrapper table tbody td.is-sticky.at-natural-position {
-    box-shadow: none !important;
-}
-
-body[data-theme='dark'] .next-table-wrapper table tfoot tr td {
-    @apply bg-gray-900;
-}
-
-body[data-theme='light'] .next-table-wrapper table tfoot tr td {
-    @apply bg-white;
 }
 
 .next-pagination-row .next-pagination-column {
@@ -2365,19 +2270,12 @@ body[data-theme='light'] .next-table-wrapper table tfoot tr td {
     padding: 0;
 }
 
-.next-pagination-row .next-pagination-column .next-pagination-wrapper > .fleetbase-pagination .page-item,
-.next-pagination-row .next-pagination-column .next-pagination-wrapper > .fleetbase-pagination .page-item-arrow,
-.next-pagination-row .next-pagination-column .next-pagination-wrapper > .fleetbase-pagination .direction-button {
-    padding-top: 0.275rem;
-    padding-bottom: 0.275rem;
-}
-
 .next-driver-chat-panel {
-    @apply flex flex-col rounded-lg shadow-next-nav w-80 bg-gray-50;
+    @apply flex flex-col rounded shadow-next-nav w-80 bg-gray-50;
 }
 
 .next-driver-chat-panel .driver-chat-panel-header {
-    @apply flex flex-row rounded-t-lg items-start justify-between px-4 py-2 bg-gray-50 border-b border-gray-200 text-gray-900;
+    @apply flex flex-row rounded-t items-start justify-between px-4 py-2 bg-gray-50 border-b border-gray-200 text-gray-900;
 }
 
 .next-driver-chat-panel .driver-chat-panel-header .driver-chat-panel-actions a,
@@ -2397,7 +2295,7 @@ body[data-theme='light'] .next-table-wrapper table tfoot tr td {
 }
 
 .next-driver-chat-panel .driver-chat-panel-footer {
-    @apply flex items-center rounded-b-lg bg-gray-50 px-4 py-2;
+    @apply flex items-center rounded-b bg-gray-50 px-4 py-2;
 }
 
 .next-driver-chat-panel .driver-chat-panel-footer textarea {
@@ -2473,7 +2371,7 @@ body[data-theme='dark'] .next-leaflet-container-map .leaflet-contextmenu > .leaf
 }
 
 body[data-theme='dark'] .next-leaflet-container-map .leaflet-contextmenu > .leaflet-contextmenu-item {
-    @apply text-xs flex flex-row items-center px-3 py-0.5 rounded-md my-1 mx-1 border-none text-gray-50;
+    @apply text-xs flex flex-row items-center px-3 py-0.5 rounded my-1 mx-1 border-none text-gray-50;
 }
 
 body[data-theme='dark'] .next-leaflet-container-map .leaflet-contextmenu > .leaflet-contextmenu-item.active,
@@ -2483,33 +2381,6 @@ body[data-theme='dark'] .next-leaflet-container-map .leaflet-contextmenu > .leaf
 
 body[data-theme='dark'] .next-pagination-row {
     @apply bg-gray-900 border-t border-gray-700;
-}
-
-body[data-theme='dark'] .next-table-wrapper table thead tr th {
-    @apply bg-gray-900 border-gray-700 text-gray-500;
-}
-
-body[data-theme='dark'] .next-table-wrapper table thead tr th.is-resizing,
-body[data-theme='dark'] .next-table-wrapper table thead tr th:hover {
-    @apply border-gray-700 text-gray-100;
-}
-
-body[data-theme='dark'] .next-table-wrapper table tbody tr td {
-    @apply text-gray-400 bg-gray-900 border-b border-gray-700;
-}
-
-body[data-theme='dark'] .next-table-wrapper table tbody tr td span a,
-body[data-theme='dark'] .next-table-wrapper table tbody tr td a {
-    @apply text-gray-400;
-}
-
-body[data-theme='dark'] .next-table-wrapper table tbody tr:hover td {
-    @apply text-gray-100;
-}
-
-body[data-theme='dark'] .next-table-wrapper table tbody tr:hover td span a,
-body[data-theme='dark'] .next-table-wrapper table tbody tr:hover td a {
-    @apply text-gray-100;
 }
 
 body[data-theme='dark'] .next-sidebar {
@@ -2638,7 +2509,7 @@ a.text-danger:hover {
 
 .customize-columns-dropdown-container,
 .filters-dropdown-container {
-    @apply rounded-md shadow-lg flex flex-col mt-2 border border-gray-200 dark:border-gray-700;
+    @apply rounded shadow-lg flex flex-col mt-2 border border-gray-200 dark:border-gray-700;
 }
 
 .filters-dropdown-container {
@@ -2655,14 +2526,14 @@ a.text-danger:hover {
 
 .customize-columns-dropdown-container > .customize-columns-dropdown-header,
 .filters-dropdown-container > .filters-dropdown-header {
-    @apply rounded-t-md flex flex-row items-center py-2.5 px-4 w-full border-b;
+    @apply rounded-t flex flex-row items-center py-2.5 px-4 w-full border-b;
     background-color: var(--surface);
     border-color: var(--border);
 }
 
 .customize-columns-dropdown-container > .customize-columns-dropdown-footer,
 .filters-dropdown-container > .filters-dropdown-footer {
-    @apply rounded-b-md flex flex-row items-center py-2.5 px-4 w-full border-t;
+    @apply rounded-b flex flex-row items-center py-2.5 px-4 w-full border-t;
     background-color: var(--surface);
     border-color: var(--border);
 }
@@ -2674,7 +2545,7 @@ a.text-danger:hover {
 
 .customize-columns-dropdown-container > .customize-columns-dropdown-body,
 .filters-dropdown-container > .filters-dropdown-body {
-    @apply rounded-b-md flex flex-row items-center w-full bg-white dark:bg-gray-900;
+    @apply rounded-b flex flex-row items-center w-full bg-white dark:bg-gray-900;
 }
 
 .filters-dropdown-container > .filters-dropdown-body {
@@ -2991,7 +2862,7 @@ body[data-theme='dark'] .x-fleetbase-file > .x-fleetbase-file-wrapper {
 .x-fleetbase-file > .x-fleetbase-file-wrapper .x-fleetbase-file-name {
     background-color: var(--accent);
     padding: 0.15rem;
-    border-radius: 0.15rem;
+    border-radius: var(--radius);
     text-align: center;
     font-size: 0.75rem;
     line-height: 1rem;

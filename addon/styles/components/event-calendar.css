@@ -41,7 +41,7 @@ body[data-theme] .ec .sc-cal-daynum {
     justify-content: center;
     min-width: 26px;
     height: 26px;
-    border-radius: 13px;
+    border-radius: var(--radius);
     font-size: 13px;
     font-weight: 600;
     color: var(--text);

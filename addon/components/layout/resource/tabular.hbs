@@ -35,15 +35,15 @@
         {{#if (safe-has this.table "selectedRows")}}
             <Layout::Resource::BulkActions @actions={{this.bulkActions}} @iconOnly={{@bulkActionIconOnly}} @buttonWrapperClass={{@bulkActionButtonClass}} />
         {{/if}}
-        <Layout::Resource::ActionButtons @buttons={{this.actionButtons}} />
-        {{#if @onPressNew}}
-            <Button @icon="plus" @iconPrefix="fas" @type="primary" @text={{t "common.new"}} class={{@newButtonClass}} @onClick={{@onPressNew}} />
-        {{/if}}
         {{#if @onPressImport}}
-            <Button @icon="upload" @type="magic" @text={{t "common.import"}} @wrapperClass="hidden md:flex" class={{@importButtonClass}} @onClick={{@onPressImport}} />
+            <Button @icon="upload" @text={{t "common.import"}} @wrapperClass="hidden md:flex" class={{@importButtonClass}} @onClick={{@onPressImport}} />
         {{/if}}
         {{#if @onPressExport}}
             <Button @icon="long-arrow-up" @iconClass="rotate-icon-45" @wrapperClass="hidden md:flex" @text={{t "common.export"}} class={{@exportButtonClass}} @onClick={{@onPressExport}} />
+        {{/if}}
+        <Layout::Resource::ActionButtons @buttons={{this.actionButtons}} />
+        {{#if @onPressNew}}
+            <Button @icon="plus" @iconPrefix="fas" @type="primary" @text={{t "common.new"}} class={{@newButtonClass}} @onClick={{@onPressNew}} />
         {{/if}}
     </Layout::Section::Header>
 {{/unless}}
@@ -77,8 +77,10 @@
             @emptyStateIconPrefix={{@emptyStateIconPrefix}}
             @emptyStateAction={{@emptyStateAction}}
             @searchQuery={{@searchQuery}}
-            @onClearSearch={{if @onSearch this.clearSearch}}
-            @isFiltered={{@isFiltered}}
+            @onClearSearch={{if this.canClearSearch this.clearSearch}}
+            @isFiltered={{this.isFiltered}}
+            @resourceLabel={{@title}}
+            @isLoading={{this.isLoading}}
         />
     {{/if}}
 </Layout::Section::Body>

@@ -52,7 +52,7 @@ export default class LayoutHeaderComponent extends Component {
                     this.currentUser.email,
                     { component: 'badge', disableHumanize: true, text: this.currentUser.roleName, status: 'info', hideStatusDot: false, wrapperClass: 'mt-1' },
                 ],
-                class: 'flex flex-row items-center px-3 rounded-md text-gray-800 text-sm dark:text-gray-300 leading-1',
+                class: 'flex flex-row items-center px-3 rounded text-gray-800 text-sm dark:text-gray-300 leading-1',
                 wrapperClass: 'next-dd-session-user-wrapper',
             },
         ];
@@ -193,7 +193,7 @@ export default class LayoutHeaderComponent extends Component {
         const menuItems = [
             {
                 text: [this.currentUser.name, { component: 'badge', disableHumanize: true, text: this.currentUser.roleName, status: 'info', hideStatusDot: false, wrapperClass: 'mt-1' }],
-                class: 'flex flex-row items-center px-3 rounded-md text-gray-800 text-sm dark:text-gray-300 leading-1',
+                class: 'flex flex-row items-center px-3 rounded text-gray-800 text-sm dark:text-gray-300 leading-1',
                 wrapperClass: 'next-dd-session-user-wrapper',
             },
             {

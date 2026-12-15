@@ -8,7 +8,7 @@
         <div class="absolute inset-0 bg-black/40 dark:bg-black/60" {{on "click" this.cancel}}></div>
 
         {{! Modal }}
-        <div class="relative z-10 w-full max-w-2xl bg-white dark:bg-gray-900 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 flex flex-col max-h-[90vh]">
+        <div class="relative z-10 w-full max-w-2xl bg-white dark:bg-gray-900 rounded shadow-2xl border border-gray-200 dark:border-gray-700 flex flex-col max-h-[90vh]">
 
             {{! Header }}
             <div class="flex items-center justify-between px-5 py-3.5 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
@@ -74,11 +74,11 @@
                         }}</h4>
                     <p class="text-xs text-gray-400 dark:text-gray-500 mb-2">{{t "ember-ui.components.template-builder.query-form.select-the-fleetbase-model-this-query"}}</p>
 
-                    <div class="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto border border-gray-200 dark:border-gray-700 rounded-lg p-2">
+                    <div class="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto border border-gray-200 dark:border-gray-700 rounded p-2">
                         {{#each this.resourceTypes as |rt|}}
                             <button
                                 type="button"
-                                class="flex items-center space-x-2 px-2.5 py-2 rounded-lg border text-left transition-colors
+                                class="flex items-center space-x-2 px-2.5 py-2 rounded border text-left transition-colors
                                     {{if
                                         (eq this.modelType rt.value)
                                         'border-blue-500 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300'
@@ -143,7 +143,7 @@
                             {{/each}}
                         </div>
                     {{else}}
-                        <p class="text-xs text-gray-400 dark:text-gray-500 text-center py-2 border border-dashed border-gray-200 dark:border-gray-700 rounded-lg">{{t
+                        <p class="text-xs text-gray-400 dark:text-gray-500 text-center py-2 border border-dashed border-gray-200 dark:border-gray-700 rounded">{{t
                                 "ember-ui.components.template-builder.query-form.no-conditions-all-records-will-be"
                             }}</p>
                     {{/if}}
@@ -186,7 +186,7 @@
                             {{/each}}
                         </div>
                     {{else}}
-                        <p class="text-xs text-gray-400 dark:text-gray-500 text-center py-2 border border-dashed border-gray-200 dark:border-gray-700 rounded-lg">{{t
+                        <p class="text-xs text-gray-400 dark:text-gray-500 text-center py-2 border border-dashed border-gray-200 dark:border-gray-700 rounded">{{t
                                 "ember-ui.components.template-builder.query-form.no-sort-default-model-order-will"
                             }}</p>
                     {{/if}}

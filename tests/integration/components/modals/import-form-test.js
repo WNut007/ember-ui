@@ -79,7 +79,7 @@ module('Integration | Component | modals/import-form', function (hooks) {
 
             await render(TEMPLATE);
 
-            assert.strictEqual(find('.file-dropzone, input[type="file"]'), null, 'no more files can be added');
+            assert.dom('input[type="file"]').doesNotExist('no more files can be added');
             assert.dom('.fleetbase-loader').exists('a loading indicator is shown');
         });
     });

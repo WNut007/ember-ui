@@ -99,7 +99,7 @@ body[data-theme='dark'] .next-drawer.drawer-is-resizing > .next-drawer-panel-con
     z-index: 9999999;
     padding: 0 0.75rem;
     cursor: grab !important;
-    @apply bg-gray-200 border-2 border-white shadow-md drop-shadow-md rounded-lg;
+    @apply bg-gray-200 border-2 border-white shadow-md drop-shadow-md rounded;
 }
 
 body[data-theme='dark'] .next-drawer > .next-drawer-panel-container > .gutter > .notch {

@@ -1,54 +1,12 @@
-<div class={{this.wrapperClass}} ...attributes>
-    <div class="next-table-empty-state-icon">
-        <FaIcon @icon={{this.icon}} @prefix={{@iconPrefix}} />
-    </div>
-
-    <div class="next-table-empty-state-content">
-        <h3 class="next-table-empty-state-title">{{this.title}}</h3>
-        {{#if this.description}}
-            <p class="next-table-empty-state-description">{{this.description}}</p>
+{{! Empty / not found, one block (QMS .es). With a search or filter on: what was searched, a hint and the one button that
+    clears it. With no data at all: the entity's icon and "ยังไม่มี…". }}
+<div class="es" data-test-table-empty-state={{if this.isFiltered "filtered" "empty"}} ...attributes>
+    <span class="es-icon" aria-hidden="true"><FaIcon @icon={{this.icon}} @prefix={{unless this.isFiltered @iconPrefix}} /></span>
+    <div class="es-text">{{this.text}}</div>
+    {{#if this.isFiltered}}
+        <div class="es-sub">{{t "ember-ui.components.table.empty-state.try-another"}}</div>
+        {{#if this.canClear}}
+            <Button @size="xs" @icon="xmark" @text={{t "ember-ui.components.table.empty-state.clear-search"}} @onClick={{this.clear}} data-test-table-clear-search />
         {{/if}}
-        {{#if this.note}}
-            <p class="next-table-empty-state-note">{{this.note}}</p>
-        {{/if}}
-        {{#if this.canClearSearch}}
-            <p class="next-table-empty-state-note" data-test-table-no-results>
-                <button type="button" class="sc-link" data-test-table-clear-search {{on "click" this.clearSearch}}>{{t "ember-ui.components.search-input.clear-search"}}</button>
-            </p>
-        {{/if}}
-    </div>
-
-    {{#if (or @primaryAction @secondaryAction)}}
-        <div class="next-table-empty-state-actions">
-            {{#if @secondaryAction}}
-                <Button
-                    @type="default"
-                    @size={{this.actionButtonSize}}
-                    @icon={{@secondaryIcon}}
-                    @text={{@secondaryText}}
-                    @onClick={{@secondaryAction}}
-                    class="next-table-empty-state-secondary-action"
-                />
-            {{/if}}
-            {{#if @primaryAction}}
-                <Button
-                    @type="primary"
-                    @size={{this.actionButtonSize}}
-                    @icon={{@primaryIcon}}
-                    @text={{@primaryText}}
-                    @onClick={{@primaryAction}}
-                    class="next-table-empty-state-primary-action"
-                />
-            {{/if}}
-        </div>
-    {{/if}}
-
-    {{#if this.docsTarget}}
-        <div class="next-table-empty-state-docs">
-            <button type="button" class="next-table-empty-state-docs-action" {{on "click" this.openDocs}}>
-                <FaIcon @icon="book-open" />
-                <span>{{this.docsText}}</span>
-            </button>
-        </div>
     {{/if}}
 </div>

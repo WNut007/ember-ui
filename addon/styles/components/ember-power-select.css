@@ -15,44 +15,55 @@
     @apply text-sm dark:text-gray-200;
 }
 
-.ember-power-select-dropdown.ember-basic-dropdown-content--below,
-.ember-power-select-dropdown.ember-basic-dropdown-content--in-place {
-    @apply border-x border-b border-t-0 dark:border-gray-900 border-gray-200 shadow-sm shadow-gray-900;
-    border-bottom-right-radius: var(--radius);
-    border-bottom-left-radius: var(--radius);
-}
-
-.ember-power-select-dropdown.ember-basic-dropdown-content--above {
-    @apply border-x border-b border-t-0 dark:border-gray-900 border-gray-200 shadow-sm shadow-gray-900;
-    border-top-right-radius: var(--radius);
-    border-top-left-radius: var(--radius);
-}
-
-.ember-power-select-trigger.ember-power-select-multiple-trigger.form-input.form-input-sm,
-.ember-power-select-trigger.ember-power-select-multiple-trigger.form-input-sm {
-    max-height: 34px;
-    padding: 0.35rem 0.45rem;
-}
-
 .ember-power-select-multiple-trigger > .ember-power-select-multiple-options > .ember-power-select-multiple-option {
-    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
     margin: 0;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1;
 }
 
+.ember-power-select-multiple-trigger > .ember-power-select-multiple-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+/* clear: a quiet × left of the chevron */
 .ember-power-select-clear-btn {
-    @apply top-0 bg-red-500 dark:bg-red-600 h-5 w-5 flex items-center justify-center rounded-md text-center p-0 leading-normal mr-1.5 mt-1.5 shadow-sm text-gray-100 text-sm font-bold;
+    position: absolute;
+    top: 50%;
+    right: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1;
+    transform: translateY(-50%);
 }
 
 .ember-power-select-clear-btn:hover,
 .ember-power-select-clear-btn:active {
-    @apply bg-red-400 dark:bg-red-500;
+    color: var(--danger);
 }
 
 .ember-power-select-trigger-multiple-input,
 .ember-power-select-trigger-multiple-input[type='search'] {
-    @apply bg-transparent text-sm text-white outline-0 leading-5 px-1;
-    height: 26.42px; /** don't ask */
-    max-height: 40px;
+    @apply bg-transparent outline-0 leading-5 px-1;
+    height: 26px;
+    color: var(--text);
+    font-size: 14px;
 }
 
 .fleetbase-console.ember-power-select-trigger-multiple-input::placeholder,

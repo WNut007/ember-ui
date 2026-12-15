@@ -305,7 +305,7 @@ module('Integration | Component | table/cell/identity', function (hooks) {
 
             assert.dom('.sc-identity-lines [data-test-identity-label]').exists('the name is line 1');
             assert.dom('.sc-identity-lines [data-test-identity-sub]').hasText('กข 1234 · สมชาย', 'secondary info on line 2');
-            assert.dom('[data-test-resource-identity-meta-badge].rounded-lg').doesNotExist('no pill chips');
+            assert.dom('[data-test-resource-identity-meta-badge].rounded').doesNotExist('no pill chips');
         });
 
         test('no second line without badges', async function (assert) {

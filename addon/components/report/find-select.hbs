@@ -15,7 +15,7 @@
 
     <div class="flex max-h-[300px] flex-col space-y-2 overflow-y-scroll">
         {{#each this.reports as |report|}}
-            <div class="rounded-md border border-gray-200 p-2 shadow-sm dark:border-gray-700" data-test-report-option data-report-id={{report.id}}>
+            <div class="rounded border border-gray-200 p-2 shadow-sm dark:border-gray-700" data-test-report-option data-report-id={{report.id}}>
                 <div class="flex flex-row justify-between">
                     <div class="flex flex-row space-x-2">
                         <div>
@@ -46,7 +46,7 @@
             </div>
         {{else}}
             <div class="min-h-24 py-4">
-                <div class="flex items-center justify-center rounded-xl border border-dashed border-gray-300 bg-gray-50 p-6 dark:border-gray-600 dark:bg-gray-800">
+                <div class="flex items-center justify-center rounded border border-dashed border-gray-300 bg-gray-50 p-6 dark:border-gray-600 dark:bg-gray-800">
                     <div class="text-center">
                         <FaIcon @icon="file-invoice" @size="2x" class="mb-2 text-gray-400" />
                         <div class="text-sm font-medium text-gray-600 dark:text-gray-400">{{t "ember-ui.components.report.find-select.no-reports-available"}}</div>

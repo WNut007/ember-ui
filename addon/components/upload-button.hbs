@@ -17,7 +17,7 @@
                 </span>
             {{/unless}}
         {{else}}
-            <FaIcon @icon={{or @icon "image"}} class="{{@iconClass}} {{unless @hideButtonText 'mr-2'}}" />
+            <FaIcon @icon={{or @icon "image"}} class={{@iconClass}} />
             {{#unless @hideButtonText}}
                 <span>
                     {{or @buttonText (t "ember-ui.components.upload-button.upload-new")}}

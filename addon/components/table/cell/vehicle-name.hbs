@@ -4,7 +4,7 @@
         @fallbackSrc={{config "defaultValues.vehicleAvatar"}}
         data-vehicle={{@row.id}}
         alt={{this.altText}}
-        class="w-5 h-5 rounded-md {{if @column.hasOnline 'mx-2' 'mr-2'}}"
+        class="w-5 h-5 rounded {{if @column.hasOnline 'mx-2' 'mr-2'}}"
     />
     <span class="relative block">
         <a href="javascript:;" class="relative block" {{on "click" this.onClick}} disabled={{and @column.permission (cannot @column.permission)}}>

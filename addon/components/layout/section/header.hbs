@@ -45,7 +45,7 @@
                             @resultCount={{@searchResultCount}}
                             @isSearching={{@isSearching}}
                             @placeholder={{or @searchPlaceholder (concat (t "common.search") " " (pluralize @title))}}
-                            @inputClass="w-64 {{@searchInputClass}}"
+                            @inputClass={{@searchInputClass}}
                             @disabled={{@searchDisabled}}
                         />
                     {{/if}}

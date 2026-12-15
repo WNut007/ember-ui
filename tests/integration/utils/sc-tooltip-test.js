@@ -28,7 +28,7 @@ module('Integration | Utility | sc-tooltip (chip tooltips)', function (hooks) {
         const tip = document.querySelector('.sc-tooltip');
         assert.strictEqual(tip.textContent, 'แก้ไข');
         assert.strictEqual(tip.dataset.placement, 'top', 'above the button');
-        assert.strictEqual(getComputedStyle(tip).borderTopLeftRadius, '4px');
+        assert.strictEqual(getComputedStyle(tip).borderTopLeftRadius, '2px');
         assert.strictEqual(button.getAttribute('aria-describedby'), 'sc-tooltip');
 
         await triggerEvent(button, 'pointerout');

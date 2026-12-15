@@ -16,12 +16,12 @@
         {{! Sticky search + tab strip }}
         <div class="sticky top-0 z-10 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-3 pt-3 pb-2">
             <div class="relative mb-2">
-                <FaIcon @icon="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-gray-400 dark:text-gray-500 pointer-events-none" />
+                <span class="sc-search-input-icon" aria-hidden="true"><FaIcon @icon="search" /></span>
                 <Input
                     @type="text"
                     @value={{this.searchQuery}}
                     placeholder={{t "dashboard-widget-panel.filter-widgets"}}
-                    class="w-full form-input form-input-sm pl-7i pr-7 bg-white dark:bg-gray-900"
+                    class="w-full form-input pl-8i pr-7 bg-white dark:bg-gray-900"
                     {{on "input" this.onSearch}}
                 />
                 {{#if this.searchQuery}}
@@ -36,7 +36,7 @@
                 {{/if}}
             </div>
 
-            <div class="flex bg-gray-100 dark:bg-gray-900/60 rounded-md p-0.5 gap-0.5">
+            <div class="flex bg-gray-100 dark:bg-gray-900/60 rounded p-0.5 gap-0.5">
                 {{#each this.tabs as |tab|}}
                     <button
                         type="button"

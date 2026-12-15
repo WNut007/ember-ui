@@ -34,7 +34,7 @@ module('Integration | Component | table/cell/resource-identity', function (hooks
         assert.dom('[data-test-resource-identity-image]').hasClass('h-7');
         assert.dom('[data-test-resource-identity-image]').hasClass('w-7');
         assert.dom('[data-test-resource-identity-image]').hasClass('border');
-        assert.dom('[data-test-resource-identity-image]').hasClass('rounded-md');
+        assert.dom('[data-test-resource-identity-image]').hasClass('rounded');
         assert.dom('[data-test-resource-identity-image]').hasClass('shadow-sm');
         assert.dom('[data-test-resource-identity-image]').hasClass('dark:border-gray-700');
         assert.dom('[data-test-resource-identity-status-dot]').hasClass('fa-2xs');

@@ -9,7 +9,8 @@
 
 :root {
     --sc-card-gap: 10px;
-    --sc-card-radius: 6px;
+    --sc-card-radius: var(--radius);
+    --sc-page-x: 28px;
     --sc-card-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
 }
 
@@ -20,9 +21,14 @@ html[data-theme='midnight'] {
 /* ── page background + gaps ─────────────────────────────────────────────────────────────────────────────────── */
 body[data-theme] main.next-view-container {
     background-color: var(--bg);
-    padding: var(--sc-card-gap);
+    padding: var(--sc-card-gap) var(--sc-page-x);
     gap: var(--sc-card-gap);
     box-sizing: border-box;
+}
+
+/* the live map keeps its edge to edge room: only the card gap around it */
+body[data-theme] main.next-view-container:has(.fleetops-layout-pane:not(.is-hidden) .next-map-container-layout-map) {
+    padding: var(--sc-card-gap);
 }
 
 /* ── sidebar card ───────────────────────────────────────────────────────────────────────────────────────────── */
@@ -91,11 +97,11 @@ body[data-theme] main.next-view-container .next-view-section-container > .next-m
 }
 
 body[data-theme] main.next-view-container .next-view-section-container .next-view-section-subheader {
-    flex: 0 0 48px;
-    height: 48px;
-    min-height: 48px;
-    max-height: 48px;
-    padding: 0 8px 0 16px;
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 58px;
+    max-height: none;
+    padding: 10px 14px;
 }
 
 /* content card */
@@ -146,47 +152,19 @@ body[data-theme] main.next-view-container:has(> section.sc-layout-flush) {
     gap: 0;
 }
 
-/* ── toolbar card controls: ghost buttons 34px, one solid primary ──────────────────────────────────────────── */
-body[data-theme] main.next-view-container .next-view-section-subheader .btn:not(.btn-primary):not(.btn-danger):not(.btn-magic),
-body[data-theme] main.next-view-container .tab-navigation-page-actions .btn:not(.btn-primary):not(.btn-danger):not(.btn-magic),
-body[data-theme] .btn.sc-ghost:not(.btn-primary):not(.btn-danger),
-body[data-theme] main.next-view-container .sc-ops-toolbar .btn:not(.btn-primary):not(.btn-danger) {
-    height: 34px;
-    min-height: 34px;
-    padding: 0 11px !important;
-    background-color: transparent;
-    border-color: transparent;
-    box-shadow: none;
-    color: var(--text-dim);
-    border-radius: var(--radius);
+/* ── toolbar card controls: every control 38px (buttons: button.css), 8px apart ─────────────────────────────── */
+body[data-theme] main.next-view-container .next-view-section-subheader .next-view-section-subheader-actions,
+body[data-theme] main.next-view-container .tab-navigation-page-actions {
+    gap: 8px;
 }
-body[data-theme] main.next-view-container .next-view-section-subheader .btn:not(.btn-primary):not(.btn-danger):not(.btn-magic):hover:not(:disabled),
-body[data-theme] main.next-view-container .tab-navigation-page-actions .btn:not(.btn-primary):not(.btn-danger):not(.btn-magic):hover:not(:disabled),
-body[data-theme] .btn.sc-ghost:not(.btn-primary):not(.btn-danger):hover:not(:disabled),
-body[data-theme] main.next-view-container .sc-ops-toolbar .btn:not(.btn-primary):not(.btn-danger):hover:not(:disabled) {
-    background-color: var(--surface-2);
-    border-color: transparent;
-    color: var(--text);
+body[data-theme] main.next-view-container .next-view-section-subheader .next-view-section-subheader-actions > *,
+body[data-theme] main.next-view-container .tab-navigation-page-actions > * {
+    margin-left: 0;
+    margin-right: 0;
 }
-body[data-theme] main.next-view-container .next-view-section-subheader .btn.btn-primary,
-body[data-theme] main.next-view-container .tab-navigation-page-actions .btn.btn-primary,
-body[data-theme] main.next-view-container .next-view-section-subheader .btn.btn-magic {
-    height: 34px;
-    min-height: 34px;
-    padding: 0 12px !important;
-}
-body[data-theme] main.next-view-container .next-view-section-subheader .next-view-section-subheader-actions input.form-input {
-    height: 34px;
-}
-/* toolbar selects: borderless --surface-2, 34px, no clear ✕ (pick another value instead) */
+/* toolbar selects: one line, no clear ✕ (pick another value instead) */
 body[data-theme] main.next-view-container .next-view-section-subheader .ember-power-select-trigger,
-body[data-theme] main.next-view-container .tab-navigation-page-actions .ember-power-select-trigger,
-body[data-theme] main.next-view-container .next-view-section-subheader select.form-select {
-    height: 34px;
-    min-height: 34px;
-    background-color: var(--surface-2);
-    border-color: transparent;
-    box-shadow: none;
+body[data-theme] main.next-view-container .tab-navigation-page-actions .ember-power-select-trigger {
     overflow: hidden;
 }
 body[data-theme] main.next-view-container .next-view-section-subheader .ember-power-select-trigger .ember-power-select-selected-item {
@@ -200,27 +178,27 @@ body[data-theme] main.next-view-container .next-view-section-subheader .ember-po
 }
 
 /* ── Dropdown / overflow menus (every ⋯ menu, tab overflow, header menus) — 9b "Dropdown / overflow menus" ─────
-   Panel: 4px inner padding, 6px radius, 1px --border, shadow-md, min-width 180px, 4px below the trigger.
-   Items: 34px, 12px sides, 4px radius, inset 4px by the panel padding; hover/focus --surface-2; current = accent tint;
+   Panel: 6px inner padding, 2px corners, 1px --border, shadow-lg, min-width 180px, 4px below the trigger.
+   Items: 13px, 9px 10px, 14px icon; hover/focus --surface-2; current = accent tint;
    destructive items red after a divider (sc-dd-item-danger). Keyboard ↑/↓ Home End Enter Esc: utils/esc-layers. */
 body[data-theme] .next-dd-menu {
-    padding: 4px;
+    padding: 6px;
     margin-top: 4px;
     min-width: 180px;
     border: 1px solid var(--border);
-    border-radius: var(--sc-card-radius);
+    border-radius: var(--radius);
     background-color: var(--surface);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-lg);
     color: var(--text);
 }
 
 body[data-theme] .next-dd-menu .next-dd-item {
     min-height: 34px;
     margin: 0;
-    padding: 0 12px;
+    padding: 0 10px;
     gap: 8px;
     border-radius: var(--radius);
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.3;
     color: var(--text);
     background-color: transparent;
@@ -228,8 +206,8 @@ body[data-theme] .next-dd-menu .next-dd-item {
 }
 
 body[data-theme] .next-dd-menu .next-dd-item svg {
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
     flex-shrink: 0;
     color: var(--text-muted);
 }
@@ -270,7 +248,7 @@ body[data-theme] .next-dd-menu .next-dd-item.sc-dd-item-danger:hover {
 body[data-theme] .next-dd-menu .next-dd-menu-separator,
 body[data-theme] .next-dd-menu .next-dd-menu-seperator {
     height: 1px;
-    margin: 4px -4px;
+    margin: 6px -6px;
     background-color: var(--border);
 }
 
@@ -285,10 +263,10 @@ body[data-theme] .next-dd-menu .next-dd-menu-label {
 /* select popovers (power-select): same item rules */
 body[data-theme] .ember-power-select-dropdown {
     border: 1px solid var(--border);
-    border-radius: var(--sc-card-radius);
+    border-radius: var(--radius);
     background-color: var(--surface);
-    box-shadow: var(--shadow-md);
-    padding: 4px;
+    box-shadow: var(--shadow-lg);
+    padding: 0;
 }
 
 body[data-theme] .ember-power-select-dropdown.ember-basic-dropdown-content--below {
@@ -299,13 +277,14 @@ body[data-theme] .ember-power-select-dropdown .ember-power-select-option {
     min-height: 34px;
     display: flex;
     align-items: center;
-    padding: 0 12px;
-    border-radius: var(--radius);
+    padding: 6px 12px;
+    border-radius: 0;
     color: var(--text);
+    font-size: 13.5px;
 }
 
 body[data-theme] .ember-power-select-dropdown .ember-power-select-option[aria-current='true'] {
-    background-color: var(--surface-2);
+    background-color: var(--accent-bg);
     color: var(--text);
 }
 
@@ -315,59 +294,92 @@ body[data-theme] .ember-power-select-dropdown .ember-power-select-option[aria-se
     font-weight: 600;
 }
 
-/* ── Form controls + buttons (9b.3, mockup forms.png) ──────────────────────────────────────────────────────────
-   Inputs/selects 36px (34px for the small size, toolbars and sidebars), 1px --border-bright, 4px, a light inset
-   shadow; focus = --accent border + 3px --accent-bg ring; error = --over border + ring. */
+/* ── Form controls (ShipCode QMS .input) ────────────────────────────────────────────────────────────────────────
+   Inputs, selects, power-select / model-select triggers and date fields: 38px (34px inside a table cell), 0 10px,
+   1px --border-bright, 2px corners, 14px. Focus = --accent border + 3px --accent-bg ring; invalid = --danger border.
+   A container may set --sc-field-h (grid rows) so every control in it gets the same height. */
 body[data-theme] input.form-input:not([type='checkbox']):not([type='radio']),
 body[data-theme] select.form-select,
 body[data-theme] select.form-input,
 body[data-theme] textarea.form-input,
+body[data-theme] textarea.form-textarea,
+body[data-theme] button.form-input,
+body[data-theme] .emberTagInput.form-input,
 body[data-theme] .ember-power-select-trigger.form-input,
 body[data-theme] .ember-power-select-trigger.form-select,
-/* the date + time field is a <div class="form-input"> around its text input: same surface as the other fields
-   (it kept the stock dark .form-input colours in Midnight) */
+/* the date + time field is a <div class="form-input"> around its text input: same surface as the other fields */
 body[data-theme] .ui-date-time-input.sc-dti.form-input {
     border: 1px solid var(--border-bright);
     border-radius: var(--radius);
     background-color: var(--surface);
     color: var(--text);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
-}
-
-body[data-theme] input.form-input:not([type='checkbox']):not([type='radio']):not(.form-input-sm):not(.form-input-xs),
-body[data-theme] select.form-select:not(.form-input-sm),
-body[data-theme] .ember-power-select-trigger.form-select:not(.form-input-sm):not(.ember-power-select-multiple-trigger) {
-    min-height: 36px;
-}
-
-/* the shared compact size: inputs, selects and choice triggers (button.form-input-sm); a container may set
-   --sc-control-sm-h (the order entry item grid uses 36px) so every control in it gets the same height */
-body[data-theme] input.form-input.form-input-sm,
-body[data-theme] select.form-input-sm,
-body[data-theme] button.form-input.form-input-sm,
-body[data-theme] .next-sidebar input.form-input,
-body[data-theme] .next-view-section-subheader input.form-input {
-    height: var(--sc-control-sm-h, 34px);
-    min-height: var(--sc-control-sm-h, 34px);
     font-size: 14px;
+    line-height: 20px;
+    box-shadow: none;
 }
-body[data-theme] button.form-input.form-input-sm {
+
+body[data-theme] input.form-input:not([type='checkbox']):not([type='radio']),
+body[data-theme] select.form-select,
+body[data-theme] select.form-input,
+body[data-theme] button.form-input,
+body[data-theme] .ember-power-select-trigger.form-input:not(.ember-power-select-multiple-trigger),
+body[data-theme] .ember-power-select-trigger.form-select:not(.ember-power-select-multiple-trigger),
+body[data-theme] .ui-date-time-input.sc-dti.form-input {
+    height: var(--sc-field-h, var(--control-h));
+    min-height: var(--sc-field-h, var(--control-h));
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+body[data-theme] .ember-power-select-trigger:is(.form-input, .form-select):not(.ember-power-select-multiple-trigger) {
+    display: flex;
+    align-items: center;
+}
+
+body[data-theme] .ember-power-select-multiple-trigger.ember-power-select-multiple-trigger:is(.form-input, .form-select),
+body[data-theme] .emberTagInput.form-input {
+    height: auto;
+    min-height: var(--sc-field-h, var(--control-h));
+    max-height: none;
+    padding: 4px 10px;
+}
+
+/* 10px sides, unless the field makes room for an icon or a button with its own pl-* / pr-* class */
+body[data-theme] :is(input, select, button).form-input:not([class*='pl-'], [class*='px-'], [type='checkbox'], [type='radio']),
+body[data-theme] select.form-select,
+body[data-theme] .ember-power-select-trigger:is(.form-input, .form-select) {
+    padding-left: 10px;
+}
+body[data-theme] :is(input, button).form-input:not([class*='pr-'], [class*='px-'], [type='checkbox'], [type='radio']) {
+    padding-right: 10px;
+}
+
+body[data-theme] textarea.form-input,
+body[data-theme] textarea.form-textarea {
+    min-height: 76px;
+    padding: 8px 10px;
+    resize: vertical;
+}
+
+/* a field inside a table cell / entry grid */
+body[data-theme] td {
+    --sc-field-h: var(--control-h-grid);
+}
+
+/* a choice trigger that is a button reads like a field */
+body[data-theme] button.form-input {
     display: flex;
     align-items: center;
     gap: 6px;
     width: 100%;
-    padding: 0 8px;
-    line-height: 20px;
     text-align: left;
-    border: 1px solid var(--border-bright);
-    border-radius: var(--radius);
-    background-color: var(--surface);
-    color: var(--text);
 }
 
 body[data-theme] input.form-input::placeholder,
 body[data-theme] textarea.form-input::placeholder,
-body[data-theme] .sc-dti .sc-dti-text::placeholder {
+body[data-theme] .sc-dti .sc-dti-text::placeholder,
+body[data-theme] select.has--placeholder,
+body[data-theme] .ember-power-select-trigger .ember-power-select-placeholder {
     color: var(--text-muted);
     opacity: 1;
 }
@@ -376,10 +388,12 @@ body[data-theme] input.form-input:not([type='checkbox']):not([type='radio']):foc
 body[data-theme] select.form-select:focus,
 body[data-theme] select.form-input:focus,
 body[data-theme] textarea.form-input:focus,
-body[data-theme] .ember-power-select-trigger:focus,
-body[data-theme] .ember-power-select-trigger--active,
-body[data-theme] button.form-input.form-input-sm:focus-visible,
-body[data-theme] button.form-input.form-input-sm[aria-expanded='true'],
+body[data-theme] textarea.form-textarea:focus,
+body[data-theme] .emberTagInput.form-input:focus-within,
+body[data-theme] .ember-power-select-trigger:is(.form-input, .form-select):focus,
+body[data-theme] .ember-power-select-trigger--active:is(.form-input, .form-select),
+body[data-theme] button.form-input:focus-visible,
+body[data-theme] button.form-input[aria-expanded='true'],
 body[data-theme] .ui-date-time-input.sc-dti.form-input:focus-within {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-bg);
@@ -387,95 +401,37 @@ body[data-theme] .ui-date-time-input.sc-dti.form-input:focus-within {
 }
 
 body[data-theme] .form-input.is-invalid,
+body[data-theme] .form-select.is-invalid,
 body[data-theme] .form-input[aria-invalid='true'],
-body[data-theme] .has-error .form-input,
-body[data-theme] .input-group.has-error .form-input {
-    border-color: var(--over);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--over) 14%, transparent);
+body[data-theme] .has-error :is(.form-input, .form-select) {
+    border-color: var(--danger);
 }
 
-/* Buttons: 36px; primary solid accent semibold + shadow + inner highlight; secondary --surface + --border-bright;
-   ghost/link --text-dim; danger solid --over; disabled 45%; icon + text 6px apart. */
-body[data-theme] .btn.btn-md,
-body[data-theme] .btn.btn-sm {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    height: 36px;
-    padding-top: 0;
-    padding-bottom: 0;
-    border-radius: var(--radius);
+/* form grid: 14px between rows, 16px between columns */
+body[data-theme] .grid:has(> .input-group) {
+    gap: 14px 16px;
+}
+body[data-theme] .grid > .input-group {
+    margin-bottom: 0;
 }
 
-body[data-theme] .btn.btn-md svg + span,
-body[data-theme] .btn.btn-sm svg + span {
-    margin-left: 0;
-}
-
-body[data-theme] .btn.btn-primary,
-body[data-theme] .btn.fb-button-primary {
-    font-weight: 600;
-    box-shadow:
-        0 1px 2px rgba(16, 24, 40, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-body[data-theme] .btn.btn-default {
-    background-color: var(--surface);
-    border: 1px solid var(--border-bright);
-    color: var(--text);
-    box-shadow: var(--shadow-sm);
-}
-
-body[data-theme] .btn.btn-default:hover:not(:disabled) {
-    background-color: var(--surface-2);
-    color: var(--text);
-}
-
-body[data-theme] .btn.btn-link,
-body[data-theme] .btn.btn-ghost {
+/* label above the field: 12px / 500 --text-dim, 5px away; the required * and the message under a field in --danger */
+body[data-theme] .input-group label:not(.sc-check-label),
+body[data-theme] .input-group .input-label {
+    margin-bottom: 5px;
     color: var(--text-dim);
-    box-shadow: none;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
 }
 
-body[data-theme] .btn.btn-danger {
-    background-color: var(--over);
-    border-color: var(--over);
-    color: #fff;
-}
-
-/* disabled (9b "Section spacing rule"): --surface-2 + --text-muted, never a washed-out primary */
-body[data-theme] .btn:disabled,
-body[data-theme] .btn.disabled,
-body[data-theme] .btn[aria-disabled='true'] {
-    opacity: 1;
-    background-color: var(--surface-2);
-    border-color: var(--border);
-    color: var(--text-muted);
-    box-shadow: none;
-    cursor: not-allowed;
-}
-
-body[data-theme] .btn:disabled svg,
-body[data-theme] .btn.disabled svg {
-    color: var(--text-muted);
-}
-
-/* toolbar ghost buttons stay ghost when disabled */
-body[data-theme] main.next-view-container .next-view-section-subheader .btn:not(.btn-primary):disabled,
-body[data-theme] main.next-view-container .sc-ops-toolbar .btn:not(.btn-primary):disabled {
-    background-color: transparent;
-    border-color: transparent;
-}
-
-/* Table column headers: sentence case as written, never uppercase; one line with ellipsis (9b round A leftover). */
-body[data-theme] .next-table-wrapper table thead th,
-body[data-theme] .next-table-wrapper table thead th .table-header-label,
-body[data-theme] table.table thead th {
-    text-transform: none;
-    letter-spacing: normal;
-    white-space: nowrap;
+body[data-theme] .input-error,
+body[data-theme] .form-field-error,
+body[data-theme] .field-error {
+    margin-top: 5px;
+    color: var(--danger);
+    font-size: 12px;
+    line-height: 18px;
 }
 
 /* List ↔ drawer (9b): rows that open a drawer show the pointer; the row whose drawer is open = accent tint + 3px
@@ -516,7 +472,7 @@ body .sc-settings-column {
 
 body .sc-settings-section {
     background-color: var(--surface);
-    border-radius: var(--sc-card-radius, 6px);
+    border-radius: var(--radius);
     box-shadow: var(--sc-card-shadow);
     border: 1px solid var(--border);
 }
@@ -671,7 +627,7 @@ body .sc-settings-savebar {
     max-width: 860px;
     margin: 12px auto 0;
     padding: 10px 12px 10px 16px;
-    border-radius: var(--sc-card-radius, 6px);
+    border-radius: var(--radius);
     background-color: var(--text);
     color: var(--surface);
     box-shadow: var(--shadow-lg);
@@ -689,12 +645,14 @@ body .sc-settings-savebar-spacer {
 }
 
 body .sc-settings-savebar-cancel {
-    height: 34px;
-    padding: 0 12px;
+    height: var(--control-h);
+    padding: 0 14px;
     border: 0;
     border-radius: var(--radius);
     background: transparent;
     color: inherit;
+    font-size: 13px;
+    font-weight: 500;
     opacity: 0.85;
     cursor: pointer;
 }
@@ -835,60 +793,6 @@ body [data-sc-detail-fields] .grid:has(> .field-info-container) > .col-span-2 {
     }
 }
 
-/* ── Segmented control, track style (9b-2: mode switches — grey track, white active, never a solid fill) ── */
-.sc-seg.sc-seg--track {
-    gap: 2px;
-    padding: 2px;
-    height: 34px;
-    border-radius: var(--radius);
-    background: var(--surface-3);
-    border: 1px solid var(--border);
-}
-
-.sc-seg.sc-seg--track .sc-seg-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    height: 28px;
-    padding: 0 12px;
-    font-size: 13px;
-    border-radius: calc(var(--radius) - 1px);
-    color: var(--text-dim);
-}
-
-.sc-seg.sc-seg--track .sc-seg-btn:hover {
-    background: transparent;
-    color: var(--text);
-}
-
-.sc-seg.sc-seg--track .sc-seg-btn.is-selected,
-.sc-seg.sc-seg--track .sc-seg-btn[aria-pressed='true'] {
-    background: var(--surface);
-    color: var(--text);
-    font-weight: 600;
-    box-shadow: var(--shadow-sm);
-}
-
-.sc-seg.sc-seg--track.sc-seg--fill {
-    display: flex;
-    width: 100%;
-}
-
-.sc-seg.sc-seg--track.sc-seg--fill .sc-seg-btn {
-    flex: 1 1 0;
-    min-width: 0;
-}
-
-html[data-theme='midnight'] .sc-seg.sc-seg--track {
-    background: var(--bg);
-}
-
-html[data-theme='midnight'] .sc-seg.sc-seg--track .sc-seg-btn.is-selected,
-html[data-theme='midnight'] .sc-seg.sc-seg--track .sc-seg-btn[aria-pressed='true'] {
-    background: var(--surface-3);
-}
-
 /* Thin vertical separator between toolbar groups */
 .sc-toolbar-sep {
     width: 1px;
@@ -896,25 +800,6 @@ html[data-theme='midnight'] .sc-seg.sc-seg--track .sc-seg-btn[aria-pressed='true
     margin: 0 4px;
     background: var(--border);
     flex-shrink: 0;
-}
-
-/* ── Toggle (9b-2): one style everywhere — on = --accent, off = a neutral track; no per-page colours ─────────── */
-body .sc-toggle-track {
-    background-color: var(--border-bright);
-}
-
-body .sc-toggle-track.is-on {
-    background-color: var(--accent);
-}
-
-body .sc-toggle-knob {
-    background-color: #ffffff;
-    border-color: var(--border-bright);
-}
-
-body [role='checkbox']:focus-visible .sc-toggle-knob {
-    box-shadow: 0 0 0 3px var(--accent-bg);
-    border-color: var(--accent);
 }
 
 /* ── Modal unsaved-changes guard (9b): the footer asks inline — ยกเลิกการแก้ไข? · ทิ้งการแก้ไข · แก้ไขต่อ ─────────── */
@@ -1017,30 +902,6 @@ body[data-theme] .ui-input-info-block .ui-input-info-block-yield-container .btn-
     opacity: 1;
 }
 
-/* ghost toggle (Phase, ฟิลด์บนการ์ด, ตัวกรองขั้นสูง…): pressed = accent text on a light accent tint, never a solid primary */
-body[data-theme] main.next-view-container .next-view-section-subheader .btn[aria-pressed='true'],
-body[data-theme] main.next-view-container .tab-navigation-page-actions .btn[aria-pressed='true'],
-body[data-theme] .btn.sc-ghost[aria-pressed='true'] {
-    background-color: var(--accent-bg);
-    color: var(--accent);
-}
-
-/* cc-review-1 §1 + audit: an icon-only default Button (eye, ⋯, edit…) is a ghost button everywhere: no border, no
-   shadow, hover = --surface-2. Buttons with text keep their outline. */
-body[data-theme] .btn.btn-default:has(> .btn-icon-wrapper):not(:has(> :not(.btn-icon-wrapper))) {
-    background-color: transparent;
-    border-color: transparent;
-    box-shadow: none;
-    color: var(--text-dim);
-}
-body[data-theme] .btn.btn-default:has(> .btn-icon-wrapper):not(:has(> :not(.btn-icon-wrapper))):hover:not(:disabled) {
-    background-color: var(--surface-2);
-    color: var(--text);
-}
-body[data-theme] .btn-wrapper:has(> .btn.btn-default > .btn-icon-wrapper):not(:has(> .btn > :not(.btn-icon-wrapper))) {
-    box-shadow: none;
-}
-
 /* native <select> (shared <Select>, kept native by decision): one caret in theme colours, drawn with two gradients
    instead of the forms plugin's fixed grey SVG, so the closed control reads like the shared PowerSelect trigger */
 body[data-theme] select.form-select,
@@ -1049,11 +910,28 @@ body[data-theme] select.form-input {
     appearance: none;
     background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
     background-position:
-        calc(100% - 16px) 50%,
-        calc(100% - 11px) 50%;
+        calc(100% - 15px) 16px,
+        calc(100% - 10px) 16px;
     background-size: 5px 5px;
     background-repeat: no-repeat;
-    padding-right: 32px;
+    padding-right: 30px;
+}
+
+/* the shared select's trigger (power-select / model-select): the same chevron */
+body[data-theme] .ember-power-select-trigger:is(.form-input, .form-select):not(.ember-power-select-multiple-trigger) {
+    background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+    background-position:
+        calc(100% - 15px) 16px,
+        calc(100% - 10px) 16px;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 30px;
+}
+body[data-theme] .ember-power-select-trigger:is(.form-input, .form-select) .ember-power-select-status-icon {
+    display: none;
+}
+body[data-theme] td :is(select.form-select, select.form-input, .ember-power-select-trigger:is(.form-input, .form-select)) {
+    background-position-y: 14px;
 }
 
 /* ── cc-review-1 §9 recipients (notify.png): chips with initials, ghost "+ เพิ่ม" ── */
@@ -1068,10 +946,10 @@ body .sc-recipient-chip {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    height: 28px;
-    padding: 0 4px 0 2px;
+    height: 32px;
+    padding: 0 6px;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: var(--surface-2);
     color: var(--text);
     font-size: 13px;
@@ -1105,7 +983,7 @@ body .sc-recipient-remove {
     justify-content: center;
     width: 20px;
     height: 20px;
-    border-radius: 999px;
+    border-radius: var(--radius);
     color: var(--text-dim);
 }
 
@@ -1117,11 +995,11 @@ body .sc-recipient-remove:hover {
 body .sc-recipients .sc-recipient-add-trigger.ember-power-select-trigger {
     display: inline-flex;
     align-items: center;
-    height: 28px;
-    min-height: 28px;
-    padding: 0 10px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0 12px;
     border: 1px dashed var(--border);
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: transparent;
     color: var(--text-dim);
     font-size: 13px;

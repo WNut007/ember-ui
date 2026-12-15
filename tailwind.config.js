@@ -28,22 +28,22 @@ module.exports = {
     ],
     theme: {
         extend: {
-            // 4px corners everywhere (--radius, themes.css); rounded-sm = 3px for status tags; rounded-full stays for
-            // avatars and dots. This config compiles the whole console's CSS (lib/postcss-options.js), so the mapping
+            // 2px corners everywhere (--radius, themes.css); rounded-full stays for avatars and dots. This config compiles the whole console's CSS (lib/postcss-options.js), so the mapping
             // must live here — the console's own tailwind.config.js is not used for the build.
             borderRadius: {
-                sm: 'var(--radius-sm, 3px)',
-                DEFAULT: 'var(--radius, 4px)',
-                md: 'var(--radius, 4px)',
-                lg: 'var(--radius, 4px)',
-                xl: 'var(--radius, 4px)',
-                '2xl': 'var(--radius, 4px)',
-                '3xl': 'var(--radius, 4px)',
+                sm: 'var(--radius-sm, 2px)',
+                DEFAULT: 'var(--radius, 2px)',
+                md: 'var(--radius, 2px)',
+                lg: 'var(--radius, 2px)',
+                xl: 'var(--radius, 2px)',
+                '2xl': 'var(--radius, 2px)',
+                '3xl': 'var(--radius, 2px)',
             },
             // The host app sets the console font in --sc-font-sans (Ship Code: Anuphan); hosts that do not
             // define it keep the previous stack.
             fontFamily: {
                 sans: ['var(--sc-font-sans, "Inter UI", Arial, Helvetica, sans-serif)'],
+                mono: ['var(--mono, ui-monospace, monospace)'],
             },
             gridTemplateColumns: {
                 span: ['span 1', 'span 2', 'span 3', 'span 4', 'span 5', 'span 6', 'span 7', 'span 8', 'span 9', 'span 10', 'span 11', 'span 12'],

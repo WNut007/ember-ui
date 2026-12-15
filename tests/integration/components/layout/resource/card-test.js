@@ -3,7 +3,7 @@ import { setupRenderingTest } from 'dummy/tests/helpers';
 import { render, find } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 
-const BASE_CARD_CLASS = 'rounded-md';
+const BASE_CARD_CLASS = 'rounded';
 
 module('Integration | Component | layout/resource/card', function (hooks) {
     setupRenderingTest(hooks);

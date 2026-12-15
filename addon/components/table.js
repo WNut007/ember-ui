@@ -7,6 +7,7 @@ import { later } from '@ember/runloop';
 import { registerDestructor } from '@ember/destroyable';
 import { filter, alias } from '@ember/object/computed';
 import { getOwner } from '@ember/application';
+import DelayedFlag from '../utils/delayed-flag';
 import { primaryRowAction, openRowKeys, rowKey, closeOpenEditForm, neighbourRow } from '../utils/row-drawer';
 
 // Removes every occurrence of the given items from `list`, in place.
@@ -24,6 +25,9 @@ function removeFrom(list, items) {
 
     return list;
 }
+
+/** Grey rows shown while a page loads. */
+const SKELETON_ROWS = 6;
 
 export default class TableComponent extends Component {
     @service tableContext;
@@ -44,7 +48,26 @@ export default class TableComponent extends Component {
         // Initialize sort columns from args if provided
         this.initializeSortColumns();
         this.setupRowDrawer();
+        registerDestructor(this, () => this.reloading.destroy());
     }
+
+    /**
+     * `@isLoading` with rows already on screen: they give way to the skeleton only when the load takes longer than
+     * 150 ms, so a quick page, sort or search never flickers. With no rows yet the skeleton is there at once and its
+     * own fade (table.css, sk-in) waits the same 150 ms.
+     */
+    reloading = new DelayedFlag({ delay: 150, min: 0 });
+
+    @action trackLoading() {
+        this.reloading.set(this.args.isLoading);
+    }
+
+    get showSkeleton() {
+        if (this.reloading.visible) return true;
+        return Boolean(this.args.isLoading) && !this.hasRows;
+    }
+
+    skeletonRows = Array.from({ length: SKELETON_ROWS }, (_, index) => index);
 
     /* ── List ↔ drawer (9b): row click opens / swaps the drawer, open row styled, ↑/↓ move it (utils/row-drawer) ── */
 
@@ -181,6 +204,7 @@ export default class TableComponent extends Component {
             searchQuery: this.args.searchQuery,
             onClearSearch: this.args.onClearSearch,
             isFiltered: this.args.isFiltered,
+            resourceLabel: this.args.resourceLabel,
         };
     }
 

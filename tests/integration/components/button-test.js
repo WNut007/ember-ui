@@ -24,7 +24,9 @@ module('Integration | Component | button', function (hooks) {
             assert.dom(BUTTON).hasClass('btn-default', 'default is the fallback type');
             assert.dom(BUTTON).hasClass('btn-sm', 'small is the fallback size');
             assert.dom(BUTTON).hasAttribute('type', 'button');
-            assert.dom('.btn-wrapper').hasClass('shadow-sm');
+            assert.strictEqual(find(BUTTON).offsetHeight, 38, 'the control height');
+            assert.strictEqual(getComputedStyle(find(BUTTON)).borderTopLeftRadius, '2px');
+            assert.strictEqual(getComputedStyle(find(BUTTON)).boxShadow, 'none', 'flat');
         });
 
         test('the type, size and button type are configurable', async function (assert) {
@@ -35,10 +37,10 @@ module('Integration | Component | button', function (hooks) {
             assert.dom(BUTTON).hasAttribute('type', 'submit');
         });
 
-        test('a secondary button drops the shadow', async function (assert) {
-            await render(hbs`<Button @text="Cancel" @type="secondary" />`);
+        test('the extra small size is the 30px control', async function (assert) {
+            await render(hbs`<Button @text="Save" @type="primary" @size="xs" />`);
 
-            assert.dom('.btn-wrapper').doesNotHaveClass('shadow-sm');
+            assert.strictEqual(find(BUTTON).offsetHeight, 30);
         });
 
         test('an outline button carries the outline class', async function (assert) {
@@ -52,7 +54,7 @@ module('Integration | Component | button', function (hooks) {
 
             assert.dom('.btn-icon-wrapper svg').hasClass('fa-floppy-disk');
             assert.dom('.btn-icon-wrapper svg').hasClass('my-icon');
-            assert.dom('.btn-icon-wrapper svg').hasClass('mr-2', 'the icon is spaced from the text');
+            assert.strictEqual(getComputedStyle(find(BUTTON)).columnGap, '6px', 'the icon is spaced from the text');
         });
 
         test('an icon-only button drops the text spacing', async function (assert) {

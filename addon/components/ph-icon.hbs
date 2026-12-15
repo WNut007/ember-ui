@@ -1,15 +1,15 @@
-{{#if this.path}}
+{{#if this.shapes}}
     <svg
         xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 256 256"
+        viewBox="0 0 16 16"
         fill="currentColor"
         width={{or @size "1em"}}
         height={{or @size "1em"}}
-        class="ph-icon ph-{{@name}}"
+        class="ph-icon ph-{{@name}} bi bi-{{this.iconName}}"
         focusable="false"
         aria-hidden={{if @label "false" "true"}}
         role={{if @label "img"}}
         aria-label={{@label}}
         ...attributes
-    ><path d={{this.path}} /></svg>
+    >{{#each this.shapes as |shape|}}<path d={{shape.d}} fill-rule={{shape.rule}} />{{/each}}</svg>
 {{/if}}

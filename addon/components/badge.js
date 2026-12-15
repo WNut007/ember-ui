@@ -17,6 +17,8 @@ const BADGE_ICON_SIZE = {
     lg: 'sm',
 };
 
+const THAI = /[\u0E00-\u0E7F]/;
+
 export default class BadgeComponent extends Component {
     @service intl;
 
@@ -36,6 +38,13 @@ export default class BadgeComponent extends Component {
             }
         }
         return humanize([`${value}`]);
+    }
+
+    /** Thai labels are set in Anuphan 12px; Latin ones in the mono uppercase tag style. */
+    get isThai() {
+        const shown = this.args.disableHumanize ? this.args.text || this.args.status : this.displayText;
+        if (typeof shown === 'string' && shown.length) return THAI.test(shown);
+        return String(this.intl?.primaryLocale ?? '').startsWith('th');
     }
 
     /** pending | progress | complete | closed | over | neutral — from @type when it names one, else from the status. */

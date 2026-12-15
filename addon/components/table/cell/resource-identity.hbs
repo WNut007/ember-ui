@@ -36,7 +36,7 @@
                     {{#if (eq item.style "badge")}}
                         <span
                             data-test-resource-identity-meta-badge
-                            class="inline-flex min-w-0 max-w-full items-center rounded-lg bg-gray-200 px-1 py-0 text-[10px] leading-4 text-gray-700 shadow-sm dark:bg-gray-800 dark:text-gray-300 {{item.class}}"
+                            class="inline-flex min-w-0 max-w-full items-center rounded bg-gray-200 px-1 py-0 text-[10px] leading-4 text-gray-700 shadow-sm dark:bg-gray-800 dark:text-gray-300 {{item.class}}"
                         >
                             {{#if item.icon}}
                                 <FaIcon @icon={{item.icon}} @prefix={{or item.iconPrefix "fas"}} @size={{or item.iconSize "xs"}} class="mr-1 flex-shrink-0 {{item.iconClass}}" />

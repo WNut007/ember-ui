@@ -11,7 +11,7 @@ const headerTexts = () =>
         .map((th) => th.textContent.trim())
         .filter(Boolean);
 const buttonWithIcon = (icon) => findAll('button').find((button) => button.querySelector(`svg.fa-${icon}`));
-// The resource panel header's more menu: the shared Phosphor header button (dots-three bold)
+// The resource panel header's more menu: the shared header button (dots-three bold)
 const moreTrigger = () => find('[data-test-header-icon-button="dots-three-bold"]');
 const buttonWithText = (text) => findAll('button').find((button) => button.textContent.includes(text));
 

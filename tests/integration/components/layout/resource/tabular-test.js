@@ -80,10 +80,10 @@ module('Integration | Component | layout/resource/tabular', function (hooks) {
 
         test('the pager is on by default and can be switched off', async function (assert) {
             await render(hbs`<Layout::Resource::Tabular @title="Drivers" @data={{this.rows}} @columns={{this.columns}} />`);
-            assert.dom('#fleetbase-pagination').exists('the pager defaults to on');
+            assert.dom('[data-test-pagination]').exists('the pager defaults to on');
 
             await render(hbs`<Layout::Resource::Tabular @title="Drivers" @data={{this.rows}} @columns={{this.columns}} @pagination={{false}} />`);
-            assert.dom('#fleetbase-pagination').doesNotExist('an explicit false switches the pager off');
+            assert.dom('[data-test-pagination]').doesNotExist('an explicit false switches the pager off');
         });
 
         test('plain array data with no meta renders without crashing the pager', async function (assert) {
@@ -94,7 +94,7 @@ module('Integration | Component | layout/resource/tabular', function (hooks) {
 
             await render(hbs`<Layout::Resource::Tabular @title="Drivers" @data={{this.rows}} @columns={{this.columns}} />`);
 
-            assert.dom('#fleetbase-pagination').exists('the pager copes with an absent meta');
+            assert.dom('[data-test-pagination]').exists('the pager copes with an absent meta');
             assert.dom('table').exists('and the table itself still renders');
         });
     });
@@ -145,6 +145,8 @@ module('Integration | Component | layout/resource/tabular', function (hooks) {
             await click('.my-export');
 
             assert.deepEqual(pressed, ['new', 'import', 'export']);
+            const buttons = findAll('#next-view-section-subheader-actions button');
+            assert.dom(buttons.at(-1)).hasClass('my-new', 'the primary button is the rightmost one');
         });
 
         test('none of those buttons render without their handlers', async function (assert) {

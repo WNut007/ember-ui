@@ -397,7 +397,7 @@ body[data-theme='dark'] .chat-window-pending-attachment {
 
 .chat-window-pending-attachment > .chat-window-pending-attachment-preview > .flb--img.x-fleetbase-file-preview {
     height: 20px;
-    border-radius: 0.05rem;
+    border-radius: var(--radius);
 }
 
 .chat-window-pending-attachment > .chat-window-pending-attachment-name {

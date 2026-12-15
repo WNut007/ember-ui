@@ -1,10 +1,12 @@
 import Component from '@glimmer/component';
 import { tracked, cached } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
-import { action } from '@ember/object';
-import { isNone } from '@ember/utils';
+import { action, get, set } from '@ember/object';
+import { isBlank, isNone } from '@ember/utils';
 import { getOwner } from '@ember/application';
+import { registerDestructor } from '@ember/destroyable';
 import lookupResourceView, { mergeHeaderButtons } from '../../../utils/resource-view';
+import isListReload from '../../../utils/is-list-reload';
 
 /**
  * A key that survives the column objects being rebuilt, so a column the
@@ -16,7 +18,35 @@ export function columnKey(column) {
 
 export default class LayoutResourceTabularComponent extends Component {
     @service filters;
+    @service router;
+    @service hostRouter;
     @tracked table;
+
+    /** The list's own route is fetching another page (page, search, sort or filter changed). */
+    @tracked isReloading = false;
+
+    constructor() {
+        super(...arguments);
+        // inside an engine the app's router is hostRouter
+        const router = this.hostRouter ?? this.router;
+        const willChange = (transition) => {
+            if (isListReload(transition, this.args.controller)) this.isReloading = true;
+        };
+        const didChange = () => {
+            if (this.isReloading) this.isReloading = false;
+        };
+        router?.on?.('routeWillChange', willChange);
+        router?.on?.('routeDidChange', didChange);
+        registerDestructor(this, () => {
+            router?.off?.('routeWillChange', willChange);
+            router?.off?.('routeDidChange', didChange);
+        });
+    }
+
+    /** A list that fetches outside its route says so with `@isLoading`. */
+    get isLoading() {
+        return Boolean(this.args.isLoading || this.isReloading);
+    }
 
     /**
      * What the column picker set, by column key. Applied over the columns on
@@ -85,9 +115,26 @@ export default class LayoutResourceTabularComponent extends Component {
         return this.columns.some((c) => !isNone(c?.sticky));
     }
 
-    /** "ล้างคำค้น" in the empty state: the same path as clearing the box (controllerSearchTask clears at once). */
+    /** A filter of the list is on: one of its filterable columns has a value, or a bulk search is. */
+    get isFiltered() {
+        const { controller, isFiltered, bulkSearchValue } = this.args;
+        if (isFiltered || !isBlank(bulkSearchValue)) return true;
+        if (!controller) return false;
+        return this.columns.some((column) => column?.filterable && !isBlank(get(controller, column.filterParam ?? column.valuePath)));
+    }
+
+    get canClearSearch() {
+        return typeof this.args.onSearch === 'function' || Boolean(this.args.controller);
+    }
+
+    /** "ล้างการค้นหา" in the empty state: the search text, the bulk search and every filter, back on page 1. */
     @action clearSearch() {
-        if (typeof this.args.onSearch === 'function') this.args.onSearch({ target: { value: '' } });
+        const { controller, onSearch, onClearBulkSearch, bulkSearchValue } = this.args;
+        if (typeof onSearch === 'function') onSearch({ target: { value: '' } });
+        if (!isBlank(bulkSearchValue) && typeof onClearBulkSearch === 'function') onClearBulkSearch();
+        if (!controller) return;
+        this.filters.reset(controller);
+        if (get(controller, 'page') > 1) set(controller, 'page', 1);
     }
 
     @action setColumns(columns) {

@@ -1,218 +1,61 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
-import { action, computed, defineProperty } from '@ember/object';
+import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
-import { alias, gt, not } from '@ember/object/computed';
-import getWithDefault from '@fleetbase/ember-core/utils/get-with-default';
-import PaginationItems from '../utils/pagination/items';
+import { htmlSafe } from '@ember/template';
 
+/**
+ * Pagination — the pager row of a table.
+ *
+ *   <Pagination @meta={{@model.meta}} @currentPage={{this.page}} @onPageChange={{fn (mut this.page)}} />
+ *
+ * `@meta` is the API's paging meta (total, last_page, current_page). `@count` is the number of rows on screen, the
+ * total of a list that has no meta because it holds every row already.
+ */
 export default class PaginationComponent extends Component {
     @service intl;
 
-    /** No results at all: the footer says "0 รายการ" and hides the page buttons (9a-2 review, tables). */
-    get isEmpty() {
-        return Number(this.args.meta?.total ?? 0) === 0;
+    /** The page chosen here, for a caller that does not pass `@currentPage` back. */
+    @tracked chosenPage = null;
+
+    get total() {
+        return Number(this.args.meta?.total ?? this.args.count ?? 0) || 0;
     }
 
-    /** "แสดง 1–25 จาก 120 รายการ" / "0 รายการ". */
-    get summary() {
-        const total = Number(this.args.meta?.total ?? 0);
-        if (!total) return this.intl.t('ember-ui.components.pagination.count', { total: 0 });
-        const from = Number(this.args.meta?.from) || 1;
-        const to = Math.min(Number(this.args.meta?.to) || from, total);
-        return this.intl.t('ember-ui.components.pagination.summary', { from, to, total });
+    /** "ทั้งหมด 1,284 รายการ", the number in mono. */
+    get totalText() {
+        const total = `<span class="pager-number">${new Intl.NumberFormat('en-US').format(this.total)}</span>`;
+        return htmlSafe(String(this.intl.t('ember-ui.components.pagination.total', { total })));
     }
 
-    /**
-     * Whether to truncate pages items
-     *
-     * @var {Boolean}
-     */
-    /* istanbul ignore next -- the constructor assigns this before anything reads it */
-    @tracked truncatePages = true;
-
-    /**
-     * Whether to show first and last buttons on pagination
-     *
-     * @var {Boolean}
-     */
-    /* istanbul ignore next -- the constructor assigns this before anything reads it */
-    @tracked showFL = false;
-
-    /**
-     * The maximum number of pages to show in the pagination
-     *
-     * @var {Integer}
-     */
-    /* istanbul ignore next -- the constructor assigns this before anything reads it */
-    @tracked numPagesToShow = 10;
-
-    /**
-     * The current page of the pagination.
-     *
-     * @var {Integer}
-     */
-    /* istanbul ignore next -- the constructor assigns this before anything reads it */
-    @tracked currentPage = 1;
-
-    /**
-     * Get the page from, if none use a default of 1
-     *
-     * @var {Integer}
-     */
-    get from() {
-        return this.args.meta?.from || 1;
+    get totalPages() {
+        return Math.max(1, Number(this.args.meta?.last_page) || 1);
     }
 
-    /**
-     * Get the page from, if none use a default of 1
-     *
-     * @var {Integer}
-     */
-    get to() {
-        return this.args.meta?.to || 1;
+    /** `@currentPage` first: it moves with the click, the meta only when the new page has loaded. */
+    get page() {
+        return Number(this.args.currentPage ?? this.chosenPage ?? this.args.meta?.current_page) || 1;
     }
 
-    /**
-     * The total pages from the pagination meta
-     *
-     * @var {Integer}
-     */
-    @alias('args.meta.last_page') totalPages;
-
-    /**
-     * The total number of results
-     *
-     * @var {Integer}
-     */
-    @alias('args.meta.total') totalResults;
-
-    /**
-     * True if the pagination meta has more than one page
-     *
-     * @var {Integer}
-     */
-    @gt('args.meta.last_page', 1) hasPages;
-
-    /**
-     * Determines if user can step backwards
-     *
-     * @var {Boolean}
-     */
-    @gt('args.meta.current_page', 1) canStepBackward;
-
-    /**
-     * Determines if user can step forward
-     *
-     * @var {Boolean}
-     */
-    @computed('args.meta.current_page', 'totalPages') get canStepForward() {
-        return this.args.meta?.current_page < this.totalPages;
+    get hasPrevious() {
+        return this.page > 1;
     }
 
-    /**
-     * Alias of canStepBackward inverse
-     *
-     * @var {Boolean}
-     */
-    @not('canStepBackward') cannotStepBackward;
-
-    /**
-     * Alias of canStepForward inverse
-     *
-     * @var {Boolean}
-     */
-    @not('canStepForward') cannotStepForward;
-
-    /**
-     * The pagination page items object
-     *
-     * @var {Object}
-     */
-    @computed('currentPage', 'totalPages', 'truncatePages', 'numPagesToShow', 'showFL')
-    get pageItemsObj() {
-        const result = PaginationItems.create({
-            parent: this,
-        });
-
-        // Alias the component's OWN tracked `currentPage`, not `args.currentPage`. The
-        // constructor defaults it to 1 and `incrementPage`/`goToPage` move it, so aliasing the
-        // raw argument meant the page list collapsed to a single ellipsis when the caller
-        // passed no `@currentPage`, and the highlight never moved unless the parent fed the
-        // new value back down.
-        defineProperty(result, 'currentPage', alias('parent.currentPage'));
-        defineProperty(result, 'totalPages', alias('parent.totalPages'));
-        defineProperty(result, 'truncatePages', alias('parent.truncatePages'));
-        defineProperty(result, 'numPagesToShow', alias('parent.numPagesToShow'));
-        defineProperty(result, 'showFL', alias('parent.showFL'));
-
-        return result;
+    get hasNext() {
+        return this.page < this.totalPages;
     }
 
-    /**
-     * The pageItems computed property
-     *
-     * @var {Object}
-     */
-    @computed('pageItemsObj.pageItems', 'pageItemsObj') get pageItems() {
-        return this.pageItemsObj.pageItems;
+    @action previous() {
+        this.goToPage(this.page - 1);
     }
 
-    /**
-     * Generate page numbers from range
-     *
-     * @var {Array}
-     */
-    /**
-     * Create instance of PaginationComponent
-     */
-    constructor() {
-        super(...arguments);
-
-        this.numPagesToShow = getWithDefault(this.args, 'numPagesToShow', 10);
-        this.currentPage = getWithDefault(this.args, 'currentPage', 1);
-        this.showFL = getWithDefault(this.args, 'showFL', false);
-        this.truncatePages = getWithDefault(this.args, 'truncatePages', true);
+    @action next() {
+        this.goToPage(this.page + 1);
     }
 
-    /**
-     * Increments the page
-     *
-     * @void
-     */
-    /* istanbul ignore next -- every call site in pagination.hbs passes an explicit step
-       (`(fn this.incrementPage 1)` or `-1`), so the default never applies. */
-    @action incrementPage(step = 1) {
-        const currentPage = Number(this.currentPage);
-        const totalPages = Number(this.totalPages);
-
-        if (currentPage === totalPages && step === 1) {
-            return false;
-        }
-
-        if (currentPage <= 1 && step === -1) {
-            return false;
-        }
-
-        this.currentPage = this.currentPage + step;
-
-        if (typeof this.args.onPageChange === 'function') {
-            this.args.onPageChange(this.currentPage);
-        }
-    }
-
-    /**
-     * Increments the page
-     *
-     * @void
-     */
     @action goToPage(page) {
-        if (page === this.currentPage) {
-            return;
-        }
-        this.currentPage = page;
-        if (typeof this.args.onPageChange === 'function') {
-            this.args.onPageChange(this.currentPage);
-        }
+        if (page === this.page || page < 1 || page > this.totalPages) return;
+        this.chosenPage = page;
+        if (typeof this.args.onPageChange === 'function') this.args.onPageChange(page);
     }
 }

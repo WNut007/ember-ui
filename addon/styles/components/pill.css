@@ -17,7 +17,7 @@
 }
 
 .fleetbase-pill > a[href]:hover .text-sm {
-    text-decoration: underline;
+    color: var(--accent);
 }
 
 body[data-theme='dark'] .fleetbase-pill > a[href]:hover {

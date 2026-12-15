@@ -232,7 +232,7 @@ module('Integration | Component | layout/resource/cards-grid', function (hooks) 
             const cards = findAll('[data-test-card="yes"]');
             assert.strictEqual(cards.length, 2, 'one card per model');
             assert.dom(cards[0]).hasClass('bg-white');
-            assert.dom(cards[0]).hasClass('rounded-md');
+            assert.dom(cards[0]).hasClass('rounded');
             assert.dom(cards[0]).hasClass('shadow-sm');
             assert.dom(cards[0]).hasText('First', 'and the model is yielded alongside it');
         });

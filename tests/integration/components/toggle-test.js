@@ -7,7 +7,7 @@ import Service from '@ember/service';
 const SWITCH = '[role="checkbox"]';
 
 function track() {
-    return find(`${SWITCH} span[aria-hidden="true"]`);
+    return find(SWITCH);
 }
 
 module('Integration | Component | toggle', function (hooks) {
@@ -26,7 +26,7 @@ module('Integration | Component | toggle', function (hooks) {
 
             assert.dom(SWITCH).exists();
             assert.dom(SWITCH).hasAttribute('aria-checked', 'false');
-            assert.dom(track()).hasClass('sc-toggle-track', 'the shared track');
+            assert.dom(track()).hasClass('sc-toggle', 'the shared switch');
             assert.dom(track()).doesNotHaveClass('is-on', 'the track is neutral when off');
         });
 
@@ -34,7 +34,7 @@ module('Integration | Component | toggle', function (hooks) {
             await render(hbs`<Toggle @isToggled={{true}} />`);
 
             assert.dom(SWITCH).hasAttribute('aria-checked', 'true');
-            assert.dom(track()).hasClass('is-on', 'the track takes the on style (--accent)');
+            assert.dom(track()).hasClass('is-on', 'the track takes the on style (--product)');
             assert.dom(track()).doesNotHaveClass('bg-green-400', '9b-2: no green on-toggle');
         });
 
@@ -44,10 +44,18 @@ module('Integration | Component | toggle', function (hooks) {
             assert.dom(track()).hasClass('is-on');
             assert.dom(track()).doesNotHaveClass('bg-blue-400');
             const probe = document.createElement('div');
-            probe.style.backgroundColor = 'var(--accent)';
+            probe.style.backgroundColor = 'var(--product)';
             track().parentElement.appendChild(probe);
-            assert.strictEqual(getComputedStyle(track()).backgroundColor, getComputedStyle(probe).backgroundColor, 'on = the theme accent');
+            assert.strictEqual(getComputedStyle(track()).backgroundColor, getComputedStyle(probe).backgroundColor, 'on = the product colour');
             probe.remove();
+        });
+
+        test('the switch is 40 x 22 with an 18px knob', async function (assert) {
+            await render(hbs`<Toggle />`);
+
+            assert.strictEqual(track().offsetWidth, 40);
+            assert.strictEqual(track().offsetHeight, 22);
+            assert.strictEqual(find('.sc-toggle-knob').offsetWidth, 18);
         });
 
         test('a label is rendered beside the switch', async function (assert) {

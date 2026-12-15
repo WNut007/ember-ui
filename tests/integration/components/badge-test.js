@@ -6,12 +6,13 @@ import { hbs } from 'ember-cli-htmlbars';
 module('Integration | Component | badge', function (hooks) {
     setupRenderingTest(hooks);
 
-    test('it renders a humanized status with the status styling and a status dot', async function (assert) {
+    test('it renders a humanized status with the status styling', async function (assert) {
         await render(hbs`<Badge @status="in_transit" />`);
 
         assert.dom('.status-badge').hasClass('in-transit-status-badge');
         assert.dom('.status-badge').hasText('In transit');
-        assert.dom('.status-badge .sc-status-dot').exists('renders the 6px status dot (part 9a.4)');
+        assert.dom('.status-badge .sc-status-dot').doesNotExist('a tag with a text has no dot');
+        assert.dom('.status-badge').doesNotHaveClass('is-thai');
         assert.dom('.status-badge').hasClass('sc-status-progress', 'in_transit is in the progress category');
     });
 
@@ -77,10 +78,10 @@ module('Integration | Component | badge', function (hooks) {
         intl.t = (key) => (key === 'ember-ui.status.in_transit' ? 'กำลังจัดส่ง' : key);
 
         await render(hbs`<Badge @status="In Transit" />`);
-        assert.dom('.status-badge').hasText('กำลังจัดส่ง');
+        assert.dom('.status-badge').hasText('กำลังจัดส่ง').hasClass('is-thai', 'Thai labels use the text font');
 
         await render(hbs`<Badge @status="custom_value" />`);
-        assert.dom('.status-badge').hasText('Custom value');
+        assert.dom('.status-badge').hasText('Custom value').doesNotHaveClass('is-thai');
 
         await render(hbs`<Badge @text="in-transit" @status="active" />`);
         assert.dom('.status-badge').hasText('กำลังจัดส่ง');

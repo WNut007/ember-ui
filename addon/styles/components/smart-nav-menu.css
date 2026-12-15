@@ -175,7 +175,7 @@
 }
 
 .snm-dropdown-card {
-    @apply flex flex-col rounded-lg;
+    @apply flex flex-col rounded;
     padding: 7px 10px;
     background-color: #111827; /* gray-900 */
     border: 1px solid #1f2937; /* gray-800 – darker but lighter than bg */
@@ -361,7 +361,7 @@ a.snm-dropdown-card,
 /* ── Individual dropdown item ───────────────────────────────────────────────── */
 
 .snm-dropdown-item {
-    @apply flex items-center w-full text-sm rounded-md transition-colors duration-100;
+    @apply flex items-center w-full text-sm rounded transition-colors duration-100;
     padding: 8px 10px;
     color: #d1d5db; /* gray-300 */
     text-decoration: none;
@@ -571,7 +571,7 @@ a.snm-dropdown-card,
 }
 
 .snm-customizer-pinned-item {
-    @apply flex items-center px-2 py-1.5 rounded-md mb-1 bg-gray-800 border border-gray-700 cursor-default;
+    @apply flex items-center px-2 py-1.5 rounded mb-1 bg-gray-800 border border-gray-700 cursor-default;
 }
 
 .snm-customizer-pinned-item:hover {
@@ -592,7 +592,7 @@ a.snm-dropdown-card,
 }
 
 .snm-customizer-all-item {
-    @apply flex items-center w-full px-2 py-1.5 rounded-md mb-1 text-sm text-gray-300 text-left;
+    @apply flex items-center w-full px-2 py-1.5 rounded mb-1 text-sm text-gray-300 text-left;
     @apply bg-transparent border border-transparent cursor-pointer;
     @apply transition-colors duration-100;
 }

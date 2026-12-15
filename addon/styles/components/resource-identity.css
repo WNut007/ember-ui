@@ -10,7 +10,7 @@
 }
 
 .resource-hover-card .resource-hover-card-inner {
-    @apply rounded-lg border border-gray-200 bg-white text-left text-gray-900 shadow-lg;
+    @apply rounded border border-gray-200 bg-white text-left text-gray-900 shadow-lg;
     padding: 0;
     margin: 0;
     max-width: min(22rem, calc(100vw - 2rem));

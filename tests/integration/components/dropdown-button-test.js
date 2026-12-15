@@ -89,7 +89,7 @@ module('Integration | Component | dropdown-button', function (hooks) {
             await render(TEMPLATE);
 
             assert.dom(`${TRIGGER} svg`).hasClass('fa-ellipsis');
-            assert.dom(`${TRIGGER} svg`).hasClass('mr-2', 'spaced away from the label');
+            assert.dom(`${TRIGGER} button`).doesNotHaveClass('btn-icon-only');
         });
 
         test('an icon alone is not spaced', async function (assert) {
@@ -97,7 +97,7 @@ module('Integration | Component | dropdown-button', function (hooks) {
 
             await render(TEMPLATE);
 
-            assert.dom(`${TRIGGER} svg`).doesNotHaveClass('mr-2');
+            assert.dom(`${TRIGGER} button`).hasClass('btn-icon-only', 'a square button');
         });
 
         test('an image can be shown', async function (assert) {

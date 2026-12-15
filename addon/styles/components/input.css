@@ -1,61 +1,3 @@
-.fleetbase-console .form-input,
-.fleetbase-console .form-textarea,
-.fleetbase-console .form-multiselect,
-.fleetbase-console .form-select {
-    @apply rounded-md;
-}
-
-.ember-power-select-trigger.form-input.form-input-sm,
-.ember-power-select-trigger.form-input-sm,
-select.form-input-sm,
-input.form-input.form-input-sm {
-    @apply px-2.5 py-1.5 text-xs leading-4;
-}
-
-select.form-select.form-input-sm,
-select.form-input-sm {
-    @apply pr-8;
-}
-
-select.form-input-md,
-input.form-input.form-input-md {
-    @apply px-3 py-2 text-sm leading-4;
-}
-
-select.form-input-lg,
-input.form-input.form-input-lg {
-    @apply px-4 py-3 text-base leading-5;
-}
-
-body[data-theme='light'] select.form-select.has--placeholder,
-body[data-theme='dark'] select.form-select.has--placeholder,
-select.form-select.has--placeholder {
-    color: #9fa6b2;
-}
-
-.fleetbase-console .form-input,
-.fleetbase-console .form-textarea,
-.fleetbase-console .form-select,
-.fleetbase-console .form-multiselect {
-    @apply border border-gray-300 dark:border-gray-900;
-}
-
-body[data-theme='dark'] .fleetbase-console .form-input,
-body[data-theme='dark'] .fleetbase-console .form-textarea,
-body[data-theme='dark'] .fleetbase-console .form-select,
-body[data-theme='dark'] .fleetbase-console .form-multiselect {
-    @apply border-gray-900;
-}
-
-body.fleetbase-console .form-input {
-    @apply text-sm;
-}
-
-.fleetbase-input:not(.fleetbase-date-input),
-.fleetbase-input:not(.fleetbase-date-input) .form-input {
-    @apply text-xs leading-4;
-}
-
 .fleetbase-power-select .ember-power-select-trigger.form-select .ember-power-select-status-icon,
 .fleetbase-multi-select .ember-power-select-trigger.form-select .ember-power-select-status-icon,
 .fleetbase-model-select .ember-power-select-trigger.form-select .ember-power-select-status-icon {
@@ -63,67 +5,33 @@ body.fleetbase-console .form-input {
 }
 
 .fleetbase-input.with-left-icon .form-input {
-    padding-left: 2rem;
+    padding-left: 32px !important;
 }
 
 .fleetbase-input.with-right-icon .form-input {
-    padding-right: 1.6rem;
+    padding-right: 32px !important;
 }
 
 .fleetbase-input .input-icon {
     position: absolute;
     top: 0;
-    padding-top: 0.7rem;
-}
-
-.fleetbase-input .form-input-sm .input-icon {
-    padding-top: 0.5rem;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
 }
 
 .fleetbase-input .input-icon.input-icon-left {
-    left: 0;
-    padding-left: 0.75rem;
+    left: 10px;
 }
 
 .fleetbase-input .input-icon.input-icon-right {
-    right: 0;
-    padding-right: 0.75rem;
+    right: 10px;
 }
 
-body.fleetbase-console select.form-select,
-div.input-group > select.form-select,
-select.form-select,
-.form-select {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3e%3cpath d='M7 7l3-3 3 3m0 6l-3 3-3-3' stroke='%239fa6b2' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
-    background-position: right 0.5rem center;
-    background-size: 1.5em 1.5em;
-    @apply text-sm;
-}
-
-body[data-theme='dark'] .form-input.ember-power-select-trigger,
 body[data-theme='dark'] .form-input,
 body[data-theme='dark'] .form-select {
-    @apply text-sm text-white bg-gray-700 border border-gray-900 shadow-sm shadow-gray-900 outline-0;
-}
-
-body[data-theme='dark'] .form-input.ember-power-select-trigger:active,
-body[data-theme='dark'] .form-input:active,
-body[data-theme='dark'] .form-select:active,
-body[data-theme='dark'] .form-input.ember-power-select-trigger:focus,
-body[data-theme='dark'] .form-input:focus,
-body[data-theme='dark'] .form-select:focus {
-    @apply shadow-gray-900 outline-0;
-    --tw-shadow: transparent;
-}
-
-body[data-theme='dark'] input.form-input:active,
-body[data-theme='dark'] input.form-input:focus {
-    @apply outline-0;
-    box-shadow: none;
-    --tw-shadow: transparent;
+    outline: 0;
 }
 
 .input-group {
@@ -131,11 +39,7 @@ body[data-theme='dark'] input.form-input:focus {
 }
 
 .input-group label {
-    @apply block mb-1 text-sm font-medium leading-5 text-gray-700;
-}
-
-body[data-theme='dark'] .input-group label {
-    @apply text-gray-100;
+    @apply block;
 }
 
 .form-input:disabled {
@@ -160,7 +64,7 @@ body[data-theme='light'] .form-datalist:hover {
     @apply w-full ml-0 truncate;
     font-size: 0.875rem;
     line-height: 1.25rem;
-    color: #9fa6b2;
+    color: var(--text-muted);
 }
 
 .fleetbase-power-select .ember-power-select-trigger .ember-power-select-selected-item,
@@ -222,7 +126,7 @@ body[data-theme='dark'] .fleetbase-power-select .ember-power-select-dropdown {
 }
 
 body[data-theme='dark'] .fleetbase-power-select .ember-power-select-trigger .ember-power-select-placeholder {
-    color: #9fa6b2;
+    color: var(--text-muted);
 }
 
 body[data-theme='dark'] .fleetbase-power-select .ember-model-select__loading,
@@ -247,13 +151,9 @@ body[data-theme='dark'] .fleetbase-power-select .ember-power-select-option[aria-
 }
 
 label.required:after {
-    color: #e3342f;
+    color: var(--danger);
     content: '*';
-    left: 3px;
-    top: 0px;
-    font-size: 16px;
-    position: relative;
-    font-family: arial;
+    margin-left: 2px;
 }
 
 .unit-input-currency-selector,
@@ -326,7 +226,7 @@ label.required:after {
 }
 
 .ui-unit-input-selector:not(.form-input-sm) {
-    height: 38px;
+    height: var(--control-h);
 }
 
 .money-input-currency-selector,
@@ -394,7 +294,7 @@ label.required:after {
 
 .country-selector-trigger:not(.form-input-sm),
 .money-input-currency-selector:not(.form-input-sm) {
-    height: 38px;
+    height: var(--control-h);
 }
 
 body[data-theme='dark'] .country-selector .ember-basic-dropdown > .ember-basic-dropdown-trigger + .ember-basic-dropdown-content-wormhole-origin > .ember-basic-dropdown-content,
@@ -404,7 +304,7 @@ body[data-theme='dark'] .money-input-currency-selector + .ember-basic-dropdown-c
 body[data-theme='dark'] .ui-money-input .ember-basic-dropdown > .ember-basic-dropdown-trigger .ember-basic-dropdown-content,
 body[data-theme='dark'] .country-selector .ember-basic-dropdown-content,
 body[data-theme='dark'] .money-input-currency-selector .ember-basic-dropdown-content {
-    @apply bg-gray-800 rounded-md shadow text-gray-100 border border-gray-900;
+    @apply bg-gray-800 rounded shadow text-gray-100 border border-gray-900;
 }
 
 body[data-theme='dark']
@@ -451,15 +351,10 @@ body[data-theme='dark'] .money-input-currency-selector .ember-basic-dropdown-con
 
 .emberTagInput.form-input,
 .emberTagInput {
-    height: 39px;
     display: flex;
-    flex-direction: row;
-    padding: 0.25rem 0.5rem;
-    line-height: 1rem;
-}
-
-.emberTagInput.form-input-sm {
-    height: 34px;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 4px;
 }
 
 .emberTagInput.form-input-sm .emberTagInput-new > input.emberTagInput-input {
@@ -497,11 +392,19 @@ body[data-theme='dark'] .emberTagInput.emberTagInput--readOnly,
 
 .emberTagInput .emberTagInput-tag {
     margin-bottom: 0;
-    @apply rounded-md bg-sky-500 flex items-center px-2 mr-1;
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
 }
 
 .emberTagInput .emberTagInput-tag > .emberTagInput-remove:before {
-    color: #fff;
+    color: var(--text-muted);
     margin-left: 0.5rem;
     content: 'x';
 }
@@ -510,12 +413,8 @@ body[data-theme='dark'] .emberTagInput input.emberTagInput-input {
     @apply text-gray-100;
 }
 
-body[data-theme='dark'] .emberTagInput-tag {
-    @apply bg-gray-900 shadow-sm;
-}
-
 body[data-theme='dark'] .iti__dropdown-content {
-    @apply bg-gray-900 rounded-md shadow-sm border-gray-700 mt-1;
+    @apply bg-gray-900 rounded shadow-sm border-gray-700 mt-1;
 }
 
 .iti__search-input {
@@ -570,43 +469,143 @@ body[data-theme='dark'] .iti__divider {
     outline: 0;
 }
 
-.fleetbase-console .form-checkbox {
-    @apply rounded shadow-sm;
+/*
+ * Checkbox + radio = ShipCode QMS design A ("solid"): 18x18, 1.5px --text-muted border, square checkbox / round radio,
+ * checked = --accent with a tick, indeterminate = a bar. Opt out with data-native. The selectors stay one element + one
+ * attribute (what it takes to beat @tailwindcss/forms, which console.css loads later); everything else is in :where(),
+ * so a component rule that hides its input (switches, choice cards, chips) still wins.
+ */
+input[type='checkbox']:where(:not([data-native], [hidden], .hidden, .sr-only)),
+input[type='radio']:where(:not([data-native], [hidden], .hidden, .sr-only)) {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid var(--text-muted);
+    border-radius: 0;
+    background-color: var(--surface);
+    background-image: none;
+    box-shadow: none;
+    color: var(--accent);
+    vertical-align: -4px;
+    cursor: pointer;
+    transition:
+        background-color 0.12s,
+        border-color 0.12s;
+}
+input[type='radio']:where(:not([data-native], [hidden], .hidden, .sr-only)) {
+    border-radius: 50%;
+}
+input[type='checkbox']:where(:not([data-native], [hidden], .hidden, .sr-only))::before,
+input[type='radio']:where(:not([data-native], [hidden], .hidden, .sr-only))::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background: var(--accent-fg);
+    clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 9%, 37% 72%);
+    transform: scale(0);
+    transition: transform 0.12s;
+}
+input[type='radio']:where(:not([data-native], [hidden], .hidden, .sr-only))::before {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    clip-path: none;
+}
+input[type='checkbox']:where(:not([data-native])):hover:not(:disabled),
+input[type='radio']:where(:not([data-native])):hover:not(:disabled) {
+    border-color: var(--accent);
+}
+input[type='checkbox']:where(:not([data-native])):focus,
+input[type='radio']:where(:not([data-native])):focus {
+    outline: none;
+    box-shadow: none;
+}
+input[type='checkbox']:where(:not([data-native])):focus-visible,
+input[type='radio']:where(:not([data-native])):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+input[type='checkbox']:where(:not([data-native])):is(:checked, :indeterminate),
+input[type='checkbox']:where(:not([data-native])):is(:checked, :indeterminate):is(:hover, :focus) {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    background-image: none;
+}
+input[type='radio']:where(:not([data-native])):checked,
+input[type='radio']:where(:not([data-native])):checked:is(:hover, :focus) {
+    border-color: var(--accent);
+    background-color: var(--surface);
+    background-image: none;
+}
+input[type='checkbox']:where(:not([data-native])):checked::before,
+input[type='radio']:where(:not([data-native])):checked::before {
+    transform: scale(1);
+}
+input[type='checkbox']:where(:not([data-native])):indeterminate::before {
+    width: 9px;
+    height: 2px;
+    clip-path: none;
+    transform: scale(1);
+}
+input[type='checkbox']:where(:not([data-native])):disabled,
+input[type='radio']:where(:not([data-native])):disabled {
+    border-color: var(--border-bright);
+    background-color: var(--surface-2);
+    cursor: not-allowed;
+}
+input[type='checkbox']:where(:not([data-native])):disabled:is(:checked, :indeterminate) {
+    border-color: var(--border-bright);
+    background-color: var(--border-bright);
+}
+input[type='radio']:where(:not([data-native])):disabled::before {
+    background: var(--text-muted);
 }
 
-.fleetbase-console .form-checkbox:focus,
-.fleetbase-console .form-checkbox:focus-visible,
-.fleetbase-console .form-checkbox:focus-within,
-.fleetbase-console .form-radio:focus {
-    box-shadow:
-        0 0 rgba(0, 0, 0, 0),
-        0 0 rgba(0, 0, 0, 0),
-        var(--tw-shadow) !important;
-    box-shadow: var(--tw-ring-offset-shadow, 0 0 rgba(0, 0, 0, 0)), var(--tw-ring-shadow, 0 0 rgba(0, 0, 0, 0)), var(--tw-shadow) !important;
+/* A checkbox or radio with its label on the same line */
+.sc-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--control-h);
+    font-size: 13.5px;
+    cursor: pointer;
 }
 
-.fleetbase-console .form-checkbox:focus,
-.fleetbase-console .form-checkbox:focus-visible,
-.fleetbase-console .form-checkbox:focus-within,
-.fleetbase-console .form-radio:focus {
-    outline: 0;
-    outline-offset: 0;
+/* Chips: multi-select toggles built on a hidden checkbox (QMS .chip) */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
 }
-
-.fleetbase-console .form-checkbox[data-checked],
-.fleetbase-console .form-radio[data-checked] {
-    outline: 0;
-    outline-offset: 0;
-    @apply bg-blue-400 shadow-sm;
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    user-select: none;
+    cursor: pointer;
 }
-
-.fleetbase-checkbox {
-    @apply w-4 h-4 transition duration-150 ease-in-out bg-gray-200 border-gray-200 dark:bg-gray-800 dark:border-gray-900;
+.chip input {
+    display: none;
 }
-
-body[data-theme='light'] .form-checkbox,
-body[data-theme='light'] .form-radio {
-    @apply border-gray-200;
+.chip:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--progress-bg);
+    color: var(--progress);
+    font-weight: 600;
 }
 
 .coordinates-input-map-container {

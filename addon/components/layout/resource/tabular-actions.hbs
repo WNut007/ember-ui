@@ -7,7 +7,7 @@
         @isSearching={{@isSearching}}
         @ariaLabel={{t "common.search"}}
         @placeholder={{or @searchPlaceholder (concat (t "common.search") " " (pluralize @title))}}
-        @inputClass="w-64 {{@searchInputClass}}"
+        @inputClass={{@searchInputClass}}
         @disabled={{@searchDisabled}}
     />
 {{/if}}
@@ -39,15 +39,15 @@
 {{#if (safe-has @table "selectedRows")}}
     <Layout::Resource::BulkActions @actions={{this.bulkActions}} @iconOnly={{@bulkActionIconOnly}} @buttonWrapperClass={{@bulkActionButtonClass}} />
 {{/if}}
-<Layout::Resource::ActionButtons @buttons={{this.actionButtons}} />
-{{#if @onPressNew}}
-    <Button @icon="plus" @iconPrefix="fas" @type="primary" @text={{t "common.new"}} class={{@newButtonClass}} @onClick={{@onPressNew}} />
-{{/if}}
 {{#if @onPressImport}}
-    <Button @icon="upload" @type="magic" @text={{t "common.import"}} @wrapperClass="hidden md:flex" class={{@importButtonClass}} @onClick={{@onPressImport}} />
+    <Button @icon="upload" @text={{t "common.import"}} @wrapperClass="hidden md:flex" class={{@importButtonClass}} @onClick={{@onPressImport}} />
 {{/if}}
 {{#if @onPressExport}}
     <Button @icon="long-arrow-up" @iconClass="rotate-icon-45" @wrapperClass="hidden md:flex" @text={{t "common.export"}} class={{@exportButtonClass}} @onClick={{@onPressExport}} />
+{{/if}}
+<Layout::Resource::ActionButtons @buttons={{this.actionButtons}} />
+{{#if @onPressNew}}
+    <Button @icon="plus" @iconPrefix="fas" @type="primary" @text={{t "common.new"}} class={{@newButtonClass}} @onClick={{@onPressNew}} />
 {{/if}}
 {{#if (has-block "end")}}
     {{yield to="end"}}

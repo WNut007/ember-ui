@@ -30,7 +30,7 @@
                 {{#each this.quickLimits as |quickLimit|}}
                     <button
                         type="button"
-                        class="px-3 py-1 text-xs rounded-md border transition-colors duration-200
+                        class="px-3 py-1 text-xs rounded border transition-colors duration-200
                             {{if
                                 (eq this.limit quickLimit.value)
                                 'border-blue-300 bg-blue-50 text-blue-700 dark:border-blue-600 dark:bg-blue-900/20 dark:text-blue-300'
@@ -47,7 +47,7 @@
 
                 <button
                     type="button"
-                    class="w-full flex items-center justify-center px-3 py-2 text-xs text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 border border-gray-300 dark:border-gray-600 rounded-lg hover:border-red-300 dark:hover:border-red-600 transition-colors duration-200"
+                    class="w-full flex items-center justify-center px-3 py-2 text-xs text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 border border-gray-300 dark:border-gray-600 rounded hover:border-red-300 dark:hover:border-red-600 transition-colors duration-200"
                     {{on "click" this.clearLimit}}
                 >
                     <FaIcon @icon="times" @size="sm" class="mr-2" />
@@ -58,7 +58,7 @@
             {{#if this.limit}}
 
                 {{#if (gte this.limit 1000)}}
-                    <div class="p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-700">
+                    <div class="p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded border border-yellow-200 dark:border-yellow-700">
                         <div class="flex items-center space-x-2 mb-1">
                             <FaIcon @icon="exclamation-triangle" @size="sm" class="text-yellow-600 dark:text-yellow-400" />
                             <span class="text-xs font-medium text-yellow-900 dark:text-yellow-100">{{t "ember-ui.components.query-builder.limit.performance-notice"}}</span>

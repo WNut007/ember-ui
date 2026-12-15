@@ -17,7 +17,8 @@
 
 .status-badge.default-status-badge > span,
 .status-badge > span {
-    @apply bg-gray-800 border-gray-600 text-gray-100 border border-solid;
+    @apply bg-gray-800 text-gray-100;
+    border-radius: var(--radius);
 }
 
 .status-badge.default-status-badge > span svg,
@@ -640,5 +641,5 @@ body[data-theme='dark'] .status-badge:not(.shadow-none) {
 }
 
 .org-badge {
-    @apply rounded-md bg-yellow-500 text-gray-900 dark:text-white w-5 h-5 text-xs flex items-center justify-center text-center shadow-sm flex-shrink-0 mr-2.5;
+    @apply rounded bg-yellow-500 text-gray-900 dark:text-white w-5 h-5 text-xs flex items-center justify-center text-center shadow-sm flex-shrink-0 mr-2.5;
 }

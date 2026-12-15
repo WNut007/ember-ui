@@ -1,356 +1,221 @@
+/*
+ * Buttons, the ShipCode QMS .btn: 38px, 1px --border-bright, 2px corners, 13px/500, 14px icon 6px from the label.
+ *   default   surface; hover only darkens the border
+ *   primary   solid --accent (also "magic" and full-calendar's own primary)
+ *   danger    red text on the surface; hover = red border, never a red fill
+ *   success / warning   the same with the status colour
+ *   ghost / link / black   transparent / text only / solid --text
+ * Sizes: xxs and xs = 30px, every other size = 38px. Icon only = square with a 16px icon.
+ */
 .btn,
 a.btn,
 .fc-button,
 .ui-full-calendar .fc-button {
-    @apply inline-flex items-center px-3 py-1.5 text-sm font-medium leading-5 transition duration-150 ease-in-out border border-transparent rounded-md;
-    cursor: default;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: var(--control-h);
+    padding: 0 14px;
+    border: 1px solid var(--border-bright);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    background-image: none;
+    box-shadow: none;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 0.15s,
+        border-color 0.15s,
+        color 0.15s;
 }
 
-.btn svg {
-    cursor: default;
+.btn:hover:not(:disabled),
+.fc-button:hover:not(:disabled) {
+    border-color: var(--text-muted);
+    text-decoration: none;
 }
 
-.btn.btn-is-loading,
-a.btn.btn-is-loading,
-.fc-button.btn-is-loading,
-.ui-full-calendar .fc-button.btn-is-loading,
-.btn.btn-is-loading:disabled,
-a.btn.btn-is-loading:disabled,
-.fc-button.btn-is-loading:disabled,
-.ui-full-calendar .fc-button.btn-is-loading:disabled {
-    @apply cursor-wait;
+.btn:focus,
+.fc-button:focus {
+    outline: none;
 }
 
-.btn.btn-xs,
-a.btn.btn-xs,
-.fc-button.btn-xs,
-.ui-full-calendar .fc-button.btn-xs {
-    @apply px-3 py-0.5 text-sm leading-5 font-medium rounded-md;
-}
-
-.btn.btn-sm,
-a.btn.btn-sm,
-.fc-button.btn-sm,
-.ui-full-calendar .fc-button.btn-sm {
-    @apply px-3 py-1.5 text-sm font-medium leading-5 rounded-md;
-}
-
-.btn.btn-md,
-a.btn.btn-md,
-.fc-button.btn-md,
-.ui-full-calendar .fc-button.btn-md {
-    @apply px-4 py-2 text-sm font-medium leading-5 rounded-md;
-}
-
-.btn.btn-lg,
-a.btn.btn-lg,
-.fc-button.btn-lg,
-.ui-full-calendar .fc-button.btn-lg {
-    @apply px-4 py-2 text-base font-medium leading-6 rounded-md;
-}
-
-.btn.btn-xl,
-a.btn.btn-xl,
-.fc-button.btn-xl,
-.ui-full-calendar .fc-button.btn-xl {
-    @apply px-6 py-3 text-base font-medium leading-6 rounded-md;
-}
-
-.btn.btn-link,
-a.btn.btn-link,
-.fc-button.btn-link,
-.ui-full-calendar .fc-button.btn-link {
-    @apply border-0 outline-0 shadow-none px-0 py-0;
-}
-
-.btn.btn-default,
-a.btn.btn-default,
-.fc-button.btn-default,
-.ui-full-calendar .fc-button.btn-default {
-    @apply bg-white border-gray-300 shadow-sm;
-}
-
-.btn.btn-default:hover,
-a.btn.btn-default:hover,
-.fc-button.btn-default:hover,
-.ui-full-calendar .fc-button.btn-default:hover {
-    @apply text-gray-500;
-}
-
-.btn.btn-default:focus,
-a.btn.btn-default:focus,
-.fc-button.btn-default:focus,
-.ui-full-calendar .fc-button.btn-default:focus {
-    @apply border-gray-300 outline-0;
-}
-
-.btn.btn-default:active,
-a.btn.btn-default:active,
-.fc-button.btn-default:active,
-.ui-full-calendar .fc-button.btn-default:active {
-    @apply text-gray-800 bg-gray-50;
-}
-
-.btn.fb-button-primary,
-a.btn.fb-button-primary,
-.fc-button.fb-button-primary,
-.ui-full-calendar .fc-button.fb-button-primary,
-.btn.btn-primary,
-a.btn.btn-primary,
-.fc-button.btn-primary,
-.ui-full-calendar .fc-button.btn-primary {
-    @apply text-white bg-sky-500 border-sky-500 shadow;
-}
-
-.btn.fb-button-primary:hover:not(:disabled),
-a.btn.fb-button-primary:hover:not(:disabled),
-.fc-button.fb-button-primary:hover:not(:disabled),
-.ui-full-calendar .fc-button.fb-button-primary:hover:not(:disabled),
-.btn.btn-primary:hover:not(:disabled),
-a.btn.btn-primary:hover:not(:disabled),
-.fc-button.btn-primary:hover:not(:disabled),
-.ui-full-calendar .fc-button.btn-primary:hover:not(:disabled) {
-    @apply bg-sky-400;
-}
-
-.btn.fb-button-primary:focus,
-a.btn.fb-button-primary:focus,
-.fc-button.fb-button-primary:focus,
-.ui-full-calendar .fc-button.fb-button-primary:focus,
-.btn.btn-primary:focus,
-a.btn.btn-primary:focus,
-.fc-button.btn-primary:focus,
-.ui-full-calendar .fc-button.btn-primary:focus {
-    @apply outline-0 border-sky-600;
-}
-
-.btn.fb-button-primary:active,
-a.btn.fb-button-primary:active,
-.fc-button.fb-button-primary:active,
-.ui-full-calendar .fc-button.fb-button-primary:active,
-.btn.btn-primary:active,
-a.btn.btn-primary:active,
-.fc-button.btn-primary:active,
-.ui-full-calendar .fc-button.btn-primary:active {
-    @apply bg-sky-600;
-}
-
-.btn.fb-button-success,
-a.btn.fb-button-success,
-.fc-button.fb-button-success,
-.ui-full-calendar .fc-button.fb-button-success,
-.btn.btn-success,
-a.btn.btn-success,
-.fc-button.btn-success,
-.ui-full-calendar .fc-button.btn-success {
-    @apply text-white bg-green-700 border-green-600 shadow-sm;
-}
-
-.btn.fb-button-success:hover:not(:disabled),
-a.btn.fb-button-success:hover:not(:disabled),
-.fc-button.fb-button-success:hover:not(:disabled),
-.ui-full-calendar .fc-button.fb-button-success:hover:not(:disabled),
-.btn.btn-success:hover:not(:disabled),
-a.btn.btn-success:hover:not(:disabled),
-.fc-button.btn-success:hover:not(:disabled),
-.ui-full-calendar .fc-button.btn-success:hover:not(:disabled) {
-    @apply bg-green-400;
-}
-
-/* Dark mode: a lighter green washes the white label out; green-600 keeps the contrast. */
-body[data-theme='dark'] .btn.fb-button-success:hover:not(:disabled),
-body[data-theme='dark'] a.btn.fb-button-success:hover:not(:disabled),
-body[data-theme='dark'] .btn.btn-success:hover:not(:disabled),
-body[data-theme='dark'] a.btn.btn-success:hover:not(:disabled) {
-    @apply bg-green-600;
-}
-
-.btn.fb-button-success:focus,
-a.btn.fb-button-success:focus,
-.fc-button.fb-button-success:focus,
-.ui-full-calendar .fc-button.fb-button-success:focus,
-.btn.btn-success:focus,
-a.btn.btn-success:focus,
-.fc-button.btn-success:focus,
-.ui-full-calendar .fc-button.btn-success:focus {
-    @apply outline-0 border-green-600;
-}
-
-.btn.fb-button-success:active,
-a.btn.fb-button-success:active,
-.fc-button.fb-button-success:active,
-.ui-full-calendar .fc-button.fb-button-success:active,
-.btn.btn-success:active,
-a.btn.btn-success:active,
-.fc-button.btn-success:active,
-.ui-full-calendar .fc-button.btn-success:active {
-    @apply bg-green-600;
-}
-
-.btn.btn-magic,
-a.btn.btn-magic,
-.fc-button.btn-magic,
-.ui-full-calendar .fc-button.btn-magic {
-    @apply shadow-sm;
-    color: var(--accent-fg);
-    background-color: var(--accent);
-    border-color: var(--accent);
-}
-
-.btn.btn-magic:hover:not(:disabled),
-a.btn.btn-magic:hover:not(:disabled),
-.fc-button.btn-magic:hover:not(:disabled),
-.ui-full-calendar .fc-button.btn-magic:hover:not(:disabled) {
-    background-color: var(--accent-hover);
-    color: var(--accent-fg);
-}
-
-.btn.btn-magic:focus,
-a.btn.btn-magic:focus,
-.fc-button.btn-magic:focus,
-.ui-full-calendar .fc-button.btn-magic:focus {
-    @apply outline-0;
-    border-color: var(--accent-hover);
-}
-
-.btn.btn-magic:active,
-a.btn.btn-magic:active,
-.fc-button.btn-magic:active,
-.ui-full-calendar .fc-button.btn-magic:active {
-    background-color: var(--accent-hover);
-}
-
-.btn.btn-black,
-a.btn.btn-black,
-.fc-button.btn-black,
-.ui-full-calendar .fc-button.btn-black {
-    @apply text-white bg-black border-gray-900 shadow-sm;
-}
-
-.btn.btn-black:hover:not(:disabled),
-a.btn.btn-black:hover:not(:disabled),
-.fc-button.btn-black:hover:not(:disabled),
-.ui-full-calendar .fc-button.btn-black:hover:not(:disabled) {
-    @apply bg-black bg-opacity-75 text-white;
-}
-
-.btn.btn-black:focus,
-a.btn.btn-black:focus,
-.fc-button.btn-black:focus,
-.ui-full-calendar .fc-button.btn-black:focus {
-    @apply outline-0 border-gray-800;
-}
-
-.btn.btn-black:active,
-a.btn.btn-black:active,
-.fc-button.btn-black:active,
-.ui-full-calendar .fc-button.btn-black:active {
-    @apply bg-gray-900;
-}
-
-.btn.btn-secondary,
-a.btn.btn-secondary,
-.fc-button.btn-secondary,
-.ui-full-calendar .fc-button.btn-secondary {
-    @apply text-blue-500 bg-blue-100 border-blue-300 shadow-sm;
-}
-
-.btn.btn-secondary:hover:not(:disabled),
-a.btn.btn-secondary:hover:not(:disabled),
-.fc-button.btn-secondary:hover:not(:disabled),
-.ui-full-calendar .fc-button.btn-secondary:hover:not(:disabled) {
-    @apply bg-blue-50;
-}
-
-.btn.btn-secondary:focus,
-a.btn.btn-secondary:focus,
-.fc-button.btn-secondary:focus,
-.ui-full-calendar .fc-button.btn-secondary:focus {
-    @apply border-blue-300 outline-0;
-}
-
-.btn.btn-secondary:active,
-a.btn.btn-secondary:active,
-.fc-button.btn-secondary:active,
-.ui-full-calendar .fc-button.btn-secondary:active {
-    @apply bg-blue-200;
-}
-
-.btn.btn-danger,
-a.btn.btn-danger,
-.fc-button.btn-danger,
-.ui-full-calendar .fc-button.btn-danger {
-    @apply text-white bg-red-600 border-red-700 shadow-sm;
-}
-
-.btn.btn-danger:hover:not(:disabled),
-a.btn.btn-danger:hover:not(:disabled),
-.fc-button.btn-danger:hover:not(:disabled),
-.ui-full-calendar .fc-button.btn-danger:hover:not(:disabled) {
-    @apply bg-red-500;
-}
-
-.btn.btn-danger:focus,
-a.btn.btn-danger:focus,
-.fc-button.btn-danger:focus,
-.ui-full-calendar .fc-button.btn-danger:focus {
-    @apply border-red-700 outline-0;
-}
-
-.btn.btn-danger:active,
-a.btn.btn-danger:active,
-.fc-button.btn-danger:active,
-.ui-full-calendar .fc-button.btn-danger:active {
-    @apply bg-red-700;
-}
-
-.btn.btn-warning,
-a.btn.btn-warning,
-.fc-button.btn-warning,
-.ui-full-calendar .fc-button.btn-warning {
-    @apply text-white bg-yellow-500 border-yellow-600 shadow-sm;
-}
-
-.btn.btn-warning:hover:not(:disabled),
-a.btn.btn-warning:hover:not(:disabled),
-.fc-button.btn-warning:hover:not(:disabled),
-.ui-full-calendar .fc-button.btn-warning:hover:not(:disabled) {
-    @apply bg-yellow-400;
-}
-
-.btn.btn-warning:focus,
-a.btn.btn-warning:focus,
-.fc-button.btn-warning:focus,
-.ui-full-calendar .fc-button.btn-warning:focus {
-    @apply border-yellow-600 outline-0;
-}
-
-.btn.btn-warning:active,
-a.btn.btn-warning:active,
-.fc-button.btn-warning:active,
-.ui-full-calendar .fc-button.btn-warning:active {
-    @apply bg-yellow-600;
-}
-
-.btn.btn-is-loading .btn-loading-icon-wrapper > svg,
-a.btn.btn-is-loading .btn-loading-icon-wrapper > svg,
-.fc-button.btn-is-loading .btn-loading-icon-wrapper > svg,
-.ui-full-calendar .fc-button.btn-is-loading .btn-loading-icon-wrapper > svg {
-    animation: fa-spin 1s infinite linear;
-}
-
-.btn.btn-transparent-border,
-a.btn.btn-transparent-border,
-.fc-button.btn-transparent-border,
-.ui-full-calendar .fc-button.btn-transparent-border {
-    border-color: transparent !important;
+.btn:focus-visible,
+.fc-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 .btn:disabled,
-a.btn:disabled,
-.fc-button:disabled,
-.ui-full-calendar .fc-button:disabled {
-    @apply opacity-50 cursor-not-allowed;
+.btn.disabled,
+.btn[aria-disabled='true'],
+.fc-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn.btn-xxs,
+.btn.btn-xs,
+.fc-button.btn-xs {
+    height: var(--control-h-sm);
+    padding: 0 10px;
+    font-size: 12.5px;
+}
+
+.btn > .btn-icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    line-height: 0;
+}
+
+.btn > .btn-icon-wrapper > svg,
+.btn > svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+}
+
+/* a tooltip's own element takes no room in the button */
+.btn > div:not([class]) {
+    position: absolute;
+}
+
+/* Icon only: a square with a 16px icon (.btn-icon-only: <DropdownButton> without a text) */
+.btn.btn-icon-only,
+.btn:has(> .btn-icon-wrapper:only-child),
+.btn:has(> svg:only-child) {
+    width: var(--control-h);
+    padding: 0;
+}
+
+.btn.btn-icon-only.btn-xxs,
+.btn.btn-icon-only.btn-xs,
+.btn.btn-xxs:has(> .btn-icon-wrapper:only-child),
+.btn.btn-xs:has(> .btn-icon-wrapper:only-child),
+.btn.btn-xxs:has(> svg:only-child),
+.btn.btn-xs:has(> svg:only-child) {
+    width: var(--control-h-sm);
+}
+
+.btn.btn-icon-only > svg,
+.btn > .btn-icon-wrapper:only-child > svg,
+.btn > svg:only-child {
+    width: 16px;
+    height: 16px;
+}
+
+/* Primary */
+.btn.btn-primary,
+.btn.fb-button-primary,
+.btn.btn-magic,
+.fc-button.btn-primary,
+.fc-button.fb-button-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+}
+
+.btn.btn-primary:hover:not(:disabled),
+.btn.fb-button-primary:hover:not(:disabled),
+.btn.btn-magic:hover:not(:disabled),
+.fc-button.btn-primary:hover:not(:disabled),
+.fc-button.fb-button-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+/* Danger, success and warning: coloured text on the surface, the hover border in the same colour */
+.btn.btn-danger {
+    color: var(--danger);
+}
+
+.btn.btn-danger:hover:not(:disabled) {
+    border-color: var(--danger);
+}
+
+.btn.btn-success,
+.btn.fb-button-success {
+    color: var(--complete);
+}
+
+.btn.btn-success:hover:not(:disabled),
+.btn.fb-button-success:hover:not(:disabled) {
+    border-color: var(--complete);
+}
+
+.btn.btn-warning {
+    color: var(--pending);
+}
+
+.btn.btn-warning:hover:not(:disabled) {
+    border-color: var(--pending);
+}
+
+.btn.btn-black {
+    background-color: var(--text);
+    border-color: var(--text);
+    color: var(--surface);
+}
+
+.btn.btn-ghost,
+.btn.sc-ghost {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.btn.btn-ghost:hover:not(:disabled),
+.btn.sc-ghost:hover:not(:disabled) {
+    background-color: var(--surface-2);
+    border-color: transparent;
+}
+
+.btn.btn-link {
+    height: auto;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: var(--accent);
+}
+
+.btn.btn-link:hover:not(:disabled) {
+    color: var(--accent-hover);
+}
+
+.btn.btn-transparent-border {
+    border-color: transparent !important;
+}
+
+/* A toggle button that is on (filters, card fields, phases): accent tint, not a solid fill */
+.btn[aria-pressed='true']:not(.btn-primary) {
+    background-color: var(--accent-bg);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Toolbars, panel heads and page actions: one height, whatever size the caller passes */
+:is(.next-view-section-subheader, .tab-navigation-page-actions, .next-content-panel-header, .next-view-header-right, .sc-ops-toolbar) .btn:not(.btn-link) {
+    height: var(--control-h);
+}
+
+:is(.next-view-section-subheader, .tab-navigation-page-actions, .next-content-panel-header, .next-view-header-right, .sc-ops-toolbar) .btn:is(.btn-icon-only, :has(> .btn-icon-wrapper:only-child)) {
+    width: var(--control-h);
+}
+
+/* Loading */
+.btn.btn-is-loading,
+.btn.btn-is-loading:disabled {
+    cursor: wait;
+}
+
+.btn.btn-is-loading .btn-loading-icon-wrapper > svg {
+    animation: fa-spin 1s infinite linear;
 }
 
 .btn-wrapper {
@@ -362,7 +227,7 @@ a.btn:disabled,
 }
 
 .btn-wrapper.btn-block > .btn {
-    @apply relative justify-center w-full text-center;
+    @apply relative w-full text-center;
 }
 
 .btn-wrapper.btn-block > .btn .btn-icon-wrapper {
@@ -374,7 +239,7 @@ a.btn:disabled,
 }
 
 .order-action-button {
-    @apply h-16 flex flex-col items-center justify-center border border-gray-200 bg-white text-gray-800 rounded-md shadow-sm truncate;
+    @apply h-16 flex flex-col items-center justify-center border border-gray-200 bg-white text-gray-800 rounded shadow-sm truncate;
 }
 
 .order-action-button.strict-width {
@@ -399,7 +264,7 @@ a.btn:disabled,
 
 button.integrated-vendor-button,
 .integrated-vendor-button {
-    @apply flex flex-col items-center justify-center border border-gray-200 p-4 rounded-md outline-0;
+    @apply flex flex-col items-center justify-center border border-gray-200 p-4 rounded outline-0;
 }
 
 button.integrated-vendor-button.selected,
@@ -414,84 +279,6 @@ button.integrated-vendor-button:active,
 button.integrated-vendor-button:visited,
 .integrated-vendor-button:visited {
     @apply border-gray-200 outline-0;
-}
-
-body[data-theme='dark'] .ui-full-calendar .fc-button.btn-default,
-body[data-theme='dark'] .fc-button.btn-default,
-body[data-theme='dark'] .btn.btn-default {
-    @apply text-gray-300 bg-gray-700 border-gray-900 shadow;
-}
-
-body[data-theme='dark'] .ui-full-calendar .fc-button.btn-default:hover:not(:disabled),
-body[data-theme='dark'] .fc-button.btn-default:hover:not(:disabled),
-body[data-theme='dark'] .btn.btn-default:hover:not(:disabled) {
-    @apply text-gray-200 bg-gray-600;
-}
-
-body[data-theme='dark'] .ui-full-calendar .fc-button.btn-default:focus,
-body[data-theme='dark'] .fc-button.btn-default:focus,
-body[data-theme='dark'] .btn.btn-default:focus {
-    @apply outline-0;
-}
-
-body[data-theme='dark'] .ui-full-calendar .fc-button.btn-default:active,
-body[data-theme='dark'] .fc-button.btn-default:active,
-body[data-theme='dark'] .btn.btn-default:active {
-    @apply text-gray-300 bg-gray-600;
-}
-
-body[data-theme='dark'] .ui-full-calendar .fc-button.btn-link,
-body[data-theme='dark'] .fc-button.btn-link,
-body[data-theme='dark'] .btn.btn-link {
-    @apply text-gray-100;
-}
-
-body[data-theme='dark'] .ui-full-calendar .fc-button.btn-link.dd-is-open,
-body[data-theme='dark'] .fc-button.btn-link.dd-is-open,
-body[data-theme='dark'] .btn.btn-link.dd-is-open,
-body[data-theme='dark'] .ui-full-calendar .fc-button.btn-link:hover,
-body[data-theme='dark'] .fc-button.btn-link:hover,
-body[data-theme='dark'] .btn.btn-link:hover,
-body[data-theme='dark'] .ui-full-calendar .fc-button.btn-link:active,
-body[data-theme='dark'] .fc-button.btn-link:active,
-body[data-theme='dark'] .btn.btn-link:active {
-    @apply text-gray-50 text-opacity-50;
-}
-
-body[data-theme='dark'] .ui-full-calendar .fc-button.btn-primary,
-body[data-theme='dark'] .fc-button.btn-primary,
-body[data-theme='dark'] .btn.btn-primary {
-    @apply border-gray-900 shadow;
-}
-
-body[data-theme='dark'] .ui-full-calendar .fc-button.btn-magic,
-body[data-theme='dark'] .fc-button.btn-magic,
-body[data-theme='dark'] .btn.btn-magic {
-    @apply border-gray-900 shadow;
-}
-
-body[data-theme='dark'] .ui-full-calendar .fc-button.btn-secondary,
-body[data-theme='dark'] .fc-button.btn-secondary,
-body[data-theme='dark'] .btn.btn-secondary {
-    @apply border-gray-900 shadow;
-}
-
-body[data-theme='dark'] .ui-full-calendar .fc-button.btn-warning,
-body[data-theme='dark'] .fc-button.btn-warning,
-body[data-theme='dark'] .btn.btn-warning {
-    @apply border-gray-900 shadow;
-}
-
-body[data-theme='dark'] .ui-full-calendar .fc-button.btn-danger,
-body[data-theme='dark'] .fc-button.btn-danger,
-body[data-theme='dark'] .btn.btn-danger {
-    @apply border-gray-900 shadow bg-red-700;
-}
-
-body[data-theme='dark'] .ui-full-calendar .fc-button.btn-danger:hover:not(:disabled),
-body[data-theme='dark'] .fc-button.btn-danger:hover:not(:disabled),
-body[data-theme='dark'] .btn.btn-danger:hover:not(:disabled) {
-    @apply bg-red-600;
 }
 
 body[data-theme='dark'] .order-action-button {
@@ -532,9 +319,8 @@ button.btn.btn-is-loading > .btn-loading-icon-wrapper > .fleetbase-loader-wrappe
     line-height: 0 !important;
 }
 
-button.btn > .btn-loading-icon-wrapper > .fleetbase-loader-wrapper,
-button.btn.btn-is-loading > .btn-loading-icon-wrapper > .fleetbase-loader-wrapper {
-    margin-right: 0.5rem;
+button.btn > .btn-loading-icon-wrapper > .fleetbase-loader-wrapper {
+    margin-right: 0;
 }
 
 button.btn > .btn-loading-icon-wrapper > .fleetbase-loader-wrapper > span.fleetbase-loader,

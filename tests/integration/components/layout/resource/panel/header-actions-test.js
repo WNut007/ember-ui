@@ -206,14 +206,14 @@ module('Integration | Component | layout/resource/panel/header-actions', functio
             await click('.my-cancel');
 
             assert.deepEqual(pressed, ['cancel']);
-            assert.dom('.my-cancel svg').hasClass('ph-x', 'the close icon is the Phosphor cross');
-            assert.dom('.my-cancel').hasClass('sc-header-btn', 'shared 34x34 header button');
+            assert.dom('.my-cancel svg').hasClass('ph-x', 'the close icon is the cross');
+            assert.dom('.my-cancel').hasClass('sc-header-btn', 'shared 38x38 header button');
             assert.dom('.my-cancel').hasAttribute('aria-label', 'Close');
         });
     });
 
     module('shared header icon buttons', function () {
-        test('edit and the more menu are 34x34 header buttons with Phosphor icons and labels, a divider before close', async function (assert) {
+        test('edit and the more menu are 38x38 header buttons with icons and labels, a divider before close', async function (assert) {
             this.set('onPressCancel', () => pressed.push('cancel'));
             this.set('actionButtons', [
                 { icon: 'pencil', fn: () => pressed.push('edit') },
@@ -228,13 +228,13 @@ module('Integration | Component | layout/resource/panel/header-actions', functio
                     b
                         .querySelector('svg')
                         .getAttribute('class')
-                        .match(/ph-([a-z-]+)$/)[1],
+                        .match(/ bi-([a-z-]+)/)[1],
                     b.getAttribute('aria-label'),
                 ]),
                 [
-                    ['pencil-simple', 'Edit'],
-                    ['dots-three-bold', 'More'],
-                    ['x', 'Close'],
+                    ['pencil', 'Edit'],
+                    ['three-dots', 'More'],
+                    ['x-lg', 'Close'],
                 ]
             );
             // cc-review-1 §6: no vertical separators inside panel / drawer headers

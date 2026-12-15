@@ -26,34 +26,24 @@ module('Integration | Component | search-input', function (hooks) {
         assert.dom('[data-test-search-status]').hasText('Searching…');
         this.setProperties({ searching: false, count: 12 });
         await waitUntil(() => !document.querySelector('[data-test-search-spinner]'), { timeout: 2000 });
-        assert.dom('[data-test-search-status]').hasText('12 found');
+        assert.dom('[data-test-search-status]').hasText('12 results');
     });
 
-    test('no count is shown when the box is empty', async function (assert) {
-        await render(hbs`<SearchInput @value="" @resultCount={{40}} />`);
-        assert.dom('[data-test-search-status]').doesNotExist();
+    test('the count of the list is shown without a search too', async function (assert) {
+        await render(hbs`<SearchInput @value="" @resultCount={{1284}} />`);
+        assert.dom('[data-test-search-status]').hasText('1,284 results');
     });
 
     test('the table empty state offers "Clear search" while a search is active', async function (assert) {
         let cleared = 0;
         this.setProperties({ rows: [], columns: [{ label: 'Name', valuePath: 'name' }], clear: () => cleared++ });
         await render(hbs`<Table @rows={{this.rows}} @columns={{this.columns}} @searchQuery="zzz" @onClearSearch={{this.clear}} />`);
-        assert.dom('[data-test-table-no-results]').includesText('No results');
+        assert.dom('[data-test-table-empty-state="filtered"]').includesText('No records match “zzz”');
         await click('[data-test-table-clear-search]');
         assert.strictEqual(cleared, 1);
 
         await render(hbs`<Table @rows={{this.rows}} @columns={{this.columns}} @onClearSearch={{this.clear}} />`);
-        assert.dom('[data-test-table-no-results]').doesNotExist('the usual empty state without a search');
-    });
-
-    test('a page empty state (table/empty-state) also offers "Clear search"', async function (assert) {
-        let cleared = 0;
-        this.set('context', { searchQuery: 'zzz', onClearSearch: () => cleared++ });
-        await render(hbs`<Table::EmptyState @context={{this.context}} @title="No vehicles yet" @filteredTitle="No vehicles match" />`);
-        assert.dom('.next-table-empty-state-title').hasText('No vehicles match');
-        await click('[data-test-table-clear-search]');
-        assert.strictEqual(cleared, 1);
-        this.set('context', { searchQuery: '', onClearSearch: () => cleared++ });
+        assert.dom('[data-test-table-empty-state="empty"]').exists('the usual empty state without a search');
         assert.dom('[data-test-table-clear-search]').doesNotExist();
     });
 

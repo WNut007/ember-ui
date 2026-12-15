@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'dummy/tests/helpers';
-import { render, click, findAll } from '@ember/test-helpers';
+import { render, click } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 
 const COLUMNS = [{ label: 'Name' }, { label: 'Status' }, { label: 'Notes' }];
@@ -35,17 +35,16 @@ module('Integration | Component | table/pagination', function (hooks) {
     test('it renders the pagination control inside the row', async function (assert) {
         await render(TEMPLATE);
 
-        assert.dom('.next-pagination-wrapper #fleetbase-pagination').exists();
+        assert.dom('.next-pagination-wrapper [data-test-pagination]').exists();
         assert.dom('.next-pagination-wrapper').containsText('50', 'the totals are shown');
     });
 
     test('changing page is reported to the caller', async function (assert) {
         await render(TEMPLATE);
 
-        const pages = findAll('.page-item');
-        await click(pages[pages.length - 1]);
+        await click('[data-test-pagination-next]');
 
-        assert.deepEqual(changes, [5]);
+        assert.deepEqual(changes, [3]);
     });
 
     test('with no columns the row spans nothing', async function (assert) {

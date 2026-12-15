@@ -127,7 +127,7 @@ export default class TableCellResourceIdentityComponent extends Component {
             return this.column.imageRoundedClass;
         }
 
-        return this.column.imageRounded ? 'rounded-full' : 'rounded-md';
+        return this.column.imageRounded ? 'rounded-full' : 'rounded';
     }
 
     get statusToneClass() {

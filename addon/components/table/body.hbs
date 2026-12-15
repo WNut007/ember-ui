@@ -7,7 +7,7 @@
                         <Table::Cell::ExpandArrow @isExpanded={{get row "expanded"}} />
                     </Table::Td>
                     {{#if @selectable}}
-                        <Table::Td>
+                        <Table::Td class="sc-select-cell">
                             <Table::Cell::Checkbox @row={{row}} @value={{get row "checked"}} />
                         </Table::Td>
                     {{/if}}
@@ -28,7 +28,7 @@
                         <Table::Cell::ExpandArrow @isExpanded={{get row "expanded"}} />
                     </Table::Td>
                     {{#if @selectable}}
-                        <Table::Td>
+                        <Table::Td class="sc-select-cell">
                             <Table::Cell::Checkbox @row={{row}} @value={{get row "checked"}} />
                         </Table::Td>
                     {{/if}}
@@ -42,7 +42,7 @@
             {{#each @rows as |row|}}
                 <Table::Row @selected={{get row "checked"}} @onRowClick={{@onRowClick}} @row={{row}}>
                     {{#if @selectable}}
-                        <Table::Td>
+                        <Table::Td class="sc-select-cell">
                             <Table::Cell::Checkbox @row={{row}} @value={{get row "checked"}} />
                         </Table::Td>
                     {{/if}}

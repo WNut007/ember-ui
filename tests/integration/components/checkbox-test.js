@@ -26,7 +26,8 @@ module('Integration | Component | checkbox', function (hooks) {
             assert.dom(BOX).exists();
             assert.dom(BOX).isNotChecked();
             assert.dom(BOX).hasClass('fleetbase-checkbox');
-            assert.dom(BOX).hasClass('text-sky-500', 'the default colour class is applied');
+            assert.strictEqual(getComputedStyle(find(BOX)).borderTopLeftRadius, '0px', 'square corners');
+            assert.strictEqual(find(BOX).offsetWidth, 18);
         });
 
         test('@value seeds the checked state', async function (assert) {

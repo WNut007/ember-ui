@@ -7,7 +7,7 @@
                 <Table::Th @width={{60}} />
             {{/if}}
             {{#if @canSelectAll}}
-                <Table::Th @width={{40}} @resizable={{false}}>
+                <Table::Th class="sc-select-cell" @width={{40}} @resizable={{false}}>
                     <Table::Cell::Checkbox @value={{@allRowsToggled}} @onToggle={{@selectAllRows}} />
                 </Table::Th>
             {{/if}}

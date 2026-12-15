@@ -18,11 +18,11 @@
                         <span class="sort-priority-badge">{{@sortPriority}}</span>
                     {{/if}}
                     {{#if this.isAscending}}
-                        <PhIcon @name="arrow-up-bold" @size="13" class="sort-icon is-ascending" />
+                        <span class="sort-icon is-ascending">↑</span>
                     {{else if this.isDescending}}
-                        <PhIcon @name="arrow-down-bold" @size="13" class="sort-icon is-descending" />
+                        <span class="sort-icon is-descending">↓</span>
                     {{else}}
-                        <PhIcon @name="caret-up-down" @size="13" class="sort-icon sort-icon-default" />
+                        <span class="sort-icon sort-icon-default">↕</span>
                     {{/if}}
                 </span>
             {{/if}}

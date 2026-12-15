@@ -4,7 +4,7 @@
             <div class="space-x-4 flex">
                 <button
                     type="button"
-                    class="outline-none flex-1 rounded-lg bg-white dark:bg-gray-900 border-2 px-4 py-2 flex items-center justify-center
+                    class="outline-none flex-1 rounded bg-white dark:bg-gray-900 border-2 px-4 py-2 flex items-center justify-center
                         {{if (eq @options.action 'join') 'border-blue-500' 'border-transparent'}}"
                     {{on "click" (fn (or @options.changeAction (noop)) "join")}}
                 >
@@ -17,7 +17,7 @@
                 </button>
                 <button
                     type="button"
-                    class="outline-none flex-1 rounded-lg bg-white dark:bg-gray-900 border-2 px-4 py-2 flex items-center justify-center
+                    class="outline-none flex-1 rounded bg-white dark:bg-gray-900 border-2 px-4 py-2 flex items-center justify-center
                         {{if (eq @options.action 'create') 'border-blue-500' 'border-transparent'}}"
                     {{on "click" (fn (or @options.changeAction (noop)) "create")}}
                 >

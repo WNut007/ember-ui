@@ -2,7 +2,7 @@ import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { next } from '@ember/runloop';
-import faToPhosphor from '../../../utils/fa-to-phosphor';
+import { resolveIconName } from '../../../utils/icon-names';
 
 /** The shared confirm dialog (round 2 M.65). Options keep their old names so every existing caller works:
     title, body, acceptButtonText / declineButtonText, acceptButtonScheme|Type "danger", acceptButtonIcon, icon. */
@@ -29,13 +29,13 @@ export default class ModalLayoutsConfirmComponent extends Component {
     get actionIcon() {
         const icon = this.options.acceptButtonIcon;
         if (icon === false || icon === null) return null;
-        if (icon) return faToPhosphor(icon) ?? icon;
+        if (icon) return icon;
         return this.isDanger ? null : 'check';
     }
 
     get iconName() {
-        if (this.options.icon) return faToPhosphor(this.options.icon) ?? this.options.icon;
-        if (this.isDanger) return faToPhosphor(this.options.acceptButtonIcon) === 'trash' ? 'trash' : 'warning';
+        if (this.options.icon) return this.options.icon;
+        if (this.isDanger) return resolveIconName(this.options.acceptButtonIcon) === 'trash3' ? 'trash' : 'warning';
         return 'question';
     }
 

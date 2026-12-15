@@ -1,7 +1,7 @@
 <div class="chat-window-pending-attachment">
     <div class="chat-window-pending-attachment-preview">
         {{#if this.isImage}}
-            <Image src={{@file.url}} @fallbackSrc={{config "defaultValues.placeholderImage"}} alt={{@file.original_filename}} class="x-fleetbase-file-preview rounded-md shadow-sm" />
+            <Image src={{@file.url}} @fallbackSrc={{config "defaultValues.placeholderImage"}} alt={{@file.original_filename}} class="x-fleetbase-file-preview rounded shadow-sm" />
         {{else}}
             <div class="x-fleetbase-file-preview">
                 <FileIcon @file={{@file}} @hideExtension={{true}} @iconSize="2xl" />

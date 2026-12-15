@@ -1,9 +1,9 @@
 .dropdown-menu {
-    @apply w-56 mt-2 bg-transparent rounded-md shadow-lg;
+    @apply w-56 mt-2 bg-transparent rounded shadow-lg;
 }
 
 .dropdown-menu-content {
-    @apply bg-white border border-gray-300 rounded-md shadow-md;
+    @apply bg-white border border-gray-300 rounded shadow-md;
 }
 
 .dropdown-menu-content.context-menu {

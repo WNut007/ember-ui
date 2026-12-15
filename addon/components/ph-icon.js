@@ -1,15 +1,20 @@
 import Component from '@glimmer/component';
-import { PHOSPHOR_PATHS } from '../utils/phosphor-paths';
+import { BOOTSTRAP_ICONS } from '../utils/bootstrap-icons';
+import { resolveIconName } from '../utils/icon-names';
 
 /**
- * Phosphor icon, inlined as one SVG path (no icon font, no extra package). Path data: utils/phosphor-paths.js.
+ * Icon drawn inline as SVG from Bootstrap Icons 1.11.3 (utils/bootstrap-icons.js). Callers keep the Phosphor names they
+ * always passed; utils/icon-names.js maps them, and also takes FontAwesome and Bootstrap names.
  *
- * <PhIcon @name="truck" />              regular weight
- * <PhIcon @name="dots-three-bold" />    other weights by file name
+ * <PhIcon @name="truck" />
  * <PhIcon @name="x" @size="20" @label="Close" />  @label makes it a labelled image; decorative (aria-hidden) otherwise
  */
 export default class PhIconComponent extends Component {
-    get path() {
-        return PHOSPHOR_PATHS[this.args.name] ?? null;
+    get iconName() {
+        return resolveIconName(this.args.name);
+    }
+
+    get shapes() {
+        return BOOTSTRAP_ICONS[this.iconName] ?? null;
     }
 }

@@ -1,28 +1,27 @@
 import Component from '@glimmer/component';
 import FontAwesomeIcon from '@fortawesome/ember-fontawesome/components/fa-icon';
 import { findIconDefinition } from '@fortawesome/fontawesome-svg-core';
-import phosphorNameFor from '../utils/fa-to-phosphor';
-import { PHOSPHOR_PATHS } from '../utils/phosphor-paths';
+import bootstrapNameFor from '../utils/icon-names';
+import { BOOTSTRAP_ICONS } from '../utils/bootstrap-icons';
 
 /**
- * <FaIcon> for the whole console: renders the Phosphor icon mapped to the FontAwesome name (utils/fa-to-phosphor.js,
- * regular weight) as one inline SVG, with FontAwesome's own classes (svg-inline--fa, fa-sm, fa-spin, fa-fw, …) so
+ * <FaIcon> for the whole console: renders the Bootstrap icon mapped to the FontAwesome name (utils/icon-names.js) as
+ * one inline SVG, with FontAwesome's own classes (svg-inline--fa, fa-sm, fa-spin, fa-fw, …) so
  * existing sizing and layout stay the same. Names without a mapping render the original FontAwesome icon.
  * Overrides @fortawesome/ember-fontawesome's component through ember-ui's app tree (package.json ember-addon.after).
  */
 export default class FaIconComponent extends Component {
     FontAwesomeIcon = FontAwesomeIcon;
 
-    get phosphorName() {
+    get bootstrapName() {
         if (this.args.mask || this.args.symbol) return null;
         if (this.args.prefix === 'fab') return null; // brand logos stay FontAwesome
         // Aliases (home, sliders-h, …) are looked up under FontAwesome's canonical name too (house, sliders, …).
-        const name = phosphorNameFor(this.args.icon) ?? phosphorNameFor(this.faName);
-        return name && PHOSPHOR_PATHS[name] ? name : null;
+        return bootstrapNameFor(this.args.icon) ?? bootstrapNameFor(this.faName);
     }
 
-    get path() {
-        return PHOSPHOR_PATHS[this.phosphorName];
+    get shapes() {
+        return BOOTSTRAP_ICONS[this.bootstrapName] ?? null;
     }
 
     /** FontAwesome's canonical name (aliases such as times, save, info-circle resolve to xmark, floppy-disk, circle-info), as FontAwesome's own component would print it. */
@@ -41,7 +40,7 @@ export default class FaIconComponent extends Component {
         const a = this.args;
         return [
             'svg-inline--fa',
-            'sc-ph-fa',
+            'sc-bi-fa',
             `fa-${this.faName}`,
             a.size && `fa-${a.size}`,
             a.spin && 'fa-spin',

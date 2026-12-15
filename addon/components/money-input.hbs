@@ -1,10 +1,10 @@
 <div class="ui-money-input {{@wrapperClass}}" {{did-update this.handleCurrencyChanges @currency}}>
-    <div class="flex rounded-md shadow-sm">
+    <div class="flex rounded shadow-sm">
         {{! cc-review-1 §5: the amount carries its own "฿" prefix (AutoNumeric currencySymbol); a currency addon is shown
             only when the currency can be changed here, as the symbol with the currency list }}
         {{#if @canSelectCurrency}}
             <span
-                class="shadow-sm inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 dark:border-gray-900 dark:bg-gray-800 dark:text-gray-200 sm:text-sm"
+                class="shadow-sm inline-flex items-center px-3 rounded-l border border-r-0 border-gray-300 bg-gray-50 text-gray-500 dark:border-gray-900 dark:bg-gray-800 dark:text-gray-200 sm:text-sm"
             >
                 <CurrencySelect
                     @onChange={{this.setCurrency}}
