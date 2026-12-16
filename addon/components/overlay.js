@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { next } from '@ember/runloop';
+import paneStack from '../utils/pane-stack';
 
 export default class OverlayComponent extends Component {
     @tracked overlayNode;
@@ -37,6 +38,26 @@ export default class OverlayComponent extends Component {
         overlayNode: this.overlayNode,
     };
 
+    /** A pane on the right beside the page (record panes, forms): only the newest one is seen (utils/pane-stack). */
+    get isPane() {
+        const { position, fullHeight, noBackdrop } = this.args;
+        return Boolean(fullHeight && noBackdrop) && (!position || position === 'right');
+    }
+
+    #syncPane() {
+        if (!this.isPane) return;
+        if (this.isOpen && !this.isMinimized) {
+            paneStack.open(this.overlayNode, this.overlayPanelNode);
+        } else {
+            paneStack.close(this.overlayNode);
+        }
+    }
+
+    willDestroy() {
+        super.willDestroy(...arguments);
+        if (this.isPane) paneStack.close(this.overlayNode);
+    }
+
     @action setupComponent(element) {
         this.overlayNode = element;
 
@@ -66,6 +87,7 @@ export default class OverlayComponent extends Component {
 
     @action toggle() {
         this.isOpen = !this.isOpen;
+        this.#syncPane();
 
         if (this.isOpen) {
             if (typeof this.args.onOpen === 'function') {
@@ -84,6 +106,7 @@ export default class OverlayComponent extends Component {
 
     @action open() {
         this.isOpen = true;
+        this.#syncPane();
 
         if (typeof this.args.onOpen === 'function') {
             this.args.onOpen(this.context);
@@ -92,6 +115,7 @@ export default class OverlayComponent extends Component {
 
     @action close() {
         this.isOpen = false;
+        this.#syncPane();
 
         if (typeof this.args.onClose === 'function') {
             this.args.onClose(this.context);
@@ -103,6 +127,7 @@ export default class OverlayComponent extends Component {
 
         this.isMinimized = false;
         overlayPanelNode.style.removeProperty('transform');
+        this.#syncPane();
     }
 
     @action minimize() {
@@ -136,6 +161,7 @@ export default class OverlayComponent extends Component {
 
         this.isMaximized = false;
         this.isMinimized = true;
+        this.#syncPane();
     }
 
     @action undoMaximize() {

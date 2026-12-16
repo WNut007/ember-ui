@@ -11,6 +11,7 @@ import { getResourceDescriptor, resolveResourceKey, readDescriptor } from '../..
 import { resourceTitle, resourceIdentifier, resourceImage } from '../../../utils/resource-identity';
 import { firstField } from '../../../utils/active-row';
 import lookupResourceView, { mergeHeaderButtons } from '../../../utils/resource-view';
+import paneStack from '../../../utils/pane-stack';
 
 export default class LayoutResourcePanelComponent extends Component {
     /**
@@ -124,6 +125,25 @@ export default class LayoutResourcePanelComponent extends Component {
 
     get width() {
         return this.args.width ?? '600px';
+    }
+
+    /** Opened on top of another record pane (order, then its driver): "←" goes back to that one. */
+    get hasPaneBelow() {
+        return Boolean(paneStack.below(this.bodyNode?.closest('.next-content-overlay')));
+    }
+
+    get canGoBack() {
+        return Boolean(this.args.onBack) || this.hasPaneBelow;
+    }
+
+    get backLabel() {
+        if (this.args.onBack) return this.args.backLabel;
+        return paneStack.titleBelow(this.bodyNode?.closest('.next-content-overlay'));
+    }
+
+    /** Back inside the pane's own history, or close this pane (its unsaved-changes guard asks) to show the one under it. */
+    @action goBack() {
+        return this.args.onBack ? this.args.onBack() : this.onPressCancel();
     }
 
     get isResizable() {

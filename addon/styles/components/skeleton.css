@@ -467,3 +467,73 @@
 .ui-skeleton-form {
     animation: sk-in 0.2s 0.15s both;
 }
+
+/* ── Side pane (Skeleton::Pane): same header, section and field spacing as the pane it stands for ── */
+.ui-skeleton-pane {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    overflow: hidden;
+    background-color: var(--surface);
+    animation: sk-in 0.2s 0.15s both;
+}
+
+.ui-skeleton-pane-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.ui-skeleton-pane-title {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ui-skeleton-pane-tabs {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: 43px;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.ui-skeleton-pane-section {
+    border-bottom: 1px solid var(--border);
+}
+
+.ui-skeleton-pane-section-head {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.ui-skeleton-pane-fields {
+    display: grid;
+    gap: 18px;
+    padding: 16px;
+}
+
+.ui-skeleton-pane-field {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+}
+
+.ui-skeleton-pane-fields.is-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+}
+
+.ui-skeleton-pane-fields.is-form .ui-skeleton-pane-field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+}

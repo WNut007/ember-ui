@@ -50,6 +50,9 @@ export default class ResourceContextPanelService extends Service {
     /** True between a row click (beginSwap) and the drawer it asked for: the drawer body shows a skeleton. */
     @tracked isSwapping = false;
 
+    /** The drawer that is loading is a form (the edit button of a details drawer): its skeleton has fields. */
+    isSwappingToForm = false;
+
     /** A row that opens a route instead of a drawer: the route change ends the wait (bound on the first swap). */
     #onRouteChange = null;
 
@@ -57,8 +60,12 @@ export default class ResourceContextPanelService extends Service {
         if (this.#onRouteChange) return;
         this.#onRouteChange = () => {
             if (this.#pending) {
+                const { key } = this.#pending;
                 this.#pending = null;
                 this.isSwapping = false;
+                // the clicked record opened as a page of the list: its pane takes the place of the drawer
+                const drawer = this.#baseDrawer();
+                if (key && drawer && this.router?.currentURL?.split(/[?#]/)[0].split('/').includes(key)) this.close(drawer.id);
             }
         };
         this.router?.on?.('routeDidChange', this.#onRouteChange);
@@ -84,6 +91,7 @@ export default class ResourceContextPanelService extends Service {
             return;
         }
         this.#listenForRouteChange();
+        this.isSwappingToForm = key === null || key === undefined;
         const started = Date.now();
         this.#pending = { key: key === null || key === undefined ? null : String(key), started, fromRow: true };
         this.isSwapping = true;

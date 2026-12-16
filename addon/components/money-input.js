@@ -104,7 +104,9 @@ export default class MoneyInputComponent extends Component {
 
     @action getCurrencyFormatOptions(currency) {
         /* istanbul ignore next -- every entry in get-currency.js declares a symbol */
-        const currencySymbol = isNone(currency.symbol) ? '$' : currency.symbol;
+        const symbol = isNone(currency.symbol) ? '$' : currency.symbol;
+        // the currency box in front of the field already shows the symbol
+        const currencySymbol = this.args.canSelectCurrency ? '' : symbol;
         /* istanbul ignore next -- every entry in get-currency.js declares a precision */
         const decimalPlaces = isNone(currency.precision) ? 2 : currency.precision;
         /* istanbul ignore next -- every entry in get-currency.js declares a thousandSeparator */

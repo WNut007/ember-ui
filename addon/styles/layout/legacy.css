@@ -233,8 +233,23 @@ body[data-theme='dark'] .overlay-panel-section-title {
     @apply absolute px-2 py-1 mb-1 text-xs font-semibold text-center text-white transition-all duration-200 scale-0 bg-gray-800 rounded shadow-md opacity-0;
 }
 
-.click-to-copy:hover > .click-to-copy--tooltip {
+.click-to-copy > .click-to-copy--value:hover + .click-to-copy--tooltip {
     @apply scale-100 opacity-100;
+}
+
+/* in a table: only over the ID itself (not the empty rest of the cell), beside it on its own row */
+.next-table-wrapper td .click-to-copy {
+    width: fit-content;
+    max-width: 100%;
+}
+
+.next-table-wrapper td .click-to-copy > .click-to-copy--tooltip {
+    --tw-translate-x: 0;
+    --tw-translate-y: -50%;
+    top: 50%;
+    bottom: auto;
+    left: calc(100% + 6px);
+    margin: 0;
 }
 
 .console-main-content {

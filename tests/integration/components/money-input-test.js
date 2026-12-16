@@ -212,7 +212,8 @@ module('Integration | Component | money-input', function (hooks) {
             await render(hbs`<MoneyInput @currency="USD" @value={{1500}} @canSelectCurrency={{true}} />`);
             await selectChoose('.ember-power-select-trigger', 'JPY');
 
-            assert.dom(input()).hasValue(/\u00a5/, 'the field is reformatted for the new currency');
+            assert.dom('.ui-money-input').includesText('\u00a5', 'the currency box shows the new currency');
+            assert.false(/[$\u00a5]/.test(input().value), 'the symbol is not repeated in the amount');
         });
     });
 

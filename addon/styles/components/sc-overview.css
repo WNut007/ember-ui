@@ -401,7 +401,7 @@
 }
 
 .sc-ov-table th {
-    padding: 6px 8px;
+    padding: 5px 8px;
     border-bottom: 1px solid var(--border);
     color: var(--text-dim);
     font-size: 13px;
@@ -411,7 +411,7 @@
 }
 
 .sc-ov-table td {
-    padding: 8px;
+    padding: 7px 8px;
     border-bottom: 1px solid var(--border);
     vertical-align: middle;
 }

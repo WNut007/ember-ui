@@ -69,6 +69,7 @@ export default class ResourceContextPanelComponent extends Component {
                 ...overlay,
                 // round 2 L: skeleton while a row click loads the next record; "←" after in-drawer navigation
                 isLoading: isDrawer && panel.isSwapping,
+                isForm: panel.isSwappingToForm,
                 canGoBack: isDrawer && Boolean(previous),
                 backLabel: isDrawer && previous ? this.titleOf(previous) : null,
                 resource,

@@ -910,8 +910,10 @@ body[data-theme] .ui-input-info-block .ui-input-info-block-yield-container {
     align-items: center;
     gap: 12px;
 }
-body[data-theme] .ui-input-info-block .ui-input-info-block-text {
-    color: var(--text);
+body[data-theme] .ui-input-info-block .ui-input-info-block-text,
+body[data-theme] .ui-input-info-block .ui-input-info-block-text > span {
+    color: var(--text-dim);
+    font-size: 12px;
 }
 body[data-theme] .ui-input-info-block .ui-input-info-block-yield-container .btn-wrapper > .btn,
 body[data-theme] .ui-input-info-block .ui-input-info-block-yield-container .btn-wrapper > button.btn,
@@ -1165,4 +1167,198 @@ body[data-theme] .next-content-panel > .next-content-panel-header .next-content-
 body[data-theme] .next-content-panel > .next-content-panel-header .panel-title {
     font-size: 14px;
     font-weight: 600;
+}
+
+/* ── Side pane beside its page (ShipCode OMS order pane: .fla / .flt) ─────────────────────────────────────────────
+   The pane starts on the top line of the page's card and ends on its bottom line, flush with the window's right edge.
+   --sc-main-top / --sc-main-left = where the page area starts (the console shell sets them). */
+body[data-theme] main.next-view-container {
+    --sc-pane-gap: var(--sc-card-gap);
+}
+
+@media (min-width: 801px) {
+    body[data-theme] main.next-view-container .next-content-overlay.full-height.no-backdrop.next-content-overlay-pos-right,
+    body[data-theme] main.next-view-container > .sc-pane-loading {
+        top: calc(var(--sc-main-top, 57px) + var(--sc-pane-gap));
+        bottom: var(--sc-pane-gap);
+    }
+
+    body[data-theme] main.next-view-container .next-content-overlay.full-height.no-backdrop.next-content-overlay-pos-right > .next-content-overlay-panel-container {
+        border: 1px solid var(--border);
+        border-right: 0;
+    }
+}
+
+/* a pane opened on top of another hides it (after its own slide-in); one that replaces a skeleton is simply there */
+body .next-content-overlay[data-covered] {
+    visibility: hidden;
+    transition: visibility 0s 0.3s;
+}
+
+body .next-content-overlay[data-instant],
+body .next-content-overlay[data-instant] > .next-content-overlay-panel-container,
+body .next-content-overlay[data-instant] > .next-content-overlay-panel-container > .next-content-overlay-panel {
+    transition: none;
+}
+
+/* compact pane header: title + one sub line (OMS .flt-head: 10px 16px, 15px title, 12px sub line) */
+body[data-theme] .next-content-overlay .sc-drawer-header {
+    align-items: center;
+    padding: 10px 10px 10px 16px;
+}
+
+body[data-theme] .next-content-overlay .sc-drawer-header-tile {
+    width: 40px;
+    height: 40px;
+}
+
+body[data-theme] .next-content-overlay .sc-drawer-header-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding-top: 0;
+}
+
+body[data-theme] .next-content-overlay .sc-drawer-header-title {
+    font-size: 15px;
+    line-height: 1.25;
+}
+
+body[data-theme] .next-content-overlay .sc-drawer-header-meta {
+    gap: 2px 12px;
+    font-size: 12px;
+}
+
+/* ── List beside a pane: the list makes room, so its search box, toolbar and columns stay in view ─────────────────── */
+@media (min-width: 1180px) {
+    html.sc-pane-open
+        body[data-theme]
+        main.next-view-container:has(> .next-view-section > .next-view-section-container > .next-view-section-body > :is(.next-table-wrapper, .card-grid-container))
+        > .next-view-section,
+    html.sc-pane-open
+        body[data-theme]
+        main.next-view-container:has(
+            > .next-view-section > .next-view-section-container > .fleetops-layout-pane:not(.is-hidden) > .next-view-section-body > :is(.next-table-wrapper, .card-grid-container)
+        )
+        > .next-view-section {
+        margin-right: calc(var(--sc-pane-w, 600px) + var(--sc-pane-gap) - var(--sc-page-x));
+    }
+
+    /* the list keeps at least 400px, however wide the pane is dragged */
+    html.sc-pane-open
+        body[data-theme]
+        main.next-view-container:has(.next-view-section-body > :is(.next-table-wrapper, .card-grid-container))
+        .next-content-overlay.full-height.no-backdrop
+        .next-content-overlay-panel {
+        max-width: calc(100vw - var(--sc-main-left, 0px) - 444px);
+    }
+
+    /* toolbar: title and buttons first, the search box fills the line after them */
+    html.sc-pane-open body[data-theme] main.next-view-container .next-view-section-container .next-view-section-subheader:has(.sc-search-input) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 4px;
+    }
+
+    html.sc-pane-open body[data-theme] main.next-view-container .next-view-section-subheader:has(.sc-search-input) > .next-view-section-subheader-left {
+        flex: 1 1 auto;
+    }
+
+    html.sc-pane-open body[data-theme] main.next-view-container .next-view-section-subheader:has(.sc-search-input) > .next-view-section-subheader-actions {
+        display: contents;
+    }
+
+    html.sc-pane-open body[data-theme] main.next-view-container .next-view-section-subheader > .next-view-section-subheader-actions > * {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    html.sc-pane-open body[data-theme] main.next-view-container .next-view-section-subheader > .next-view-section-subheader-actions > .sc-search-input {
+        order: 1;
+        flex: 1 1 300px;
+    }
+
+    html.sc-pane-open body[data-theme] main.next-view-container .next-view-section-subheader .sc-search-input input.sc-search-input-field.form-input {
+        flex: 1 1 auto;
+    }
+}
+
+/* ── Scrollbars only where the content is really longer than its box ──────────────────────────────────────────────── */
+body[data-theme] .overflow-y-scroll,
+body[data-theme] .next-content-overlay-panel-body {
+    overflow-y: auto;
+}
+
+body[data-theme] .next-view-section-body:is(.overflow-y-scroll, .overflow-y-scroll-i, .scrollable) {
+    overflow-y: auto !important;
+}
+
+/* ── Pane sections, as a QMS .panel: head 12px 16px with a line under it, body 16px, 14px x 16px between fields ───── */
+body[data-theme] .next-content-overlay .next-content-panel-wrapper .next-content-panel-container .next-content-panel > .next-content-panel-header {
+    min-height: 45px;
+    padding: 0 16px;
+}
+
+body[data-theme] .next-content-overlay .next-content-panel-body-wrapper > :last-child,
+body[data-theme] .next-content-overlay .next-content-panel-body-wrapper > :last-child > :last-child {
+    margin-bottom: 0;
+}
+
+body[data-theme] .next-content-overlay .next-content-panel-container.is-open > .next-content-panel > .next-content-panel-header {
+    border-bottom: 1px solid var(--border);
+}
+
+body[data-theme] .next-content-overlay .next-content-panel-body-wrapper .grid.gap-2:has(> .input-group),
+body[data-theme] .next-content-overlay .next-content-panel-body-wrapper .grid.gap-3:has(> .input-group),
+body[data-theme] .next-content-overlay .next-content-panel-body-wrapper .grid.gap-4:has(> .input-group) {
+    gap: 14px 16px;
+}
+
+/* currency box in front of an amount: as high as the field, the symbol in the middle */
+body[data-theme] .ui-money-input > div > span:first-child:not(:only-child) {
+    flex: none;
+    justify-content: center;
+    min-width: 38px;
+    height: var(--control-h);
+    padding: 0;
+    border: 1px solid var(--border-bright);
+    border-right: 0;
+    border-radius: var(--radius) 0 0 var(--radius);
+    background: var(--surface-2);
+    color: var(--text-dim);
+    box-shadow: none;
+}
+
+body[data-theme] .ui-money-input > div > span:first-child .ember-basic-dropdown-trigger,
+body[data-theme] .ui-money-input > div > span:first-child .ember-power-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 36px;
+    height: 100%;
+    min-height: 0;
+    padding: 0 !important;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* the selected row's fixed cells stay opaque: the columns scroll under them */
+body[data-theme] .next-table-wrapper table tbody tr.is-open > td.is-sticky,
+body[data-theme] .next-table-wrapper table tbody tr.is-open:hover > td.is-sticky {
+    background: linear-gradient(var(--accent-bg-subtle), var(--accent-bg-subtle)), var(--surface) !important;
+}
+
+/* live map: its toolbar (view switch, search) ends where the pane starts */
+@media (min-width: 1180px) {
+    html.sc-pane-open body[data-theme] .next-map-container-topbar.sc-ops-toolbar.next-topbar-map {
+        padding-right: calc(var(--sc-pane-w, 600px) + 2px);
+    }
+}
+
+/* the copy tooltip stands beside the ID: its cell may not cut it off while it shows */
+body[data-theme] .next-table-wrapper table tbody td:has(.click-to-copy--value:hover) {
+    overflow: visible;
+    z-index: 5;
 }

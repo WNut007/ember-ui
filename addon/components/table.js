@@ -106,7 +106,8 @@ export default class TableComponent extends Component {
     }
 
     isRowOpen = (row) => {
-        if (!this.primaryRowAction) return false;
+        // lists whose ID cell is a plain link (column.onClick) have no row action, but their pane marks the row too
+        if (!this.primaryRowAction && !this.visibleColumns?.some((column) => typeof column?.onClick === 'function')) return false;
         const key = rowKey(row);
         return key !== null && this.openKeys.has(String(key));
     };

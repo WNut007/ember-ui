@@ -39,9 +39,7 @@
         data-drawer-rev={{overlay._rev}}
     >
         {{#if overlay.isLoading}}
-            <div class="resource-context-panel-skeleton" data-test-drawer-skeleton>
-                <Skeleton::Form />
-            </div>
+            <Skeleton::Pane @form={{overlay.isForm}} data-test-drawer-skeleton />
         {{else}}
         {{#each (array overlay._rev) key="@identity"}}
         {{#if overlay.computedTabs}}
