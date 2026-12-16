@@ -129,7 +129,8 @@ export default class TableCellDropdownComponent extends Component {
             position: 'fixed',
             marginTop: '0px',
             left: triggerRect.left - contentWidth - 3,
-            top: triggerRect.top,
+            // Level with the trigger; on a row near the bottom edge, as far up as the menu needs to fit the window
+            top: Math.max(0, Math.min(triggerRect.top, window.innerHeight - (contentRect?.height ?? 0) - 8)),
         };
 
         return { style };

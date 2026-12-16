@@ -201,6 +201,18 @@ module('Integration | Component | table/cell/dropdown', function (hooks) {
             assert.strictEqual(content.style.left, `${triggerRect.left - contentWidth - 3}px`, 'the menu is offset to the left of the trigger');
             assert.strictEqual(content.style.top, `${triggerRect.top}px`);
         });
+
+        test('a menu that does not fit below its row moves up', async function (assert) {
+            this.set('column', { actions: Array.from({ length: 80 }, (_, i) => ({ label: `Action ${i}`, fn: () => {} })) });
+
+            await render(IN_CELL);
+            await click(trigger());
+
+            const content = find('.ember-basic-dropdown-content');
+            assert.true(content.getBoundingClientRect().height > window.innerHeight, 'the menu is taller than the window');
+            assert.true(trigger().getBoundingClientRect().top > 0);
+            assert.strictEqual(content.style.top, '0px', 'it goes up as far as it can, never above the window');
+        });
     });
 
     module('render in place', function () {
