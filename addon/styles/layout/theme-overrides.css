@@ -411,9 +411,11 @@ body[data-theme] .sc-row-actions-btn:disabled {
    Text cells: one line, sensible min width, ellipsis (full text as a tooltip only when cut, sc-tooltip.js).
    Empty cells "—" muted. Dates tabular. Related object cells: name + a 12px muted second line, no pill chips. */
 /* third-party boxes that bring their own 3px corner: the toast and the phone country list */
-body .c-notification,
+body .ember-cli-notifications-notification__container .c-notification,
 body .iti .iti__dropdown-content,
-body .iti--container .iti__dropdown-content {
+body .iti--container .iti__dropdown-content,
+body .iti .iti__dropdown-content .iti__search-input,
+body .iti--container .iti__dropdown-content .iti__search-input {
     border-radius: var(--radius);
 }
 
