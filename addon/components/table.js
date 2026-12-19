@@ -1,5 +1,5 @@
 import Component from '@glimmer/component';
-import { tracked } from '@glimmer/tracking';
+import { tracked, cached } from '@glimmer/tracking';
 import { action, set } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { isArray } from '@ember/array';
@@ -8,7 +8,9 @@ import { registerDestructor } from '@ember/destroyable';
 import { filter, alias } from '@ember/object/computed';
 import { getOwner } from '@ember/application';
 import DelayedFlag from '../utils/delayed-flag';
-import { primaryRowAction, openRowKeys, rowKey, closeOpenEditForm, neighbourRow } from '../utils/row-drawer';
+import openingRecord from '../utils/opening-record';
+import pendingWork from '../utils/pending-work';
+import { primaryColumn, primaryRowAction, openRowKeys, rowKey, closeOpenEditForm, neighbourRow } from '../utils/row-drawer';
 
 // Removes every occurrence of the given items from `list`, in place.
 // Native equivalent of Ember's `removeObject(s)` array prototype extension,
@@ -48,7 +50,10 @@ export default class TableComponent extends Component {
         // Initialize sort columns from args if provided
         this.initializeSortColumns();
         this.setupRowDrawer();
-        registerDestructor(this, () => this.reloading.destroy());
+        registerDestructor(this, () => {
+            this.reloading.destroy();
+            pendingWork.set(this, false);
+        });
     }
 
     /**
@@ -60,6 +65,12 @@ export default class TableComponent extends Component {
 
     @action trackLoading() {
         this.reloading.set(this.args.isLoading);
+        this.trackPage();
+    }
+
+    /** The list of a page (`@isPage`): its loads show in the top bar, unless it loads out of sight. */
+    trackPage() {
+        if (this.args.isPage) pendingWork.set(this, Boolean(this.args.isLoading) && this.tableNode?.offsetParent !== null);
     }
 
     get showSkeleton() {
@@ -86,10 +97,18 @@ export default class TableComponent extends Component {
             if (!this.isDestroying && !this.isDestroyed) this.currentUrl = window.location.pathname;
         };
         router?.on?.('routeDidChange', onRoute);
+        // the clicked row stays marked until its route is there (utils/opening-record); each table has its own pair of
+        // listeners, as the router keeps a shared one only once and the first table to go would take it away
+        const willOpen = (transition) => openingRecord.routeWillChange(transition);
+        const didOpen = () => openingRecord.routeDidChange();
+        router?.on?.('routeWillChange', willOpen);
+        router?.on?.('routeDidChange', didOpen);
         this.onRowDrawerKey = this.onRowDrawerKey.bind(this);
         document.addEventListener('keydown', this.onRowDrawerKey);
         registerDestructor(this, () => {
             router?.off?.('routeDidChange', onRoute);
+            router?.off?.('routeWillChange', willOpen);
+            router?.off?.('routeDidChange', didOpen);
             document.removeEventListener('keydown', this.onRowDrawerKey);
         });
     }
@@ -118,6 +137,9 @@ export default class TableComponent extends Component {
         return this.rows.find((row) => keys.has(String(rowKey(row)))) ?? null;
     }
 
+    /** The row clicked last; a click on another one while the first is painting takes over. */
+    clickedRow = null;
+
     @action async openRowDrawer(row) {
         const open = this.primaryRowAction;
         if (!open || !row) return;
@@ -125,6 +147,11 @@ export default class TableComponent extends Component {
         const panel = this.lookupService('resource-context-panel');
         // an open edit form closes through its own Cancel first (its unsaved-changes guard asks)
         if ((this.openRow || panel?.overlays?.length) && !(await closeOpenEditForm(document))) return;
+        openingRecord.mark(row);
+        // opening a pane keeps the browser busy for a moment: let it paint the marked row first (two frames)
+        this.clickedRow = row;
+        await new Promise((resolve) => later(resolve, 32));
+        if (this.isDestroying || this.clickedRow !== row) return;
         // round 2 L: the open drawer is reused — skeleton now, the clicked record when it arrives; a late answer
         // for an earlier click is dropped
         if (typeof panel?.beginSwap === 'function') {
@@ -136,7 +163,19 @@ export default class TableComponent extends Component {
                 if (key !== null && rowKeys.has(String(key))) await panel.close(overlay.id);
             }
         }
-        open(row);
+        openingRecord.start(row, open(row));
+    }
+
+    /** The column whose cell is the record's link: the spinner of a row that is opening stands before it. */
+    @cached get linkColumn() {
+        return primaryColumn(this.visibleColumns) ?? this.visibleColumns?.find((column) => typeof column?.onClick === 'function') ?? null;
+    }
+
+    isRowOpening = (row) => openingRecord.isOpening(row);
+
+    /** The record's own link was clicked: its cell opens the record, the row only marks itself. */
+    @action markOpening(row) {
+        openingRecord.start(row);
     }
 
     onRowDrawerKey(event) {
@@ -259,6 +298,7 @@ export default class TableComponent extends Component {
         this.tableContext.node = tableNode;
         this.tableContext.table = this;
         this.observeTableSize(tableNode);
+        this.trackPage();
 
         // Delay sticky offset calculation to ensure DOM is fully rendered
         later(

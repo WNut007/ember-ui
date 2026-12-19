@@ -26,15 +26,26 @@ export default class LayoutResourceTabularComponent extends Component {
     /** The list's own route is fetching another page (page, search, sort or filter changed). */
     @tracked isReloading = false;
 
+    /** The refresh button was pressed and the list is not back yet. */
+    @tracked isRefreshing = false;
+    #refreshTransition = null;
+
     constructor() {
         super(...arguments);
         // inside an engine the app's router is hostRouter
         const router = this.hostRouter ?? this.router;
         const willChange = (transition) => {
             if (isListReload(transition, this.args.controller)) this.isReloading = true;
+            if (!this.isRefreshing) return;
+            this.#refreshTransition = transition;
+            // an aborted or failed change never reaches routeDidChange
+            transition?.finally?.(() => {
+                if (this.#refreshTransition === transition) this.#refreshed();
+            });
         };
         const didChange = () => {
             if (this.isReloading) this.isReloading = false;
+            if (this.isRefreshing) this.#refreshed();
         };
         router?.on?.('routeWillChange', willChange);
         router?.on?.('routeDidChange', didChange);
@@ -46,7 +57,23 @@ export default class LayoutResourceTabularComponent extends Component {
 
     /** A list that fetches outside its route says so with `@isLoading`. */
     get isLoading() {
-        return Boolean(this.args.isLoading || this.isReloading);
+        return Boolean(this.args.isLoading || this.isReloading || this.isRefreshing);
+    }
+
+    #refreshed() {
+        this.#refreshTransition = null;
+        if (!this.isDestroying && !this.isDestroyed) this.isRefreshing = false;
+    }
+
+    /** Runs a refresh handler; over with the route change it starts, or with its own answer when it starts none. */
+    @action async refresh(handler, ...args) {
+        if (this.isRefreshing) return;
+        this.isRefreshing = true;
+        try {
+            return await handler(...args);
+        } finally {
+            if (!this.#refreshTransition) this.#refreshed();
+        }
     }
 
     /**

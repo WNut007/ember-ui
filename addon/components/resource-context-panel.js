@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { dasherize } from '@ember/string';
+import openingRecord from '../utils/opening-record';
 import isModel from '@fleetbase/ember-core/utils/is-model';
 import getModelName from '@fleetbase/ember-core/utils/get-model-name';
 
@@ -70,6 +71,7 @@ export default class ResourceContextPanelComponent extends Component {
                 // round 2 L: skeleton while a row click loads the next record; "←" after in-drawer navigation
                 isLoading: isDrawer && panel.isSwapping,
                 isForm: panel.isSwappingToForm,
+                opening: isDrawer && panel.isSwapping && !panel.isSwappingToForm ? openingRecord.record : null,
                 canGoBack: isDrawer && Boolean(previous),
                 backLabel: isDrawer && previous ? this.titleOf(previous) : null,
                 resource,
@@ -119,7 +121,8 @@ export default class ResourceContextPanelComponent extends Component {
 
     /** What the "←" button names: the previous drawer's title or record name. */
     titleOf(overlay) {
-        const resource = this.findResource(overlay) ?? Object.values(overlay).find((value) => value && typeof value === 'object' && !Array.isArray(value) && (value.name || value.displayName));
+        const resource =
+            this.findResource(overlay) ?? Object.values(overlay).find((value) => value && typeof value === 'object' && !Array.isArray(value) && (value.name || value.displayName));
         return overlay.title ?? resource?.name ?? resource?.displayName ?? resource?.public_id ?? null;
     }
 

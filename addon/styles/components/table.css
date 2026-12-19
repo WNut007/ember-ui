@@ -121,6 +121,48 @@ th.sc-cell-number .th-inner-wrapper {
     padding-right: 0;
 }
 
+/* The row whose record is opening: selected, a product-colour bar, and a spinner before the record number. The number
+   moves over without changing the cell, so no column shifts. */
+body[data-theme] .next-table-wrapper table tbody tr.is-opening > td,
+body[data-theme] .next-table-wrapper table tbody tr.is-opening[aria-busy] > td.is-sticky,
+body[data-theme] .next-table-wrapper table tbody tr.is-opening:hover > td,
+body[data-theme] .next-table-wrapper table tbody tr.is-opening[aria-busy]:hover > td.is-sticky {
+    background: linear-gradient(var(--accent-bg), var(--accent-bg)), var(--surface) !important;
+}
+
+body[data-theme] .next-table-wrapper table tbody tr.is-opening > td:first-child {
+    box-shadow: inset 3px 0 0 var(--product) !important; /* a pinned column at rest has `none !important` */
+}
+
+.next-table-wrapper table tbody tr.is-opening > td.sc-cell-link:not(.is-sticky) {
+    position: relative;
+}
+
+.next-table-wrapper table tbody tr.is-opening > td.sc-cell-link > * {
+    position: relative;
+    left: 12px; /* the cell's right padding, so the end of the number is not cut; works on an inline link too, unlike a transform */
+}
+
+.next-table-wrapper table tbody tr.is-opening > td.sc-cell-link::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 7px);
+    left: 5px;
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--accent-bg);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: sc-spin 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .next-table-wrapper table tbody tr.is-opening > td.sc-cell-link::before {
+        animation: none;
+    }
+}
+
 /* Skeleton rows while a page loads: grey bars in the table's own columns, faded in after 150ms so a fast load never
    flickers; the header row and the toolbar stay. */
 @keyframes sk-in {
@@ -151,7 +193,7 @@ tbody.sc-skeleton-rows.is-reload {
 }
 
 .next-table-wrapper table tbody.sc-skeleton-rows tr > td {
-    padding: 13px 12px;
+    padding: 12px;
     background-color: var(--surface);
 }
 
@@ -160,8 +202,9 @@ tbody.sc-skeleton-rows.is-reload {
     display: block;
     width: 70%;
     max-width: 140px;
-    height: 10px;
+    height: 12px;
     overflow: hidden;
+    border-radius: var(--radius);
     background: var(--sk-base);
 }
 
@@ -170,7 +213,7 @@ tbody.sc-skeleton-rows.is-reload {
     position: absolute;
     inset: 0;
     background: linear-gradient(90deg, transparent, var(--sk-hi), transparent);
-    animation: sk-shimmer 1.3s ease-in-out infinite;
+    animation: sk-shimmer 1s ease-in-out infinite;
 }
 
 tr:nth-child(even) > td > .sc-skeleton-bar {

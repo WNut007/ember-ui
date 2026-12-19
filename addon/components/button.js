@@ -27,10 +27,22 @@ export default class ButtonComponent extends Component {
      *
      * @var {Boolean}
      */
-    @computed('args.{disabled,isLoading}') get isDisabled() {
+    @computed('args.{disabled,isLoading}', 'isBusy') get isDisabled() {
         const { isLoading, disabled } = this.args;
 
-        return Boolean(disabled || isLoading);
+        return Boolean(disabled || (isLoading && !this.isBusy));
+    }
+
+    /**
+     * A refresh button while its list reloads: the icon gives way to the spinner, the label stays and nothing turns
+     * grey. Clicks wait until it is done. `@isBusy` for a button without the refresh icon.
+     *
+     * @var {Boolean}
+     */
+    @computed('args.{icon,isBusy,isLoading}') get isBusy() {
+        const { icon, isBusy, isLoading } = this.args;
+
+        return Boolean(isBusy || (isLoading && icon === 'refresh'));
     }
 
     /**
@@ -88,10 +100,10 @@ export default class ButtonComponent extends Component {
      *
      * @var {Boolean}
      */
-    @computed('args.{icon,isLoading}') get showIcon() {
+    @computed('args.{icon,isLoading}', 'isBusy') get showIcon() {
         const { icon, isLoading } = this.args;
 
-        return icon && !isLoading;
+        return icon && !isLoading && !this.isBusy;
     }
 
     /**
@@ -119,6 +131,10 @@ export default class ButtonComponent extends Component {
         /* istanbul ignore if -- button.hbs sets disabled={{this.isDisabled}} on the button, so a
            disabled one cannot be clicked */
         if (this.isDisabled) {
+            return;
+        }
+
+        if (this.isBusy) {
             return;
         }
 

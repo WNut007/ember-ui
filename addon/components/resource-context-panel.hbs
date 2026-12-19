@@ -3,6 +3,7 @@
 {{#each this.computedOverlays key="id" as |overlay|}}
     <Layout::Resource::Panel
         @resource={{overlay.model}}
+        @opening={{overlay.opening}}
         @headerTitle={{overlay.title}}
         @headerComponent={{if
             overlay.header
@@ -39,7 +40,7 @@
         data-drawer-rev={{overlay._rev}}
     >
         {{#if overlay.isLoading}}
-            <Skeleton::Pane @form={{overlay.isForm}} data-test-drawer-skeleton />
+            <Skeleton::Pane @form={{overlay.isForm}} @header={{not overlay.opening}} data-test-drawer-skeleton />
         {{else}}
         {{#each (array overlay._rev) key="@identity"}}
         {{#if overlay.computedTabs}}

@@ -1,7 +1,13 @@
 {{! The pager under a table (QMS .pager): how many records in all, then the page and its two steps. A step that leads
-    nowhere is not shown. }}
+    nowhere is not shown. @isReloading: another page is loading, said where the count stands. }}
 <div class="pager fleetbase-pagination" data-test-pagination ...attributes>
-    <span data-test-pagination-total>{{this.totalText}}</span>
+    {{#if @isReloading}}
+        <span class="pager-loading {{unless this.total 'is-first'}}" role="status" data-test-pagination-loading>
+            <span class="sc-spinner" aria-hidden="true"></span>{{t "ember-ui.components.pagination.loading"}}
+        </span>
+    {{else}}
+        <span data-test-pagination-total>{{this.totalText}}</span>
+    {{/if}}
     <span class="spacer"></span>
     {{#if this.hasPrevious}}
         <Button @size="xs" @text={{t "ember-ui.components.pagination.previous"}} @onClick={{this.previous}} @disabled={{@isLoading}} data-test-pagination-previous />

@@ -75,7 +75,12 @@
         <Button
             @type={{actionButton.type}}
             @text={{or actionButton.text actionButton.label}}
-            @onClick={{if actionButton.perform (perform actionButton.perform) (or actionButton.onClick actionButton.fn)}}
+            @onClick={{if
+                actionButton.perform
+                (perform actionButton.perform)
+                (if (this.isRefresh actionButton) (fn this.refresh actionButton) (or actionButton.onClick actionButton.fn))
+            }}
+            @isBusy={{and @isRefreshing (this.isRefresh actionButton)}}
             @size={{actionButton.size}}
             @buttonType={{actionButton.buttonType}}
             @disabled={{actionButton.disabled}}

@@ -27,7 +27,7 @@
                             <td class="tfoot-column {{if @pagination 'next-pagination-column'}}" colspan={{add this.visibleColumns.length 1}}>
                                 <div class="tfoot-wrapper">
                                     {{#if @pagination}}
-                                        <Pagination @meta={{@paginationMeta}} @count={{this.rows.length}} @currentPage={{@page}} @onPageChange={{@onPageChange}} @isLoading={{@isLoading}} />
+                                        <Pagination @meta={{@paginationMeta}} @count={{this.rows.length}} @currentPage={{@page}} @onPageChange={{@onPageChange}} @isLoading={{@isLoading}} @isReloading={{this.showSkeleton}} />
                                     {{/if}}
                                 </div>
                             </td>
@@ -67,14 +67,14 @@
                     them then costs nothing to draw again. }}
                 <Table::Body hidden={{this.showSkeleton}} @selectable={{@selectable}} @rows={{this.rows}} @columns={{this.visibleColumns}} @canExpand={{@canExpand}} @onRowClick={{@onRowClick}}>
                     {{#each this.rows as |row|}}
-                        <Table::Row @selected={{get row "checked"}} @onRowClick={{@onRowClick}} @onOpen={{if this.primaryRowAction this.openRowDrawer}} @isOpen={{this.isRowOpen row}} @row={{row}}>
+                        <Table::Row @selected={{get row "checked"}} @onRowClick={{@onRowClick}} @onOpen={{if this.primaryRowAction this.openRowDrawer}} @isOpen={{this.isRowOpen row}} @isOpening={{this.isRowOpening row}} @onLink={{this.markOpening}} @row={{row}}>
                             {{#if @selectable}}
                                 <Table::Td @sticky={{@checkboxSticky}} class="sc-select-cell" data-no-row-click>
                                     <Table::Cell::Checkbox @row={{row}} @value={{get row "checked"}} />
                                 </Table::Td>
                             {{/if}}
                             {{#each this.visibleColumns as |column|}}
-                                <Table::Td @column={{column}} @row={{row}} @value={{get row column.valuePath}} />
+                                <Table::Td @column={{column}} @row={{row}} @value={{get row column.valuePath}} @isLink={{eq column this.linkColumn}} />
                             {{/each}}
                         </Table::Row>
                     {{/each}}
@@ -100,7 +100,7 @@
                         <td class="tfoot-column {{if @pagination 'next-pagination-column'}}" colspan={{add this.visibleColumns.length 1}}>
                             <div class="tfoot-wrapper">
                                 {{#if @pagination}}
-                                    <Pagination @meta={{@paginationMeta}} @count={{this.rows.length}} @currentPage={{@page}} @onPageChange={{@onPageChange}} @isLoading={{@isLoading}} />
+                                    <Pagination @meta={{@paginationMeta}} @count={{this.rows.length}} @currentPage={{@page}} @onPageChange={{@onPageChange}} @isLoading={{@isLoading}} @isReloading={{this.showSkeleton}} />
                                 {{/if}}
                             </div>
                         </td>
@@ -111,7 +111,7 @@
     </table>
     {{#if (and @pagination (not @useTfootPagination))}}
         <div class="floating-pagination">
-            <Pagination @meta={{@paginationMeta}} @count={{this.rows.length}} @currentPage={{@page}} @onPageChange={{@onPageChange}} @isLoading={{@isLoading}} />
+            <Pagination @meta={{@paginationMeta}} @count={{this.rows.length}} @currentPage={{@page}} @onPageChange={{@onPageChange}} @isLoading={{@isLoading}} @isReloading={{this.showSkeleton}} />
         </div>
     {{/if}}
 </div>

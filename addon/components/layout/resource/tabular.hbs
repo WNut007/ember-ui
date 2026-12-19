@@ -16,7 +16,7 @@
             <BulkSearchDropdown @value={{@bulkSearchValue}} @onClear={{@onClearBulkSearch}} @onSubmit={{@onSubmitBulkSearch}} @placeholder={{@bulkSearchPlaceholder}} />
         {{/if}}
         {{#if @onReload}}
-            <Button @icon="refresh" @onClick={{@onReload}} @helpText={{t "common.refresh"}} class={{@refreshButtonClass}} />
+            <Button @icon="refresh" @onClick={{fn this.refresh @onReload}} @isBusy={{this.isLoading}} @helpText={{t "common.refresh"}} class={{@refreshButtonClass}} />
         {{/if}}
         <FiltersPicker
             @columns={{this.columns}}
@@ -41,7 +41,7 @@
         {{#if @onPressExport}}
             <Button @icon="long-arrow-up" @iconClass="rotate-icon-45" @wrapperClass="hidden md:flex" @text={{t "common.export"}} class={{@exportButtonClass}} @onClick={{@onPressExport}} />
         {{/if}}
-        <Layout::Resource::ActionButtons @buttons={{this.actionButtons}} />
+        <Layout::Resource::ActionButtons @buttons={{this.actionButtons}} @onRefresh={{this.refresh}} @isRefreshing={{this.isLoading}} />
         {{#if @onPressNew}}
             <Button @icon="plus" @iconPrefix="fas" @type="primary" @text={{t "common.new"}} class={{@newButtonClass}} @onClick={{@onPressNew}} />
         {{/if}}
@@ -81,6 +81,7 @@
             @isFiltered={{this.isFiltered}}
             @resourceLabel={{@title}}
             @isLoading={{this.isLoading}}
+            @isPage={{true}}
         />
     {{/if}}
 </Layout::Section::Body>

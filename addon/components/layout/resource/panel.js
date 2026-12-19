@@ -12,6 +12,7 @@ import { resourceTitle, resourceIdentifier, resourceImage } from '../../../utils
 import { firstField } from '../../../utils/active-row';
 import lookupResourceView, { mergeHeaderButtons } from '../../../utils/resource-view';
 import paneStack from '../../../utils/pane-stack';
+import openingRecord from '../../../utils/opening-record';
 
 export default class LayoutResourcePanelComponent extends Component {
     /**
@@ -121,6 +122,15 @@ export default class LayoutResourcePanelComponent extends Component {
             round: image.shape === 'round',
             icon: image.icon ?? readDescriptor(descriptor, 'icon') ?? 'cube',
         };
+    }
+
+    /** Opened with the light record of a list row, the rest is on its way: header at once, skeleton in the body. */
+    get isCompleting() {
+        return openingRecord.isCompleting(this.resource);
+    }
+
+    get openingResource() {
+        return this.args.opening ?? (this.isCompleting ? this.resource : null);
     }
 
     get width() {

@@ -1,5 +1,6 @@
 import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
+import { action } from '@ember/object';
 import permittedActions from '../../../utils/permitted-actions';
 
 const PRIMARY_TYPES = ['primary', 'magic'];
@@ -27,6 +28,13 @@ export function onePrimary(buttons = []) {
 
 export default class LayoutResourceActionButtonsComponent extends Component {
     @service abilities;
+
+    /** The list's own refresh button; a list that passes `@onRefresh` runs it and shows the wait (`@isRefreshing`). */
+    isRefresh = (button) => typeof this.args.onRefresh === 'function' && (button.id === 'refresh' || button.icon === 'refresh') && typeof (button.onClick ?? button.fn) === 'function';
+
+    @action refresh(button, ...args) {
+        return this.args.onRefresh(button.onClick ?? button.fn, ...args);
+    }
 
     /** Buttons (and dropdown items) the user has the permission for; the rest are not shown (Part 10, 7 Dec). */
     get buttons() {

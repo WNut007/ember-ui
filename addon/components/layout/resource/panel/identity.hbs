@@ -7,18 +7,22 @@
         {{#if @image}}
             <Image src={{@image}} @fallbackSrc={{or @fallbackSrc (config "defaultValues.placeholderImage")}} alt="" class="sc-drawer-header-img" />
         {{else}}
-            <FaIcon @icon={{or @icon "cube"}} class="sc-drawer-header-icon" />
+            <FaIcon @icon={{or @icon this.heading.icon "cube"}} class="sc-drawer-header-icon" />
         {{/if}}
     </div>
     <div class="sc-drawer-header-body">
         <div class="sc-drawer-header-title-row">
-            <h1 class="sc-drawer-header-title" data-test-drawer-header-title data-sc-tooltip-overflow>{{n-a @title "—"}}</h1>
-            {{#if @status}}
+            <h1 class="sc-drawer-header-title {{if this.heading.isCode 'is-code'}}" data-test-drawer-header-title data-sc-tooltip-overflow>{{n-a (or @title this.heading.title) "—"}}</h1>
+            {{#if this.isLoading}}
+                <LoadingTag />
+            {{else if @status}}
                 <Badge @status={{@status}} @text={{@statusText}} data-test-drawer-header-status />
             {{/if}}
             {{yield to="badges"}}
         </div>
-        {{#if (has-block "meta")}}
+        {{#if this.isLoading}}
+            <div class="sc-drawer-header-meta" data-test-drawer-header-known>{{this.heading.subtitle}}</div>
+        {{else if (has-block "meta")}}
             <div class="sc-drawer-header-meta" data-test-drawer-header-meta>{{yield to="meta"}}</div>
         {{/if}}
     </div>

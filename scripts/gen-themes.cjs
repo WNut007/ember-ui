@@ -13,7 +13,7 @@ const tokens = {
   --complete:#2d7d4f; --complete-bg:#e7f3ec; --complete-border:#b3d9c0;
   --closed:#5a626c; --closed-bg:#eeece6; --closed-border:#d4d0c6;
   --over:#c0392b; --danger:var(--over); --danger-bg:#fbeceb;
-  --product:#2563eb; --sk-base:#ebe7de; --sk-hi:rgba(255,255,255,.7);
+  --product:#2563eb; --sk-base:#d9d3c6; --sk-hi:rgba(255,255,255,.95);
   --sc-cat-1:#2f6fb5; --sc-cat-2:#7a4fc4; --sc-cat-3:#1f8a7a; --sc-cat-4:#c47611; --sc-cat-5:#c2416b; --sc-cat-6:#5f7d2a;
   --shadow-sm:0 1px 2px rgba(20,22,24,.04); --shadow-md:0 4px 16px rgba(20,22,24,.06); --shadow-lg:0 20px 60px rgba(20,22,24,.12);`,
     slate: `--bg:#eef1f4; --surface:#ffffff; --surface-2:#f7f9fb; --surface-3:#e9edf2;
@@ -25,7 +25,7 @@ const tokens = {
   --complete:#2d8a5d; --complete-bg:#e0f0e7; --complete-border:#a8d2bb;
   --closed:#6b7480; --closed-bg:#e9edf2; --closed-border:#c5cdd6;
   --over:#c43b3b; --danger:var(--over); --danger-bg:#fbeaea;
-  --product:#2563eb; --sk-base:#e1e5ea; --sk-hi:rgba(255,255,255,.7);
+  --product:#2563eb; --sk-base:#cdd5df; --sk-hi:rgba(255,255,255,.95);
   --sc-cat-1:#2f6fb5; --sc-cat-2:#7a4fc4; --sc-cat-3:#1f8a7a; --sc-cat-4:#c47611; --sc-cat-5:#c2416b; --sc-cat-6:#5f7d2a;
   --shadow-sm:0 1px 3px rgba(28,37,48,.05); --shadow-md:0 4px 18px rgba(28,37,48,.08); --shadow-lg:0 24px 64px rgba(28,37,48,.15);`,
     midnight: `--bg:#0e1116; --surface:#161a21; --surface-2:#1c2128; --surface-3:#232932;
@@ -37,7 +37,7 @@ const tokens = {
   --complete:#5fd49a; --complete-bg:rgba(95,212,154,.12); --complete-border:rgba(95,212,154,.3);
   --closed:#7a8090; --closed-bg:rgba(122,128,144,.12); --closed-border:rgba(122,128,144,.3);
   --over:#ff6b6b; --danger:var(--over); --danger-bg:rgba(255,107,107,.12);
-  --product:#60a5fa; --sk-base:#252b36; --sk-hi:rgba(255,255,255,.06);
+  --product:#60a5fa; --sk-base:#323b4a; --sk-hi:rgba(96,165,250,.28);
   --sc-cat-1:#5aa8e8; --sc-cat-2:#a88bf0; --sc-cat-3:#4fc7b4; --sc-cat-4:#f0a73a; --sc-cat-5:#f07ca0; --sc-cat-6:#a6c75a;
   --shadow-sm:0 1px 2px rgba(0,0,0,.3); --shadow-md:0 4px 16px rgba(0,0,0,.4); --shadow-lg:0 20px 60px rgba(0,0,0,.6);`,
     // ShipCode QMS's own Light Paper, value for value (QMS wwwroot/css/app.css :root, 2026-12): its green accent too.
@@ -51,7 +51,7 @@ const tokens = {
   --complete:#2d7d4f; --complete-bg:#e7f3ec; --complete-border:#b3d9c0;
   --closed:#5a626c; --closed-bg:#eeece6; --closed-border:#d4d0c6;
   --over:#c0392b; --danger:#c0392b; --danger-bg:#fbeceb;
-  --product:#0d9488; --sk-base:#ebe7de; --sk-hi:rgba(255,255,255,.7);
+  --product:#0d9488; --sk-base:#d9d3c6; --sk-hi:rgba(255,255,255,.95);
   --sc-cat-1:#2f6fb5; --sc-cat-2:#7a4fc4; --sc-cat-3:#1f8a7a; --sc-cat-4:#c47611; --sc-cat-5:#c2416b; --sc-cat-6:#5f7d2a;
   --shadow-sm:0 1px 2px rgba(20,22,24,.04); --shadow-md:0 4px 16px rgba(20,22,24,.06); --shadow-lg:0 20px 60px rgba(20,22,24,.12);`,
 };
